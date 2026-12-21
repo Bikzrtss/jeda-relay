@@ -1,0 +1,111 @@
+{
+  "lora_as923": [
+    {
+      "sf": 7,
+      "toa_tx_ms": 61.7,
+      "toa_ack_ms": 51.46,
+      "duty_1pct_ok": true,
+      "sensitivity_dbm": -124.0,
+      "max_path_loss_db": 152.0,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 6.92
+    },
+    {
+      "sf": 8,
+      "toa_tx_ms": 113.15,
+      "toa_ack_ms": 92.67,
+      "duty_1pct_ok": true,
+      "sensitivity_dbm": -127.0,
+      "max_path_loss_db": 155.0,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 8.71
+    },
+    {
+      "sf": 9,
+      "toa_tx_ms": 205.82,
+      "toa_ack_ms": 185.34,
+      "duty_1pct_ok": true,
+      "sensitivity_dbm": -130.0,
+      "max_path_loss_db": 158.0,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 10.96
+    },
+    {
+      "sf": 10,
+      "toa_tx_ms": 370.69,
+      "toa_ack_ms": 329.73,
+      "duty_1pct_ok": true,
+      "sensitivity_dbm": -133.0,
+      "max_path_loss_db": 161.0,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 13.8
+    },
+    {
+      "sf": 11,
+      "toa_tx_ms": 823.3,
+      "toa_ack_ms": 659.46,
+      "duty_1pct_ok": false,
+      "sensitivity_dbm": -135.5,
+      "max_path_loss_db": 163.5,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 16.72
+    },
+    {
+      "sf": 12,
+      "toa_tx_ms": 1482.75,
+      "toa_ack_ms": 1318.91,
+      "duty_1pct_ok": false,
+      "sensitivity_dbm": -137.0,
+      "max_path_loss_db": 165.0,
+      "range_los_25db_km": 40.0,
+      "range_nlos_km": 18.76
+    }
+  ],
+  "energy_budget": {
+    "battery_chemistry": "LiFePO4 3.2V 6000 mAh (19.2 Wh, 85% DoD = 16.32 Wh)",
+    "low_power_i_avg_ma": 2.71,
+    "low_power_p_avg_mw": 8.68,
+    "low_power_wh_per_day": 0.208,
+    "autonomy_days_dark_low_power": 78.4,
+    "high_load_wh_per_day": 5.22,
+    "autonomy_hours_dark_high_load": 75.0,
+    "solar_10wp_overcast_wh_day": 11.7,
+    "solar_margin_high_load_x": 2.24,
+    "solar_margin_low_power_x": 56.2
+  },
+  "filter_poles": [
+    {
+      "alpha": 0.1,
+      "pole": 0.9,
+      "fc_cpm": 0.0168,
+      "period_min": 59.58,
+      "mag_fc_db": -3.01,
+      "phase_fc_deg": -42.06,
+      "settling_90_min": 22,
+      "q_after_4min_outage": 0.6561,
+      "noise_var_ratio": 0.0526
+    },
+    {
+      "alpha": 0.2,
+      "pole": 0.8,
+      "fc_cpm": 0.0357,
+      "period_min": 28.04,
+      "mag_fc_db": -3.01,
+      "phase_fc_deg": -38.94,
+      "settling_90_min": 11,
+      "q_after_4min_outage": 0.4096,
+      "noise_var_ratio": 0.1111
+    },
+    {
+      "alpha": 0.35,
+      "pole": 0.65,
+      "fc_cpm": 0.0696,
+      "period_min": 14.36,
+      "mag_fc_db": -3.01,
+      "phase_fc_deg": -33.81,
+      "settling_90_min": 6,
+      "q_after_4min_outage": 0.1785,
+      "noise_var_ratio": 0.2121
+    }
+  ]
+}

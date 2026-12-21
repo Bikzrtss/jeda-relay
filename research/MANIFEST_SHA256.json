@@ -1,0 +1,45 @@
+{
+  "project": "JEDA v2 (Tim EgoSpiking, Universitas Brawijaya, GOLDEN QUILL 2027)",
+  "files": {
+    "jeda_sim_v2.py": {
+      "bytes": 17763,
+      "sha256": "74bb59ded127e3aeee8a54d9c85a1417862ed3cf426fe01b5c8c26da723111e9"
+    },
+    "uji_udp_v2.py": {
+      "bytes": 8494,
+      "sha256": "aed878f1713446dc3afb598c885860a07d3bc9e7b02e9bc019fead5831f17ff9"
+    },
+    "lora_budget.py": {
+      "bytes": 5342,
+      "sha256": "739044255e3ff5ecd207552914702994ca7c5553adcf8aab859965a60416323f"
+    },
+    "generate_figures_v2.py": {
+      "bytes": 29848,
+      "sha256": "9633a101be16a031f66b30ed2bb902c6243db0b582ccf3112fc2eca092265671"
+    },
+    "hasil_uji_v2.csv": {
+      "bytes": 22601953,
+      "sha256": "6334a4883de60367eb5231db866d2202b6df538fdf56412f703e324f82651f34"
+    },
+    "ringkas_v2.json": {
+      "bytes": 506662,
+      "sha256": "5e9e2c7307979e1be61ba798f3cabe5f996b1c8e1cd18638e891c21ece61697a"
+    },
+    "tau_sweep.json": {
+      "bytes": 27745,
+      "sha256": "52f667cb61c3e11a47dff8a3b8638a48b8d2316d74a9a97d2eaf845b48fb741c"
+    },
+    "verifikasi_udp_v2.json": {
+      "bytes": 451,
+      "sha256": "67d1f5f1579014dace3332bf22fb24d050146e549d248a2416ca42ee038e9295"
+    },
+    "hardware_lora_budget.json": {
+      "bytes": 2802,
+      "sha256": "0aabb56d2164d15dd64cead778cc0e68d76b057b722781e258328edd6e36e30b"
+    },
+    "jejak_v2.json": {
+      "bytes": 170030,
+      "sha256": "cc10fe9a6497864087a2eac5730f269586a0c272f9dabea72744cc3829b8f964"
+    }
+  }
+}
