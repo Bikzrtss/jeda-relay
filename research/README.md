@@ -1,0 +1,73 @@
+# JEDA Research Suite — Reproducibility Package (GOLDEN QUILL 2027)
+
+**Judul:** *JEDA: Satu Giliran untuk Mengoreksi Status Jalan Saat Jaringan Posko Pulih*  
+**Tim:** EgoSpiking — Bimo Satrio (Ketua), Ivan Fadhila, Putra Pangeran Jeremia  
+**Institusi:** Universitas Brawijaya, Malang  
+**Status Validasi:** TRL 4 (simulasi komputasional terkontrol dan verifikasi protokol UDP lokal; belum melalui uji perangkat keras fisik lapangan).
+
+---
+
+## 1. Lingkungan Eksekusi & Dependensi
+
+Seluruh hasil komputasional yang dilaporkan dalam naskah dijalankan dan diverifikasi pada:
+
+- **Python:** 3.14.0 (kompatibel penuh dengan Python 3.10+)
+- **NumPy:** 2.3.x (`pip install numpy`)
+- **SciPy:** 1.15.x (`pip install scipy`) — untuk uji Wilcoxon berpasangan, distribusi Binomial eksak, dan respons frekuensi `scipy.signal.freqz`
+- **Matplotlib & Pillow:** untuk regenerasi seluruh grafik 300 DPI (`pip install matplotlib pillow`)
+
+```bash
+pip install numpy scipy matplotlib pillow
+```
+
+---
+
+## 2. Daftar Berkas & Pemetaan ke Tabel/Gambar Naskah
+
+| Berkas | Fungsi | Estimasi Durasi | Tabel / Gambar pada Naskah |
+| :--- | :--- | :---: | :--- |
+| `jeda_sim_v2.py` | Simulator inti 13 kebijakan × 12 skenario × 1.000 benih berpasangan (`100..1099`; eksplorasi terpisah `0..99`) = 156.000 evaluasi | ~140 detik | Tabel 2, Tabel 3, Gambar 3 |
+| `hasil_uji_v2.csv` | Data mentah 156.000 baris per benih (semua 16 metrik) | Artefak tersimpan | Sumber primer seluruh tabel v2 & v4 |
+| `ringkas_v2.json` | Ringkasan rerata & IK 95% seluruh 13 kebijakan × 12 skenario | Artefak tersimpan | Tabel 2, Tabel 3, Tabel 4 |
+| `jeda_exp_v3.py` | 7 eksperimen v3 (koordinasi A–E, sensitivitas kapasitas 0,5–8/mnt, pemulihan kondisi awal identik $t=70$, sapuan $\alpha$ EWMA, kuantil Binomial) | ~120 detik | Gambar 2d, Tabel B1, Gambar B1 |
+| `jeda_exp_v4.py` | 6 penyempurnaan v4: optimasi kendala probabilistik 13 kebijakan (IK Wilson 95%), uji 4-indikator terpisah `KoridorRS`, uji berpasangan koordinasi A–E, ablasi faktorial penuh $2^3=8$ (`M1..M8`), penggabungan paket pada anggaran waktu pancar fisik identik (Kondisi A & B), dan kalibrasi multimetrik $\tau \in \{18,32,35\}$ | ~150 detik | Gambar 2, Gambar 3, Tabel 4, Tabel 5, Tabel A1–A4 |
+| `uji_udp_v2.py` | Verifikasi soket UDP lokal protokol 24 bita `JEDA-WIRE v2` (43.381 datagram, CRC-16, HMAC-SHA256, 25/25 simulasi pemutusan daya FRAM/WAL) | ~8 detik | Subbab 2.7, Tabel C1 |
+| `hardware_lora_budget.json` | Pemodelan analitik *Time-on-Air* Semtech SX1262 (BW 125 kHz, CR 4/5) & estimasi anggaran tautan NLOS | Artefak tersimpan | Tabel B2 |
+| `jeda_alur_2segmen_v4.puml` | Sumber diagram alur monokrom dua segmen & 6 cabang keputusan (Persamaan 1–2) | <2 detik | Gambar 1 |
+| `generate_figures_v4.py` | Generator grafik ilmiah 300 DPI (`fig_chance_constrained_v4.png`, `fig_bode_upgraded_v4.png`, `fig_v4_master_proof.png`) | ~6 detik | Gambar 2, Gambar 3, Gambar B1 |
+| `verify_repro.py` | Skrip pemeriksaan otomatis konsistensi seluruh angka kunci pada naskah terhadap berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
+
+---
+
+## 3. Kamus Data (`hasil_uji_v2.csv`)
+
+- `kondisi`: Nama skenario (`Dasar`, `Kanal50`, `ACK20`, `ACKblok`, `Lambat`, `Serentak`, `Jarang`, `Pulih`, `Besar`, `Gilbert`, `KoridorRS`, `Badai8`).
+- `seed`: Benih acak deterministik (`100` hingga `1099`; berpasangan lintas seluruh 13 kebijakan).
+- `metode`: Salah satu dari 13 kebijakan (`Usia`, `Perubahan`, `Bonus6`, `Bonus8`, `Bonus12`, `BonusAsim`, `JEDA18`, `Tutup`, `Bebas`, `JEDA-P`, `JEDA-PK`, `JEDA-PA`, `Opt-Biaya`).
+- `buka` ($B$): Persentase pos-menit kesalahan status terbuka (jalan fisik tertutup $s_i=1$, layar pusat menampilkan terbuka $y_i=0$).
+- `tutup` ($D$): Persentase pos-menit kesalahan status tertutup (jalan fisik terbuka $s_i=0$, layar pusat menampilkan tertutup $y_i=1$).
+- `tua` ($U$): Persentase pos-menit informasi kedaluwarsa ($t - g_i(t) \ge 18$ menit).
+- `palingTertinggal` ($W$): $\max_i U_i$, persentase kedaluwarsa pada pos dengan keterlambatan pembaruan tertinggi.
+- `jainFresh`: Indeks Keadilan Jain atas proporsi kesegaran tiap pos $f_i = 1 - U_i/100$.
+- `bukaRS`, `tutupRS`: Persentase kesalahan status terbuka dan tertutup khusus pada 3 koridor prioritas rumah sakit (`ID 0, 1, 2`).
+- `riskRho3`, `riskRho5`: Biaya risiko gabungan $L(\rho)$ pada rasio bobot $\rho = 3$ dan $\rho = 5$.
+
+---
+
+## 4. Perintah Reproduksi Penuh
+
+```bash
+# 1. Jalankan ulang simulasi inti 156.000 evaluasi
+python jeda_sim_v2.py
+
+# 2. Jalankan ulang eksperimen lanjutan v3 dan v4 (1.000 benih berpasangan)
+python jeda_exp_v3.py
+python jeda_exp_v4.py
+
+# 3. Jalankan ulang verifikasi protokol 24 bita UDP lokal
+python uji_udp_v2.py
+
+# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis
+python generate_figures_v4.py
+python verify_repro.py
+```

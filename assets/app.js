@@ -990,6 +990,68 @@
   }
   tickClock(); setInterval(tickClock, 1000);
 
+  // Chance-Constrained Command Post Decision Lab (Powered by verified jeda_exp_v4_results.json!)
+  let V4_CC_DATA = null;
+  function renderDecisionLab() {
+    const out = $("ccResult"), badge = $("ccDataBadge");
+    if (!out || !V4_CC_DATA) return;
+    const reg = $("ccRegime").value, uKey = $("ccUmax").value, wKey = $("ccWmax").value;
+    const eps = Number($("ccEps").value), needRs = $("ccRs").value === "yes", auth = $("ccAuth").value;
+    if ($("ccEpsOut")) $("ccEpsOut").textContent = eps + "%";
+
+    if (auth === "bitmap") {
+      badge.textContent = lang === "id" ? "Data Terukur · Exp 8E (24B Tanpa Prov.)" : "Measured · Exp 8E (24B No-Prov.)";
+      out.className = "winner-banner";
+      out.innerHTML = lang === "id"
+        ? `<strong>Rekomendasi Arsitektur: Bitmap-12 Relai (24 Bita)</strong> — Salah terbuka B = 2,03%, kedaluwarsa U = 1,96% (anggaran waktu pancar identik 0,55%). <em>Konsekuensi:</em> seluruh jejak autentikasi kriptografi per pelapor (HMAC individu, versi 32-bit, dan RTC sumber) hilang sehingga hanya cocok jika posko mengizinkan agregasi tanpa audit per pos.`
+        : `<strong>Architecture Recommendation: Relay Bitmap-12 (24 Bytes)</strong> — False-open B = 2.03%, stale U = 1.96% (equal 0.55% TX duty). <em>Trade-off:</em> sacrifices per-post cryptographic HMAC, 32-bit version, and source RTC provenance.`;
+      return;
+    }
+    if (needRs && reg === "Dasar") {
+      badge.textContent = lang === "id" ? "Data Terukur · Skenario KoridorRS (1.000 Benih)" : "Measured · KoridorRS (1,000 Seeds)";
+      out.className = "winner-banner";
+      out.innerHTML = lang === "id"
+        ? `<strong>Rekomendasi Koridor RS: JEDA-PK</strong> — Menekan kesalahan status tertutup 3 koridor RS sebesar <strong>51,75%</strong> (9,76% → 4,71%; d_z = −1,618; p_Holm &lt; 0,001). <em>Konsekuensi terukur:</em> kesalahan status terbuka lokal RS naik +0,48 pp (2,85% → 3,33%; d_z = +0,353), sehingga penerapan memerlukan persetujuan atas batas risiko lokal tersebut.`
+        : `<strong>Hospital Lifeline Recommendation: JEDA-PK</strong> — Cuts false-closed on 3 hospital corridors by <strong>51.75%</strong> (9.76% → 4.71%; d_z = −1.618; p_Holm &lt; 0.001). <em>Measured trade-off:</em> raises local hospital false-open by +0.48 pp (2.85% → 3.33%).`;
+      return;
+    }
+
+    const pols = V4_CC_DATA[reg] && V4_CC_DATA[reg].policies;
+    if (!pols) return;
+    const entries = Object.entries(pols);
+    const feasPt = entries.filter(([, v]) => v[uKey].wilson[0] <= eps && v[wKey].wilson[0] <= eps).sort((a, b) => a[1].B_mean - b[1].B_mean);
+    const feasHi = entries.filter(([, v]) => v[uKey].wilson[2] <= eps && v[wKey].wilson[2] <= eps).sort((a, b) => a[1].B_mean - b[1].B_mean);
+
+    badge.textContent = needRs
+      ? (lang === "id" ? "Rekomendasi Bersyarat (Kombinasi RS + Degradasi Belum Diuji Terpisah)" : "Conditional (RS + Degraded Not Jointly Tested)")
+      : (lang === "id" ? `Data Terukur · ${reg} (1.000 Benih · IK Wilson 95%)` : `Measured · ${reg} (1,000 Seeds · 95% Wilson CI)`);
+
+    if (!feasPt.length) {
+      out.className = "winner-banner none";
+      out.innerHTML = lang === "id"
+        ? `<strong>Tidak ada kebijakan dari 13 metode yang memenuhi batas seketat ini pada rezim ${reg}.</strong> Pertimbangkan melonggarkan U_max/W_max, menaikkan toleransi ε, atau beralih ke ekstensi hibrida <strong>JEDA-Bundle-2 (40 Bita)</strong> (menurunkan U ke 8,66%–9,25% dan W ke 11,13%–11,95% pada Dasar).`
+        : `<strong>No policy among the 13 methods satisfies these strict constraints under ${reg}.</strong> Relax U_max/W_max, raise ε, or adopt hybrid <strong>JEDA-Bundle-2 (40B)</strong>.`;
+      return;
+    }
+    const [bestK, bestV] = feasPt[0];
+    const [ciK, ciV] = feasHi[0] || [null, null];
+    const cleanName = (k) => k.replace("JEDA18", "JEDA 18").replace("BonusAsim", "Bonus Asimetris");
+    const uW = bestV[uKey].wilson, wW = bestV[wKey].wilson;
+    out.className = "winner-banner";
+    out.innerHTML = lang === "id"
+      ? `<div><strong>Pilihan Optimal (Titik Empiris): ${cleanName(bestK)}</strong> — E[B] = <strong>${fmt(bestV.B_mean)}%</strong>, E[D] = ${fmt(bestV.D_mean)}%, E[U] = ${fmt(bestV.U_mean)}%, W_P95 = ${fmt(bestV.W_p95)}%.</div>
+         <div class="font-mono" style="font-size:0.76rem">Pelanggaran: P(U&gt;batas) = ${fmt(uW[0], 1)}% (IK 95%: ${fmt(uW[1], 1)}–${fmt(uW[2], 1)}%) · P(W&gt;batas) = ${fmt(wW[0], 1)}% (IK 95%: ${fmt(wW[1], 1)}–${fmt(wW[2], 1)}%). ${ciK ? `Pilihan konservatif (batas atas IK Wilson 95% ≤ ${eps}%): <strong>${cleanName(ciK)}</strong> (E[B] = ${fmt(ciV.B_mean)}%).` : `Belum ada metode yang batas atas IK 95%-nya ≤ ${eps}%.`}</div>`
+      : `<div><strong>Optimal Policy (Empirical Point): ${cleanName(bestK)}</strong> — E[B] = <strong>${fmt(bestV.B_mean)}%</strong>, E[D] = ${fmt(bestV.D_mean)}%, E[U] = ${fmt(bestV.U_mean)}%, W_P95 = ${fmt(bestV.W_p95)}%.</div>
+         <div class="font-mono" style="font-size:0.76rem">Violations: P(U&gt;cap) = ${fmt(uW[0], 1)}% (95% CI ${fmt(uW[1], 1)}–${fmt(uW[2], 1)}%) · P(W&gt;cap) = ${fmt(wW[0], 1)}%. ${ciK ? `Conservative (95% Wilson upper bound ≤ ${eps}%): <strong>${cleanName(ciK)}</strong> (E[B] = ${fmt(ciV.B_mean)}%).` : `No method's 95% CI upper bound ≤ ${eps}%.`}</div>`;
+  }
+  fetch("assets/jeda_exp_v4_results.json").then((r) => r.json()).then((d) => {
+    V4_CC_DATA = d.exp8a_chance_constrained;
+    renderDecisionLab();
+  }).catch(() => {});
+  ["ccRegime", "ccUmax", "ccWmax", "ccEps", "ccRs", "ccAuth"].forEach((id) => {
+    if ($(id)) $(id).addEventListener(id === "ccEps" ? "input" : "change", renderDecisionLab);
+  });
+
   // Boot Everything
   populateCases();
   applyTheme(theme);

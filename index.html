@@ -468,6 +468,62 @@
             </div>
           </div>
         </div>
+
+        <!-- CHANCE-CONSTRAINED COMMAND POST DECISION LAB (Audit §17) -->
+        <div class="panel-card reveal" id="labKeputusan" style="margin-top:24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <div class="font-hud" style="font-weight:700;font-size:1.1rem" data-i18n="cc_title">Laboratorium Keputusan Posko — Optimasi Kendala Probabilistik (13 Kebijakan)</div>
+              <div class="font-mono" style="font-size:0.73rem;color:var(--ink-muted);margin-top:3px" data-i18n="cc_sub">Pilih profil risiko posko: sistem menampilkan kebijakan ber-E[B] terendah yang memenuhi batas probabilitas pelanggaran P(U &gt; U_max) ≤ ε dan P(W &gt; W_max) ≤ ε beserta IK Wilson 95%.</div>
+            </div>
+            <span id="ccDataBadge" class="policy-pill" style="pointer-events:none;font-size:0.72rem">Data Terukur · 1.000 Benih</span>
+          </div>
+          <div class="filter-row" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px">
+            <div class="field-box">
+              <label for="ccRegime">Rezim Kanal Teruji</label>
+              <select id="ccRegime">
+                <option value="Dasar">Dasar (12 pos · p=80%)</option>
+                <option value="Kanal50">Kanal 50% (12 pos · p=50%)</option>
+                <option value="Gilbert">Burst Gilbert-Elliott (12 pos)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="ccUmax">Batas Kedaluwarsa U_max</label>
+              <select id="ccUmax">
+                <option value="viol_U12">Ketat (U ≤ 12%)</option>
+                <option value="viol_U14" selected>Baku (U ≤ 14%)</option>
+                <option value="viol_U16">Longgar (U ≤ 16%)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="ccWmax">Batas Pos Terburuk W_max</label>
+              <select id="ccWmax">
+                <option value="viol_W15">Ketat (W ≤ 15%)</option>
+                <option value="viol_W20" selected>Baku (W ≤ 20%)</option>
+                <option value="viol_W25">Longgar (W ≤ 25%)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="ccEps">Toleransi Kegagalan ε <output id="ccEpsOut" style="color:var(--mint);font-weight:700">20%</output></label>
+              <input type="range" id="ccEps" min="5" max="50" step="5" value="20">
+            </div>
+            <div class="field-box">
+              <label for="ccRs">Prioritas Koridor RS</label>
+              <select id="ccRs">
+                <option value="no" selected>Tidak khusus</option>
+                <option value="yes">Ya (3 koridor RS)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="ccAuth">Autentikasi Per Pelapor</label>
+              <select id="ccAuth">
+                <option value="hmac" selected>Wajib HMAC per pos (24–40B)</option>
+                <option value="bitmap">Boleh Bitmap relai (tanpa prov.)</option>
+              </select>
+            </div>
+          </div>
+          <div class="winner-banner" id="ccResult" style="flex-direction:column;align-items:flex-start;gap:6px;line-height:1.5">—</div>
+        </div>
       </div>
     </section>
 
@@ -515,13 +571,13 @@
             <div class="panel-card">
               <div class="font-hud" style="font-weight:700;font-size:1.02rem;margin-bottom:10px" data-i18n="fig_title">Lembar Gambar Teknik Standar Publikasi</div>
               <div class="fig-tabs" id="figTabs">
-                <button type="button" class="policy-pill" data-fig="assets/fig_uml_flowchart.png" aria-pressed="true">UML / Alur JEDA-PA</button>
-                <button type="button" class="policy-pill" data-fig="assets/fig_bode_multisys.png" aria-pressed="false">Bode &amp; Kutub-Nol</button>
-                <button type="button" class="policy-pill" data-fig="assets/fig_pareto_ci.png" aria-pressed="false">Pareto &amp; IK 95%</button>
-                <button type="button" class="policy-pill" data-fig="assets/fig_recovery_timeline.png" aria-pressed="false">Linimasa Pemulihan</button>
+                <button type="button" class="policy-pill" data-fig="assets/fig_plantuml_2segmen_v4.png" aria-pressed="true">Alur 2-Segmen (6-Cabang)</button>
+                <button type="button" class="policy-pill" data-fig="assets/fig_chance_constrained_v4.png" aria-pressed="false">Risiko Pelanggaran (13 Metode)</button>
+                <button type="button" class="policy-pill" data-fig="assets/fig_bode_upgraded_v4.png" aria-pressed="false">Bode &amp; Seleksi α</button>
+                <button type="button" class="policy-pill" data-fig="assets/fig_v4_master_proof.png" aria-pressed="false">Koordinasi · Ablasi 2³ · Bundling</button>
                 <button type="button" class="policy-pill" data-fig="assets/fig_cad_exploded_annotated.png" aria-pressed="false">CAD Terurai 01–08</button>
               </div>
-              <div class="fig-frame"><img id="figPreview" src="assets/fig_uml_flowchart.png" alt="Gambar teknik JEDA"></div>
+              <div class="fig-frame"><img id="figPreview" src="assets/fig_plantuml_2segmen_v4.png" alt="Gambar teknik JEDA"></div>
             </div>
           </div>
         </div>
