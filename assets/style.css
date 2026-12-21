@@ -1,0 +1,1517 @@
+/* ============================================================================
+   JEDA — RETRO-INDUSTRIAL PRECISION ENGINEERING & CINEMATIC SCROLL STUDIO
+   Palette: Tektronix 1984 / Apollo Avionics Gunmetal (Dark) + Drafting Vellum (Light)
+            Phosphor Mint #2AF5C8 · Avionics Cobalt #3B8BF5 · Nixie Amber #F5B73B · Vermilion #FF5232
+   Effects: 4D Volumetric Neon-Ghost Type · 3D Extruded Fly-Through Letters · Scroll-Driven 3D CAD
+            Retro Tile Mosaic Wipe · 5-Card 3D Perspective Carousel · Nothin' Tactile Brush
+            ContentArchitecture Scramble-Decode · Mini Oscilloscope CRT · 35mm Grain
+   ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  --bg: #080c11;
+  --bg-2: #0d151e;
+  --bg-3: #131e2b;
+  --surface: rgba(13, 21, 30, 0.88);
+  --surface-solid: #0f1823;
+  --surface-elev: #162332;
+
+  --ink: #eaf1f7;
+  --ink-muted: #8ca0b5;
+  --ink-dim: #52677d;
+  --line: rgba(42, 245, 200, 0.14);
+  --line-strong: rgba(42, 245, 200, 0.34);
+  --grid-hair: rgba(59, 139, 245, 0.055);
+
+  /* Rare Retro-Industrial Engineering Instrument Accents */
+  --mint: #2af5c8;          /* Tektronix CRT Phosphor Cyan-Mint */
+  --mint-soft: rgba(42, 245, 200, 0.13);
+  --cobalt: #3b8bf5;        /* Avionics Oscilloscope Cobalt */
+  --cobalt-soft: rgba(59, 139, 245, 0.15);
+  --amber: #f5b73b;         /* Nixie Tube Telemetry Amber */
+  --amber-soft: rgba(245, 183, 59, 0.14);
+  --vermilion: #ff5232;     /* NASA Emergency Safety Vermilion */
+  --vermilion-soft: rgba(255, 82, 50, 0.15);
+
+  --stripe-1: #2af5c8;
+  --stripe-2: #3b8bf5;
+  --stripe-3: #f5b73b;
+  --stripe-4: #ff5232;
+
+  --stage-dark: #070b10;
+  --stage-proto: #0a121b;
+  --stage-carousel: #0b1622;
+  --footer-bg: #05090e;
+  --card-face: #101b27;
+  --card-ink: #eaf1f7;
+  --shadow-card: 0 26px 64px rgba(0, 0, 0, 0.62);
+  --cad-top: #09111a;
+  --cad-bot: #122132;
+  --grain-op: 0.042;
+  --grain-blend: screen;
+}
+
+[data-theme="light"] {
+  --bg: #f3f1e8;
+  --bg-2: #e7e5da;
+  --bg-3: #dddcd0;
+  --surface: rgba(250, 249, 244, 0.90);
+  --surface-solid: #faf9f4;
+  --surface-elev: #ffffff;
+
+  --ink: #0e1a26;
+  --ink-muted: #435568;
+  --ink-dim: #738496;
+  --line: rgba(14, 26, 38, 0.14);
+  --line-strong: rgba(30, 90, 168, 0.36);
+  --grid-hair: rgba(30, 90, 168, 0.05);
+
+  /* Vintage Blueprint Drafting Vellum & Technical Ink */
+  --mint: #0b8a72;
+  --mint-soft: rgba(11, 138, 114, 0.11);
+  --cobalt: #1e5aa8;
+  --cobalt-soft: rgba(30, 90, 168, 0.11);
+  --amber: #b8740a;
+  --amber-soft: rgba(184, 116, 10, 0.12);
+  --vermilion: #d63b1e;
+  --vermilion-soft: rgba(214, 59, 30, 0.12);
+
+  --stripe-1: #0b8a72;
+  --stripe-2: #1e5aa8;
+  --stripe-3: #d9951a;
+  --stripe-4: #d63b1e;
+
+  --stage-dark: #0a1118;
+  --stage-proto: #efede3;
+  --stage-carousel: #101e2c;
+  --footer-bg: #0c1621;
+  --card-face: #faf9f4;
+  --card-ink: #0e1a26;
+  --shadow-card: 0 20px 50px rgba(14, 26, 38, 0.10);
+  --cad-top: #e8e6dc;
+  --cad-bot: #d7d8ce;
+  --grain-op: 0.06;
+  --grain-blend: multiply;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  overflow-x: hidden;
+  transition: background-color 0.38s ease, color 0.38s ease;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--mint);
+  color: #080c11;
+}
+
+/* Blueprint drafting micro-grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-hair) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hair) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+/* Persistent 35mm Tactile Instrument Grain (orbitill-kas-esok homage) */
+#grainOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 950;
+  opacity: var(--grain-op);
+  mix-blend-mode: var(--grain-blend);
+}
+
+/* Nothin' Tactile Phosphor-Ink Brush Canvas */
+#cursorCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* ============================================================================
+   CINEMATIC INSTRUMENT PRELOADER (000% -> 100% + 4-BAND RETRO STRIPES)
+   ============================================================================ */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #070b10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 40px 0;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+#preloader.done {
+  transform: translateY(-104%);
+  pointer-events: none;
+}
+.pre-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #8ca0b5;
+  letter-spacing: 0.1em;
+}
+.pre-pct {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(5.2rem, 15vw, 12.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: #eaf1f7;
+  align-self: flex-end;
+  padding-bottom: 18px;
+}
+.pre-pct em {
+  color: #2af5c8;
+  font-style: italic;
+}
+
+/* 4-Band Retro-Industrial Instrument Spectrum Stripes */
+.retro-stripes {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+}
+.retro-stripes i {
+  display: block;
+  flex: 1;
+}
+.retro-stripes i:nth-child(1) { background: var(--stripe-1); }
+.retro-stripes i:nth-child(2) { background: var(--stripe-2); }
+.retro-stripes i:nth-child(3) { background: var(--stripe-3); }
+.retro-stripes i:nth-child(4) { background: var(--stripe-4); }
+
+/* ============================================================================
+   4D VOLUMETRIC NEON-GHOST TYPOGRAPHY & NOTHIN' REACTIVE CHARACTERS
+   ============================================================================ */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-serif { font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif; font-weight: 400; }
+.font-edit { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-hud { font-family: 'Chakra Petch', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* True 4D Neon-Ghost Volumetric Projection Layers driven by --gx / --gy */
+.ghost-4d {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  z-index: 1;
+}
+.ghost-4d::before,
+.ghost-4d::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: inherit;
+}
+/* Back 4D hyperplane: Phosphor Mint Hollow Wireframe Outline */
+.ghost-4d::before {
+  color: transparent;
+  -webkit-text-stroke: 1.15px rgba(42, 245, 200, 0.55);
+  transform: translate3d(calc(var(--gx, 0px) * -2.2 - 3px), calc(var(--gy, 0px) * -2.2 - 2px), 0);
+  opacity: 0.78;
+  z-index: -2;
+  filter: drop-shadow(0 0 10px rgba(42, 245, 200, 0.28));
+}
+/* Mid 4D hyperplane: Avionics Cobalt + Amber Chromatic Depth Echo */
+.ghost-4d::after {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(59, 139, 245, 0.50);
+  transform: translate3d(calc(var(--gx, 0px) * 1.6 + 3px), calc(var(--gy, 0px) * 1.6 + 2px), 0);
+  opacity: 0.72;
+  z-index: -1;
+}
+[data-theme="light"] .ghost-4d::before {
+  -webkit-text-stroke: 1.1px rgba(11, 138, 114, 0.36);
+  filter: none;
+}
+[data-theme="light"] .ghost-4d::after {
+  -webkit-text-stroke: 1px rgba(30, 90, 168, 0.32);
+}
+
+/* Nothin' Interactive Per-Character Tactile Morph */
+.nothin-touch .nc {
+  display: inline-block;
+  color: inherit;
+  will-change: transform;
+  transition: color 0.16s ease;
+}
+.nothin-touch .nc.touched {
+  color: var(--mint);
+  text-shadow: 0 0 18px rgba(42, 245, 200, 0.55);
+}
+[data-theme="light"] .nothin-touch .nc.touched {
+  color: var(--vermilion);
+  text-shadow: none;
+}
+
+/* ContentArchitecture / Kas Esok Scramble-Decode Pill */
+.scramble-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 3px;
+  background: var(--mint-soft);
+  border: 1px solid var(--line-strong);
+  color: var(--mint);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--mint);
+  color: #080c11;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.skip-link:focus { top: 14px; }
+
+/* ============================================================================
+   4-CORNER SONY WALKMAN / KAS ESOK MINIMAL CHROME + RIGHT-EDGE SCROLL THUMB
+   ============================================================================ */
+.corner-brand {
+  position: fixed;
+  top: 22px;
+  left: 28px;
+  z-index: 900;
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+.brand-slab {
+  font-family: 'Syne', Georgia, serif;
+  font-weight: 800;
+  font-size: 1.24rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+.brand-script {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--vermilion);
+  margin-top: -0.26em;
+  margin-left: 4px;
+  transform: rotate(-6deg);
+  transform-origin: left center;
+}
+body.stage-force-dark .brand-slab { color: #eaf1f7; }
+body.stage-force-light .brand-slab { color: #0e1a26; }
+
+.corner-nav {
+  position: fixed;
+  top: 20px;
+  right: 34px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+/* Inside #workbench on desktop, dock into a sleek single-row top bar so zero cards are overlapped */
+@media (min-width: 721px) {
+  body.in-workbench .corner-nav {
+    top: 12px;
+    right: 26px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  }
+  body.in-workbench .corner-links {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  body.in-workbench .corner-tools {
+    margin-top: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+}
+.corner-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.corner-links a {
+  text-decoration: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.corner-links a:hover,
+.corner-links a.active {
+  color: var(--mint);
+  transform: translateX(-3px);
+}
+body.stage-force-dark .corner-links a { color: rgba(234, 241, 247, 0.72); }
+body.stage-force-dark .corner-links a:hover,
+body.stage-force-dark .corner-links a.active { color: #2af5c8; }
+body.stage-force-light .corner-links a { color: rgba(14, 26, 38, 0.72); }
+body.stage-force-light .corner-links a:hover,
+body.stage-force-light .corner-links a.active { color: #0b8a72; }
+
+.corner-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+.corner-tools button {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.corner-tools button[aria-pressed="true"] {
+  background: var(--mint);
+  color: #080c11;
+}
+.corner-tools .sep {
+  width: 1px;
+  height: 12px;
+  background: var(--line-strong);
+}
+.nav-burger {
+  display: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  cursor: pointer;
+  place-items: center;
+}
+
+.corner-foot {
+  position: fixed;
+  bottom: 16px;
+  left: 28px;
+  z-index: 880;
+  max-width: 460px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem;
+  line-height: 1.35;
+  color: var(--ink-dim);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+body.in-workbench .corner-foot { opacity: 0; }
+body.stage-force-dark .corner-foot { color: rgba(140, 160, 181, 0.78); }
+
+/* Right-Edge Moving High-Contrast Scroll Thumb (Sony Walkman & Kas Esok) */
+#edgeScrollThumb {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 76px;
+  z-index: 960;
+  background: var(--mint);
+  box-shadow: -2px 0 14px rgba(42, 245, 200, 0.35);
+  pointer-events: none;
+  will-change: transform;
+  transition: background-color 0.25s ease;
+}
+body.stage-force-light #edgeScrollThumb {
+  background: #0e1a26;
+  box-shadow: none;
+}
+
+/* ============================================================================
+   ACT 0: FULL-BLEED 4D SPATIOTEMPORAL HERO + MINI OSCILLOSCOPE CRT
+   ============================================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 110px 0 48px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#hero4dCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 60% at 62% 40%, transparent 8%, var(--bg) 88%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(8, 12, 17, 0.72) 45%, transparent 84%),
+    linear-gradient(180deg, rgba(8, 12, 17, 0.48) 0%, transparent 22%, transparent 72%, var(--bg) 100%);
+}
+[data-theme="light"] .hero-vignette {
+  background:
+    radial-gradient(ellipse 68% 60% at 62% 40%, transparent 14%, var(--bg) 88%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(243, 241, 232, 0.86) 46%, transparent 84%),
+    linear-gradient(180deg, rgba(243, 241, 232, 0.45) 0%, transparent 22%, transparent 72%, var(--bg) 100%);
+}
+
+/* Vertical Tategaki Telemetry Spec Lines (Sony Walkman / Kas Esok signature) */
+.tategaki-specs {
+  position: absolute;
+  top: 96px;
+  right: 295px;
+  z-index: 3;
+  display: flex;
+  gap: 22px;
+  pointer-events: none;
+}
+.v-col {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  padding-right: 9px;
+  border-right: 1px solid var(--line);
+  opacity: 0.88;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+.hero-copy {
+  max-width: 680px;
+  padding-bottom: 42px;
+}
+.hero-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--mint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.0rem, 6.2vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero-h1 .line-accent {
+  font-style: italic;
+  color: var(--mint);
+}
+.hero-dek {
+  max-width: 540px;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  margin: 0 0 26px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 3px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #080c11;
+  box-shadow: 0 0 22px rgba(42, 245, 200, 0.24);
+}
+[data-theme="light"] .btn-primary { color: #ffffff; box-shadow: none; }
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-outline:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.74rem;
+}
+
+/* Interactive Mini Retro Oscilloscope CRT Monitor (Bottom-Right Hero) */
+.mini-crt {
+  width: 274px;
+  padding: 11px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #273647 0%, #121a24 100%);
+  border: 2px solid #4d6278;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: 1fr 56px;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  text-decoration: none;
+}
+.mini-crt:hover {
+  transform: translateY(-4px);
+  border-color: var(--mint);
+}
+.crt-bezel {
+  background: #061114;
+  border: 2px solid #0e1c24;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  height: 152px;
+  box-shadow: inset 0 0 24px rgba(42, 245, 200, 0.14);
+}
+#crtCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.crt-panel {
+  background: #17212c;
+  border-radius: 5px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.crt-dial {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6e0ea, #546678);
+  border: 1px solid #0e161f;
+  position: relative;
+}
+.crt-dial::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  background: #080c11;
+  transform: translateX(-50%) rotate(32deg);
+}
+.crt-dial.d2::after { transform: translateX(-50%) rotate(-48deg); }
+.crt-led-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #2af5c8;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 4px 3px;
+  border: 1px solid rgba(42, 245, 200, 0.45);
+  border-radius: 3px;
+  background: rgba(42, 245, 200, 0.08);
+}
+
+/* ============================================================================
+   CINEMATIC PINNED VIRTUAL SCROLL TRACK (#revealTrack — 680svh)
+   Acts 1..5: 3D Extruded Fly Letters -> 4D Ghost Emblem -> Scroll 3D Prototype
+              -> Retro Tile Mosaic Wipe -> 5-Card 3D Perspective Carousel
+   ============================================================================ */
+#revealTrack {
+  position: relative;
+  height: 680svh;
+  z-index: 2;
+}
+#revealStage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--stage-dark);
+}
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* ACT 1: 3D Extruded Metallic + 4D Neon-Ghost Fly-Through Letters */
+#flyLettersCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ACT 2: Monumental 4D Ghost Emblem Lockup */
+#emblemLayer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 48%, #102030 0%, #070b10 76%);
+  opacity: 0;
+}
+.emblem-lockup {
+  text-align: center;
+  will-change: transform;
+}
+.emblem-slab {
+  font-family: 'Syne', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(4.2rem, 13.5vw, 11.8rem);
+  letter-spacing: 0.16em;
+  line-height: 0.9;
+  color: #eaf1f7;
+  padding-left: 0.16em;
+}
+.emblem-script {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.8rem, 7.6vw, 6.4rem);
+  color: #f5b73b;
+  margin-top: -0.34em;
+  transform: rotate(-6deg);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(245, 183, 59, 0.35);
+}
+.emblem-caption {
+  margin-top: 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2af5c8;
+  opacity: 0.85;
+}
+
+/* Rising 4-Band Retro-Industrial Spectrum Stripes */
+#stageStripes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  transform: translateY(105%);
+  will-change: transform;
+}
+
+/* ACT 3: Scroll-Driven 3D JEDA-NODE R1 Prototype Stage + 3 Blur-Dissolve Beats */
+#protoStageLayer {
+  background: radial-gradient(circle at 50% 52%, #112233 0%, var(--stage-proto) 74%);
+  opacity: 0;
+}
+[data-theme="light"] #protoStageLayer {
+  background: radial-gradient(circle at 50% 52%, #ffffff 0%, #eceae0 76%);
+}
+#protoScrollCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.proto-tategaki {
+  position: absolute;
+  top: 16%;
+  left: 48%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-dim);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.proto-progress-hud {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 16px;
+  border-radius: 3px;
+  background: rgba(8, 12, 17, 0.78);
+  border: 1px solid rgba(42, 245, 200, 0.3);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #eaf1f7;
+  z-index: 6;
+}
+.proto-progress-hud b { color: #2af5c8; }
+
+.detail-beat {
+  position: absolute;
+  max-width: 390px;
+  padding: 20px 22px;
+  border-radius: 4px;
+  background: rgba(8, 12, 17, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(42, 245, 200, 0.22);
+  border-left: 3px solid var(--mint);
+  color: #eaf1f7;
+  opacity: 0;
+  will-change: opacity, filter, transform;
+  z-index: 8;
+}
+[data-theme="light"] .detail-beat {
+  background: rgba(250, 249, 244, 0.88);
+  color: #0e1a26;
+  border-color: rgba(14, 26, 38, 0.16);
+  border-left-color: #0b8a72;
+}
+.detail-beat.pos-tr { top: 15%; right: 8%; }
+.detail-beat.pos-bl { bottom: 14%; left: 7%; border-left-color: var(--amber); }
+.detail-beat.pos-tl { top: 16%; left: 7%; border-left-color: var(--cobalt); }
+.beat-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.detail-beat h3 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 10px;
+}
+.detail-beat p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: #b7c8d9;
+}
+[data-theme="light"] .detail-beat p { color: #435568; }
+
+/* ACT 4: Retro-Industrial Tile Mosaic Wipe */
+#mosaicShaderCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  z-index: 20;
+}
+
+/* ACT 5: Monumental "156.000" 5-Card 3D Perspective Carousel */
+#carouselLayer {
+  background: radial-gradient(circle at 50% 45%, #12253a 0%, #071019 80%);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 22;
+}
+#carouselLayer.interactive { pointer-events: auto; }
+
+.giant-num-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -62%);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(6.4rem, 22vw, 20rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: rgba(42, 245, 200, 0.16);
+  -webkit-text-stroke: 1px rgba(42, 245, 200, 0.28);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.carousel-stage {
+  position: relative;
+  width: min(1160px, 94vw);
+  height: 410px;
+  perspective: 1300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.car-card {
+  position: absolute;
+  width: 286px;
+  height: 368px;
+  padding: 22px 20px 18px;
+  border-radius: 10px;
+  background: #0f1a26;
+  color: #eaf1f7;
+  border: 2px solid rgba(59, 139, 245, 0.3);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  user-select: none;
+}
+.car-card.active {
+  border-color: #2af5c8;
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.72), 0 0 32px rgba(42, 245, 200, 0.24);
+  background: #132233;
+}
+.car-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: #8ca0b5;
+}
+.car-metric {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 3.1rem;
+  line-height: 0.96;
+  margin: 12px 0 8px;
+}
+.car-metric.c-cyan { color: #2af5c8; }
+.car-metric.c-amber { color: #f5b73b; }
+.car-metric.c-cobalt { color: #60a5fa; }
+.car-metric.c-vermilion { color: #ff694a; }
+.car-card h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: #eaf1f7;
+}
+.car-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: #9cb0c5;
+}
+.car-foot {
+  padding-top: 10px;
+  border-top: 1px solid rgba(234, 241, 247, 0.12);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem;
+  color: #f5b73b;
+}
+
+.carousel-controls {
+  position: relative;
+  z-index: 4;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.car-btns {
+  display: flex;
+  gap: 12px;
+}
+.car-pill-btn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 245, 200, 0.45);
+  background: rgba(15, 26, 38, 0.85);
+  color: #eaf1f7;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.car-pill-btn.next {
+  background: #2af5c8;
+  color: #080c11;
+  border-color: #2af5c8;
+}
+.car-pill-btn:hover { transform: translateY(-2px); }
+.car-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #8ca0b5;
+}
+
+/* ============================================================================
+   WORKBENCH SECTIONS (SCATTER STRIP + INTERACTIVE LABS + PRINTABLE CARD)
+   ============================================================================ */
+#workbench {
+  position: relative;
+  z-index: 3;
+  background: var(--bg);
+}
+.wrap {
+  width: min(1260px, calc(100% - 56px));
+  margin: 0 auto;
+}
+section.band {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--line);
+}
+section.band-alt {
+  background: var(--bg-2);
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 42px;
+}
+.sec-head h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  line-height: 1.04;
+}
+.sec-head p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.97rem;
+}
+
+/* 5-Column Staggered Specimen Proof Strip (Kas Esok architectural rhythm) */
+.ed-intro {
+  padding: 92px 0 72px;
+  border-bottom: 1px solid var(--line);
+}
+.ed-big-quote {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+  line-height: 1.08;
+  max-width: 980px;
+  margin: 0 0 54px;
+}
+.scatter-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sc-card {
+  padding: 20px 18px;
+  border-radius: 4px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--mint);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.sc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mint);
+}
+.sc-card:nth-child(2) { margin-top: 28px; border-top-color: var(--amber); }
+.sc-card:nth-child(3) { margin-top: -10px; border-top-color: var(--cobalt); }
+.sc-card:nth-child(4) { margin-top: 34px; border-top-color: var(--vermilion); }
+.sc-card:nth-child(5) { margin-top: 12px; border-top-color: var(--mint); }
+.sc-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.sc-val {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 2.55rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.sc-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* 02 / Two-Post Dilemma Bench */
+.scrolly-grid { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 34px; align-items: start; }
+.scrolly-steps { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.step-card {
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, padding-left 0.22s ease;
+}
+.step-card:hover { background: var(--surface-solid); }
+.step-card.active { background: var(--surface-solid); border-left-color: var(--mint); padding-left: 24px; }
+.step-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--amber); display: block; margin-bottom: 6px; }
+.step-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; font-weight: 700; margin-bottom: 6px; }
+.step-card p { margin: 0; color: var(--ink-muted); font-size: 0.9rem; }
+
+.dilemma-stage {
+  position: sticky;
+  top: 86px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.dilemma-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+}
+.debt-badge {
+  padding: 4px 10px; border-radius: 3px; font-weight: 700;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-muted);
+}
+.debt-badge.owed { border-color: var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion); }
+.debt-badge.repaid { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); }
+.node-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.duel-box { padding: 16px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); transition: all 0.24s ease; }
+.duel-box.selected { border-color: var(--mint); box-shadow: 0 0 18px rgba(42, 245, 200, 0.14); }
+.duel-box.danger { border-color: var(--vermilion); background: var(--vermilion-soft); }
+.duel-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--ink-muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
+.duel-status { font-family: 'Chakra Petch', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+.duel-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-muted); }
+.packet-pipe { height: 6px; border-radius: 2px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin: 16px 0; }
+.packet-pipe-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cobalt), var(--mint)); transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.dilemma-choice { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.dilemma-feedback {
+  margin-top: 14px; padding: 13px 15px; border-radius: 4px;
+  background: var(--bg); border-left: 3px solid var(--amber); font-size: 0.87rem; min-height: 58px;
+}
+
+/* 03 / Free-Orbit 360° CAD Studio */
+.cad-shell { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
+.cad-viewport-card {
+  position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 50% 42%, var(--cad-bot) 0%, var(--cad-top) 100%);
+  box-shadow: var(--shadow-card); display: flex; flex-direction: column;
+}
+.cad-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 11px 15px; border-bottom: 1px solid var(--line); background: var(--surface); z-index: 4;
+}
+.seg-group { display: inline-flex; padding: 2px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.seg-group button {
+  border: none; background: transparent; color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+  padding: 5px 9px; border-radius: 3px; cursor: pointer; transition: all 0.18s ease;
+}
+.seg-group button[aria-pressed="true"] { background: var(--mint); color: #080c11; }
+[data-theme="light"] .seg-group button[aria-pressed="true"] { color: #ffffff; }
+
+.cad-stage-wrap { position: relative; height: 530px; width: 100%; overflow: hidden; }
+#cadCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+#cadCanvas:active { cursor: grabbing; }
+#cadStudioGallery {
+  position: absolute; inset: 0; display: none; background: var(--cad-top); padding: 18px;
+  grid-template-columns: 1fr 1fr; gap: 14px; align-items: center;
+}
+#cadStudioGallery.active { display: grid; }
+#cadStudioGallery figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+#cadStudioGallery img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+#cadStudioGallery figcaption { font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--ink-muted); text-align: center; }
+
+#cadPinsLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.cad-pin {
+  position: absolute; pointer-events: auto; transform: translate(-50%, -50%);
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--mint);
+  background: rgba(8, 12, 17, 0.92); color: #eaf1f7; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 700; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 0 12px rgba(42, 245, 200, 0.3); transition: all 0.18s ease;
+}
+.cad-pin:hover, .cad-pin.active { transform: translate(-50%, -50%) scale(1.22); background: var(--vermilion); border-color: #ffffff; color: #ffffff; z-index: 6; }
+
+.cad-controls-bar {
+  padding: 13px 16px; border-top: 1px solid var(--line); background: var(--surface);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; z-index: 4;
+}
+.explode-control { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; }
+.explode-control input[type="range"] { flex: 1; accent-color: var(--mint); }
+
+.cad-inspector {
+  background: var(--surface-solid); border: 1px solid var(--line); border-radius: 6px; padding: 20px;
+  box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 14px;
+}
+.part-list { display: grid; grid-template-columns: 1fr; gap: 5px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
+.part-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 8px 11px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.part-btn:hover { border-color: var(--mint); }
+.part-btn.active { border-color: var(--vermilion); background: var(--vermilion-soft); }
+.part-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--mint); min-width: 24px; }
+.part-btn.active .part-num { color: var(--vermilion); }
+.part-name { font-size: 0.84rem; font-weight: 500; flex: 1; }
+.part-detail-card { padding: 15px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); flex: 1; }
+.part-detail-card h4 { font-family: 'Chakra Petch', sans-serif; font-size: 1rem; margin: 0 0 8px; color: var(--mint); }
+.part-detail-card p { margin: 0 0 12px; font-size: 0.85rem; color: var(--ink-muted); }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.spec-item { padding: 8px 10px; border-radius: 3px; background: var(--surface-solid); border: 1px solid var(--line); }
+.spec-item span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--ink-dim); text-transform: uppercase; }
+.spec-item strong { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--ink); }
+
+/* 04 / 180-Min Live Replay Lab */
+.lab-panel { background: var(--surface-solid); border: 1px solid var(--line); border-radius: 6px; padding: 24px; box-shadow: var(--shadow-card); }
+.lab-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+.policy-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.policy-pill {
+  padding: 6px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+}
+.policy-pill:hover { border-color: var(--mint); color: var(--ink); }
+.policy-pill[aria-pressed="true"] { background: var(--mint); color: #080c11; border-color: var(--mint); }
+[data-theme="light"] .policy-pill[aria-pressed="true"] { color: #ffffff; }
+.fx-sel {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 6px 10px; border-radius: 3px;
+}
+
+.scrubber-box { margin-bottom: 18px; padding: 14px 16px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.scrubber-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; }
+.scrubber-box input[type="range"] { width: 100%; accent-color: var(--amber); }
+.pill-tag { padding: 3px 9px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface-solid); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink-muted); }
+.jump-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.jump-btn { padding: 4px 10px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; cursor: pointer; }
+.jump-btn:hover { border-color: var(--mint); color: var(--mint); }
+
+.corridor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.corr-cell { padding: 12px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.corr-cell.fo { border-color: var(--vermilion); background: var(--vermilion-soft); }
+.corr-cell.fc { border-color: var(--amber); background: var(--amber-soft); }
+.corr-cell.sent { outline: 1.5px solid var(--mint); outline-offset: -1px; }
+.corr-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--ink-muted); margin-bottom: 5px; }
+.corr-state { font-family: 'Chakra Petch', sans-serif; font-size: 0.94rem; font-weight: 700; }
+.corr-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 3px; }
+.replay-chart-wrap { margin-top: 16px; height: 175px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); padding: 10px; }
+#replayChart { width: 100%; height: 100%; display: block; }
+
+/* 05 / 156K Pareto + Booktabs + Tau Sweep */
+.evidence-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+.panel-card { background: var(--surface-solid); border: 1px solid var(--line); border-radius: 6px; padding: 22px; box-shadow: var(--shadow-card); }
+.filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.field-box { padding: 12px 14px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.field-box label { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--ink-muted); margin-bottom: 8px; }
+.field-box select, .field-box input[type="range"] { width: 100%; accent-color: var(--mint); }
+.field-box select { padding: 8px 10px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--surface-solid); color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+
+.winner-banner {
+  padding: 13px 16px; border-radius: 4px; background: var(--mint-soft); border: 1px solid var(--mint);
+  font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 0.98rem; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.winner-banner strong { color: var(--amber); }
+.winner-banner.none { background: var(--vermilion-soft); border-color: var(--vermilion); color: var(--vermilion); }
+
+.data-table-wrap { overflow-x: auto; }
+table.sci-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; }
+table.sci-table th {
+  text-align: left; padding: 10px 8px; border-top: 2px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+  font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink);
+}
+table.sci-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.sci-table tr:last-child td { border-bottom: 2px solid var(--ink); }
+table.sci-table tr.is-best { background: var(--mint-soft); }
+table.sci-table tr.is-infeasible { opacity: 0.42; }
+.mini-bar { display: block; height: 3px; background: var(--bg); margin-top: 4px; overflow: hidden; }
+.mini-bar i { display: block; height: 100%; background: var(--mint); }
+.chart-canvas-box { height: 280px; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 10px; margin-top: 12px; }
+.chart-canvas-box canvas { width: 100%; height: 100%; display: block; }
+
+/* 06 / Bode Filter & 24-Byte Wire */
+.bode-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; }
+.hero-kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--bg); }
+.kpi-mini { padding: 11px 12px; border-right: 1px solid var(--line); }
+.kpi-mini:last-child { border-right: none; }
+.kpi-mini strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.18rem; color: var(--ink); }
+.kpi-mini span { font-size: 0.69rem; color: var(--ink-muted); display: block; margin-top: 2px; }
+
+.wire-frame-bar { display: grid; grid-template-columns: 2fr 4fr 1.3fr 1.3fr 4fr 4fr 5fr 2fr; gap: 4px; margin: 14px 0; }
+.wire-seg { padding: 10px 5px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--bg); text-align: center; cursor: pointer; transition: all 0.18s ease; }
+.wire-seg:hover, .wire-seg.active { border-color: var(--amber); background: var(--amber-soft); transform: translateY(-1px); }
+.wire-seg strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--mint); }
+.wire-seg.active strong { color: var(--amber); }
+.wire-seg span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; color: var(--ink-muted); margin-top: 2px; }
+.fig-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.fig-frame { border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: #ffffff; padding: 10px; }
+.fig-frame img { width: 100%; height: auto; display: block; }
+
+/* 07 / Printable 5-Stage Field Protocol Card (Kas Esok Manual Sheet homage) + SHA-256 Vault */
+.manual-card {
+  background: var(--surface-solid);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 28px;
+}
+.manual-card-head {
+  background: #0d1a28;
+  color: #eaf1f7;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 3px solid var(--mint);
+}
+.manual-card-head h3 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+}
+.manual-card-head p {
+  margin: 4px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #9cb0c5;
+}
+.manual-card-body {
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.manual-step {
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cobalt);
+}
+.manual-step:last-child { grid-column: 1 / -1; border-left-color: var(--mint); }
+.manual-step strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.manual-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.vault-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface-solid); }
+.vault-card { padding: 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.vault-card:last-child { border-right: none; }
+.vault-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--mint); text-transform: uppercase; margin-bottom: 6px; }
+.vault-card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
+.vault-card p { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
+
+/* ============================================================================
+   MONUMENTAL RETRO-INDUSTRIAL FOOTER (4-BAND STRIPES + TILTED SCRIPT + PILLS)
+   ============================================================================ */
+footer.site-footer {
+  position: relative;
+  z-index: 3;
+  background: var(--footer-bg);
+  color: #eaf1f7;
+}
+.footer-inner {
+  padding: 72px 0 36px;
+}
+.footer-mega-script {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(4.2rem, 12vw, 10.5rem);
+  line-height: 0.9;
+  text-align: center;
+  color: #eaf1f7;
+  transform: rotate(-2.5deg);
+  margin-bottom: 48px;
+  user-select: none;
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: 0.9fr 0.9fr 0.9fr 1.4fr;
+  gap: 26px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(234, 241, 247, 0.14);
+}
+.footer-col-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.18rem;
+  color: #f5b73b;
+  margin-bottom: 12px;
+}
+.footer-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.footer-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 245, 200, 0.34);
+  color: #eaf1f7;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.footer-pill:hover {
+  background: #2af5c8;
+  color: #080c11;
+  border-color: #2af5c8;
+}
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  color: #8ca0b5;
+}
+
+/* Reveal & Grid Safety */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.hero-inner > *, .scrolly-grid > *, .cad-shell > *, .evidence-grid > *, .bode-grid > *, .sec-head > *, .vault-grid > *, .footer-cols > *, .scatter-strip > * { min-width: 0; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .tategaki-specs { display: none; }
+  .hero-inner { flex-direction: column; align-items: flex-start; }
+  .scatter-strip { grid-template-columns: repeat(2, 1fr); }
+  .sc-card:nth-child(n) { margin-top: 0; }
+  .scrolly-grid, .cad-shell, .evidence-grid, .bode-grid, .sec-head, .vault-grid, .footer-cols, .manual-card-body { grid-template-columns: 1fr; }
+  .vault-card { border-right: none; border-bottom: 1px solid var(--line); }
+  .dilemma-stage { position: relative; top: 0; }
+  .detail-beat { max-width: 86vw; left: 7% !important; right: auto !important; }
+}
+@media (max-width: 720px) {
+  .corner-links { display: none; }
+  .corner-links.open {
+    display: flex;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-card);
+  }
+  .nav-burger { display: grid; }
+  .corner-foot, #fxToggle, .mini-crt { display: none; }
+  .corridor-grid { grid-template-columns: repeat(2, 1fr); }
+  .node-duel, .filter-row, .hero-kpis, .scatter-strip { grid-template-columns: 1fr; }
+  .kpi-mini { border-right: none; border-bottom: 1px solid var(--line); }
+  .wire-frame-bar { grid-template-columns: repeat(4, 1fr); }
+  .cad-stage-wrap { height: 420px; }
+  .wrap { width: calc(100% - 32px); }
+}
+@media print {
+  .corner-brand, .corner-nav, .corner-foot, #edgeScrollThumb, #grainOverlay, #cursorCanvas, #preloader, .hero, #revealTrack, .ed-intro, #dilema, #cad, #replay, #bukti, #bode, .vault-grid, footer { display: none !important; }
+  #replikasi { padding: 0 !important; }
+  .manual-card { border: 2px solid #000 !important; box-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  #cursorCanvas, #preloader { display: none !important; }
+}

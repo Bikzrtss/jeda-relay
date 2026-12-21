@@ -1,0 +1,17 @@
+{
+  "frame_bytes": 24,
+  "ack_bytes": 18,
+  "datagrams_sent": 43381,
+  "valid_applied": 12759,
+  "duplicates_rejected": 12759,
+  "stale_conflict_rejected": 12759,
+  "crc_corrupted_rejected": 2552,
+  "auth_forged_quarantined": 2552,
+  "reboot_cycles_tested": 25,
+  "debt_preserved_across_reboot": 25,
+  "epoch_monotonic_upgrades": 25,
+  "checkpoints_verified": 18000,
+  "discrepancies": 0,
+  "avg_rtt_us": 246.04,
+  "python": "3.14.0"
+}
