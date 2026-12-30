@@ -622,6 +622,12 @@ window.JEDA_3D = (function () {
 
     let targetExplode = 0.72, currentExplode = 0.72, activePart = "04", viewMode = "studio";
     let targetCamPos = null, targetLookAt = null, running = true;
+    let xrayLensOn = false, lensX = 360, lensY = 260;
+    const xrayCanvas = document.getElementById("cadXrayCanvas");
+    const xrayCtx = xrayCanvas ? xrayCanvas.getContext("2d") : null;
+    const svgLines = document.getElementById("cadSvgLines");
+    const wireMatActive = new THREE.MeshBasicMaterial({ color: 0xf5b73b, wireframe: true });
+    const wireMatIdle = new THREE.MeshBasicMaterial({ color: 0x2af5c8, wireframe: true, transparent: true, opacity: 0.72 });
 
     function applyViewMode(mode) {
       viewMode = mode;
@@ -663,13 +669,18 @@ window.JEDA_3D = (function () {
 
     function resize() {
       const w = canvas.clientWidth || 720, h = canvas.clientHeight || 540;
-      renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.setSize(w, h, false);
+      if (xrayCanvas) { xrayCanvas.width = w * dpr; xrayCanvas.height = h * dpr; }
+      camera.aspect = w / Math.max(1, h);
+      camera.updateProjectionMatrix();
     }
     resize();
     window.addEventListener("resize", resize);
     new IntersectionObserver((entries) => { running = entries[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
 
     const tmpVec = new THREE.Vector3();
+    const baseVec = new THREE.Vector3();
     function tick() {
       requestAnimationFrame(tick);
       if (!running) return;
@@ -683,21 +694,50 @@ window.JEDA_3D = (function () {
         if (camera.position.distanceTo(targetCamPos) < 0.06) { targetCamPos = null; targetLookAt = null; }
       }
       controls.update();
+
+      // Optional X-Ray Lens Wireframe Pass copied into #cadXrayCanvas before PBR pass
+      if (xrayLensOn && xrayCanvas && xrayCtx) {
+        model.allMeshes.forEach((m) => { m.material = (m.userData.partId === activePart) ? wireMatActive : wireMatIdle; });
+        renderer.render(scene, camera);
+        xrayCtx.clearRect(0, 0, xrayCanvas.width, xrayCanvas.height);
+        xrayCtx.fillStyle = "#061119";
+        xrayCtx.fillRect(0, 0, xrayCanvas.width, xrayCanvas.height);
+        xrayCtx.drawImage(canvas, 0, 0, xrayCanvas.width, xrayCanvas.height);
+        applyViewMode(viewMode);
+      }
+
       renderer.render(scene, camera);
 
       const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      let lineHtml = "";
       Object.values(model.assemblies).forEach((a) => {
         tmpVec.copy(a.pinOffset);
         a.group.localToWorld(tmpVec);
         tmpVec.project(camera);
+
+        baseVec.set(0, 0, 0);
+        a.group.localToWorld(baseVec);
+        baseVec.project(camera);
+
         const el = pinEls[a.id];
         if (tmpVec.z > 1) el.style.display = "none";
         else {
+          const px = (tmpVec.x * 0.5 + 0.5) * cw;
+          const py = (-tmpVec.y * 0.5 + 0.5) * ch;
+          const bx = (baseVec.x * 0.5 + 0.5) * cw;
+          const by = (-baseVec.y * 0.5 + 0.5) * ch;
           el.style.display = "grid";
-          el.style.left = ((tmpVec.x * 0.5 + 0.5) * cw) + "px";
-          el.style.top = ((-tmpVec.y * 0.5 + 0.5) * ch) + "px";
+          el.style.left = px + "px";
+          el.style.top = py + "px";
+          if (currentExplode > 0.12 && svgLines) {
+            const col = a.id === activePart ? "#f5b73b" : "rgba(42,245,200,0.42)";
+            const sw = a.id === activePart ? "1.8" : "1.1";
+            lineHtml += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${a.id === activePart ? "none" : "3 3"}"/>` +
+                        `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.6" fill="${col}"/>`;
+          }
         }
       });
+      if (svgLines) svgLines.innerHTML = lineHtml;
     }
     tick();
 
@@ -706,6 +746,26 @@ window.JEDA_3D = (function () {
       setAutoRotate(on) { controls.autoRotate = !!on; },
       setViewMode: applyViewMode,
       selectPart,
+      setXrayLens(on, x, y) {
+        xrayLensOn = !!on;
+        if (typeof x === "number") lensX = x;
+        if (typeof y === "number") lensY = y;
+        if (on && canvas.clientWidth > 0) {
+          pointer.x = (lensX / canvas.clientWidth) * 2 - 1;
+          pointer.y = -(lensY / canvas.clientHeight) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(model.allMeshes, false);
+          if (hits.length > 0 && hits[0].object.userData.partId) return hits[0].object.userData.partId;
+        }
+        return activePart;
+      },
+      zoomStep(factor) {
+        const dir = camera.position.clone().sub(controls.target);
+        const len = Math.max(3.2, Math.min(14.5, dir.length() * factor));
+        dir.setLength(len);
+        targetLookAt = controls.target.clone();
+        targetCamPos = controls.target.clone().add(dir);
+      },
       resetView() { targetLookAt = new THREE.Vector3(0.35, 0.25, 0); targetCamPos = new THREE.Vector3(6.7, 4.3, 7.8); },
       setTheme(theme) {
         const isDark = theme !== "light";

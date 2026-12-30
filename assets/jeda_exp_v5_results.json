@@ -1,0 +1,422 @@
+{
+  "exp9a_exhaustive_enumeration": {
+    "2": {
+      "N": 2,
+      "theoretical_2N": 4,
+      "reachable_concrete_states": 48,
+      "total_full_states_analyzed": 64,
+      "transitions_verified": 288,
+      "deadlock_states": 0,
+      "jeda_p_has_starvation_cycle": false,
+      "jeda_p_max_confirmed_services_from_d0": 2,
+      "jeda_p_max_confirmed_services_any_state": 3,
+      "bebas_has_infinite_starvation_cycle": true,
+      "bebas_starvation_cycle_states": 16
+    },
+    "3": {
+      "N": 3,
+      "theoretical_2N": 6,
+      "reachable_concrete_states": 576,
+      "total_full_states_analyzed": 768,
+      "transitions_verified": 5760,
+      "deadlock_states": 0,
+      "jeda_p_has_starvation_cycle": false,
+      "jeda_p_max_confirmed_services_from_d0": 4,
+      "jeda_p_max_confirmed_services_any_state": 5,
+      "bebas_has_infinite_starvation_cycle": true,
+      "bebas_starvation_cycle_states": 256
+    },
+    "4": {
+      "N": 4,
+      "theoretical_2N": 8,
+      "reachable_concrete_states": 9216,
+      "total_full_states_analyzed": 12288,
+      "transitions_verified": 165888,
+      "deadlock_states": 0,
+      "jeda_p_has_starvation_cycle": false,
+      "jeda_p_max_confirmed_services_from_d0": 6,
+      "jeda_p_max_confirmed_services_any_state": 7,
+      "bebas_has_infinite_starvation_cycle": true,
+      "bebas_starvation_cycle_states": 4608
+    }
+  },
+  "exp9b_oos_alpha_validation": {
+    "0.05": {
+      "alpha": 0.05,
+      "t90_min": 45,
+      "noise_reduction_pct": 97.44,
+      "oos_Dasar_B": 2.655,
+      "oos_Dasar_D": 9.0457,
+      "oos_Dasar_U": 14.7786,
+      "oos_Dasar_W": 18.7489,
+      "oos_Kanal50_B": 4.4185,
+      "oos_Kanal50_U": 38.083,
+      "passes_3_criteria": false
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "t90_min": 22,
+      "noise_reduction_pct": 94.74,
+      "oos_Dasar_B": 2.6309,
+      "oos_Dasar_D": 9.7455,
+      "oos_Dasar_U": 14.3343,
+      "oos_Dasar_W": 18.29,
+      "oos_Kanal50_B": 4.3224,
+      "oos_Kanal50_U": 37.5758,
+      "passes_3_criteria": false
+    },
+    "0.2": {
+      "alpha": 0.2,
+      "t90_min": 11,
+      "noise_reduction_pct": 88.89,
+      "oos_Dasar_B": 2.6293,
+      "oos_Dasar_D": 10.464,
+      "oos_Dasar_U": 14.0345,
+      "oos_Dasar_W": 18.0,
+      "oos_Kanal50_B": 4.2282,
+      "oos_Kanal50_U": 37.0885,
+      "passes_3_criteria": false
+    },
+    "0.35": {
+      "alpha": 0.35,
+      "t90_min": 6,
+      "noise_reduction_pct": 78.79,
+      "oos_Dasar_B": 2.6231,
+      "oos_Dasar_D": 11.0833,
+      "oos_Dasar_U": 13.6706,
+      "oos_Dasar_W": 17.3694,
+      "oos_Kanal50_B": 4.2043,
+      "oos_Kanal50_U": 36.6642,
+      "passes_3_criteria": false
+    },
+    "0.5": {
+      "alpha": 0.5,
+      "t90_min": 4,
+      "noise_reduction_pct": 66.67,
+      "oos_Dasar_B": 2.6186,
+      "oos_Dasar_D": 11.6781,
+      "oos_Dasar_U": 13.295,
+      "oos_Dasar_W": 16.7428,
+      "oos_Kanal50_B": 4.2619,
+      "oos_Kanal50_U": 36.3318,
+      "passes_3_criteria": false
+    }
+  },
+  "exp9c_failure_boundaries": {
+    "extreme_asymmetric": {
+      "AsymPersistent": {
+        "policies": {
+          "Usia": {
+            "B": 8.7276,
+            "D": 3.9556,
+            "U": 11.512,
+            "W": 12.7783
+          },
+          "JEDA18": {
+            "B": 5.4521,
+            "D": 2.1927,
+            "U": 12.4404,
+            "W": 14.0678
+          },
+          "Tutup": {
+            "B": 5.2332,
+            "D": 2.3633,
+            "U": 12.4755,
+            "W": 14.1161
+          },
+          "Bebas": {
+            "B": 2.9272,
+            "D": 0.9687,
+            "U": 14.9364,
+            "W": 19.9078
+          },
+          "JEDA-P": {
+            "B": 3.2065,
+            "D": 2.6657,
+            "U": 13.5142,
+            "W": 16.4511
+          },
+          "JEDA-PA": {
+            "B": 3.1483,
+            "D": 2.1336,
+            "U": 14.1403,
+            "W": 17.5561
+          },
+          "Opt-Biaya": {
+            "B": 2.9985,
+            "D": 1.6691,
+            "U": 14.2884,
+            "W": 18.3022
+          }
+        },
+        "JEDA-PA_vs_Bebas_B": {
+          "mean_diff": 0.22111,
+          "ci_lo": 0.19915,
+          "ci_hi": 0.24307,
+          "cohen_dz": 0.624,
+          "p_raw": 4.114234912663247e-89
+        },
+        "JEDA-PA_vs_JEDA18_B": {
+          "mean_diff": -2.3038,
+          "ci_lo": -2.38553,
+          "ci_hi": -2.22207,
+          "cohen_dz": -1.747,
+          "p_raw": 4.733894719743178e-165
+        },
+        "JEDA-PA_vs_Bebas_W": {
+          "mean_diff": -2.35167,
+          "ci_lo": -2.48151,
+          "ci_hi": -2.22182,
+          "cohen_dz": -1.123,
+          "p_raw": 3.909691438873721e-133
+        }
+      },
+      "CompoundExtreme": {
+        "policies": {
+          "Usia": {
+            "B": 25.8255,
+            "D": 6.1288,
+            "U": 60.3983,
+            "W": 63.2761
+          },
+          "JEDA18": {
+            "B": 22.9134,
+            "D": 6.5299,
+            "U": 60.5007,
+            "W": 63.4594
+          },
+          "Tutup": {
+            "B": 22.8959,
+            "D": 6.5391,
+            "U": 60.5027,
+            "W": 63.4578
+          },
+          "Bebas": {
+            "B": 13.0316,
+            "D": 5.0113,
+            "U": 62.5273,
+            "W": 70.925
+          },
+          "JEDA-P": {
+            "B": 13.9613,
+            "D": 8.3562,
+            "U": 61.4082,
+            "W": 66.1911
+          },
+          "JEDA-PA": {
+            "B": 13.3082,
+            "D": 7.6381,
+            "U": 61.7408,
+            "W": 67.1394
+          },
+          "Opt-Biaya": {
+            "B": 14.3687,
+            "D": 7.665,
+            "U": 61.1135,
+            "W": 65.9389
+          }
+        },
+        "JEDA-PA_vs_Bebas_B": {
+          "mean_diff": 0.27667,
+          "ci_lo": 0.15859,
+          "ci_hi": 0.39475,
+          "cohen_dz": 0.145,
+          "p_raw": 1.4244325560023532e-12
+        },
+        "JEDA-PA_vs_JEDA18_B": {
+          "mean_diff": -9.60514,
+          "ci_lo": -9.90292,
+          "ci_hi": -9.30736,
+          "cohen_dz": -1.999,
+          "p_raw": 5.510799026901916e-164
+        },
+        "JEDA-PA_vs_Bebas_W": {
+          "mean_diff": -3.78556,
+          "ci_lo": -3.97404,
+          "ci_hi": -3.59707,
+          "cohen_dz": -1.245,
+          "p_raw": 2.379267890067889e-141
+        }
+      }
+    },
+    "ingress_failure_boundary": {
+      "0pct": {
+        "drop_pct": 0,
+        "means_B": {
+          "JEDA18": 7.385,
+          "JEDA-P": 2.7275,
+          "JEDA-PA": 2.6293,
+          "Bebas": 2.5956,
+          "JEDA-PA_LocalRetry": 2.5672
+        },
+        "means_W": {
+          "JEDA18": 13.04,
+          "JEDA-P": 17.03,
+          "JEDA-PA": 18.0,
+          "Bebas": 27.59,
+          "JEDA-PA_LocalRetry": 27.54
+        },
+        "JEDA-P_vs_Bebas_dB": 0.13185,
+        "JEDA-PA_vs_Bebas_dB": 0.03361,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.02843
+      },
+      "10pct": {
+        "drop_pct": 10,
+        "means_B": {
+          "JEDA18": 7.6019,
+          "JEDA-P": 2.9072,
+          "JEDA-PA": 2.8006,
+          "Bebas": 2.7962,
+          "JEDA-PA_LocalRetry": 2.7023
+        },
+        "means_W": {
+          "JEDA18": 13.29,
+          "JEDA-P": 17.25,
+          "JEDA-PA": 18.14,
+          "Bebas": 27.76,
+          "JEDA-PA_LocalRetry": 27.65
+        },
+        "JEDA-P_vs_Bebas_dB": 0.11102,
+        "JEDA-PA_vs_Bebas_dB": 0.00435,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.09394
+      },
+      "15pct": {
+        "drop_pct": 15,
+        "means_B": {
+          "JEDA18": 7.7134,
+          "JEDA-P": 3.0305,
+          "JEDA-PA": 2.8991,
+          "Bebas": 2.9143,
+          "JEDA-PA_LocalRetry": 2.8536
+        },
+        "means_W": {
+          "JEDA18": 13.4,
+          "JEDA-P": 17.34,
+          "JEDA-PA": 18.26,
+          "Bebas": 27.87,
+          "JEDA-PA_LocalRetry": 27.78
+        },
+        "JEDA-P_vs_Bebas_dB": 0.11625,
+        "JEDA-PA_vs_Bebas_dB": -0.01514,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.06069
+      },
+      "20pct": {
+        "drop_pct": 20,
+        "means_B": {
+          "JEDA18": 7.8379,
+          "JEDA-P": 3.1495,
+          "JEDA-PA": 3.0048,
+          "Bebas": 3.0413,
+          "JEDA-PA_LocalRetry": 2.9146
+        },
+        "means_W": {
+          "JEDA18": 13.55,
+          "JEDA-P": 17.46,
+          "JEDA-PA": 18.36,
+          "Bebas": 27.87,
+          "JEDA-PA_LocalRetry": 27.91
+        },
+        "JEDA-P_vs_Bebas_dB": 0.10824,
+        "JEDA-PA_vs_Bebas_dB": -0.03644,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.12667
+      },
+      "35pct": {
+        "drop_pct": 35,
+        "means_B": {
+          "JEDA18": 8.3548,
+          "JEDA-P": 3.5814,
+          "JEDA-PA": 3.461,
+          "Bebas": 3.5293,
+          "JEDA-PA_LocalRetry": 3.3315
+        },
+        "means_W": {
+          "JEDA18": 14.07,
+          "JEDA-P": 17.99,
+          "JEDA-PA": 18.81,
+          "Bebas": 27.95,
+          "JEDA-PA_LocalRetry": 28.46
+        },
+        "JEDA-P_vs_Bebas_dB": 0.05208,
+        "JEDA-PA_vs_Bebas_dB": -0.06829,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.19778
+      },
+      "50pct": {
+        "drop_pct": 50,
+        "means_B": {
+          "JEDA18": 9.1311,
+          "JEDA-P": 4.2903,
+          "JEDA-PA": 4.1795,
+          "Bebas": 4.3058,
+          "JEDA-PA_LocalRetry": 4.0619
+        },
+        "means_W": {
+          "JEDA18": 14.84,
+          "JEDA-P": 18.69,
+          "JEDA-PA": 19.39,
+          "Bebas": 28.1,
+          "JEDA-PA_LocalRetry": 29.24
+        },
+        "JEDA-P_vs_Bebas_dB": -0.01556,
+        "JEDA-PA_vs_Bebas_dB": -0.1263,
+        "JEDA-PA_LocalRetry_vs_Bebas_dB": -0.24389
+      }
+    }
+  },
+  "exp9d_cost_bom_trl5": {
+    "bom_2unit_trl5": [
+      {
+        "kode": "01",
+        "komponen": "2x Modul MCU ESP32-S3-WROOM-1 + Transceiver LoRa SX1262 AS923 + TCXO",
+        "qty": "2 set",
+        "satuan_rp": 385000,
+        "total_rp": 770000
+      },
+      {
+        "kode": "02",
+        "komponen": "2x Memori FRAM SPI MB85RS256B (32 KB) + Kripto ATECC608B + RTC DS3231SN",
+        "qty": "2 set",
+        "satuan_rp": 215000,
+        "total_rp": 430000
+      },
+      {
+        "kode": "03",
+        "komponen": "2x Layar E-Ink 2,13 inci Bistabil + Sakelar Fisik SOS Darurat IP67 + PCB 4-Lapis",
+        "qty": "2 set",
+        "satuan_rp": 390000,
+        "total_rp": 780000
+      },
+      {
+        "kode": "04",
+        "komponen": "2x Baterai LiFePO4 3,2 V 6.000 mAh (19,2 Wh) + BMS + Pengisi MPPT Surya",
+        "qty": "2 set",
+        "satuan_rp": 420000,
+        "total_rp": 840000
+      },
+      {
+        "kode": "05",
+        "komponen": "2x Panel Surya Lipat Monokristalin 10 Wp + Konektor Penerbangan GX16 IP67",
+        "qty": "2 set",
+        "satuan_rp": 360000,
+        "total_rp": 720000
+      },
+      {
+        "kode": "06",
+        "komponen": "2x Sasis Aluminium/ABS IP67 + Antena Fiberglass 5 dBi 923 MHz + Penangkal Petir SMA",
+        "qty": "2 set",
+        "satuan_rp": 610000,
+        "total_rp": 1220000
+      },
+      {
+        "kode": "07",
+        "komponen": "Alat Uji Arus Shunt USB/INA226, Atenuator RF 30 dB, Kabel Koaksial & Cadangan 12%",
+        "qty": "1 paket",
+        "satuan_rp": 700000,
+        "total_rp": 700000
+      }
+    ],
+    "total_2unit_rp": 5460000,
+    "per_unit_core_rp": 2380000,
+    "note": "Estimasi harga ritel komponen rekayasa Indonesia (2026) untuk 2 unit uji TRL 5 beserta instrumen uji arus/RF dasar; bukan penawaran produksi massal."
+  },
+  "elapsed_sec": 122.31
+}

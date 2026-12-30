@@ -715,7 +715,7 @@
   if ($("cadCanvas") && window.JEDA_3D) {
     window.JEDA_3D.initCadStudio($("cadCanvas"), $("cadPinsLayer"), (id) => {
       activePartId = id; renderPartList(); renderPartDetail(id);
-    }).then((api) => { cad3d = api; cad3d.setTheme(theme); }).catch((e) => console.warn(e));
+    }).then((api) => { cad3d = api; window.JEDA_CAD_API = api; cad3d.setTheme(theme); }).catch((e) => console.warn(e));
   }
 
   if (STATS.Dasar && STATS.Dasar["JEDA-PA"] && STATS.Dasar["JEDA18"]) {

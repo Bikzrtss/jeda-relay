@@ -4,21 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080c11">
-  <meta name="description" content="JEDA — Satu Giliran untuk Mengoreksi Status Jalan Saat Jaringan Posko Pulih. Koreografi 3D/4D, Evaluasi 156.000 Pengujian, dan Penapis Digital Bode H(z) oleh Tim EgoSpiking Universitas Brawijaya.">
+  <meta name="description" content="JEDA — Satu Giliran untuk Mengoreksi Status Jalan Saat Jaringan Posko Pulih. Koreografi 3D/4D, Meja Verifikasi Interaktif #demo, Evaluasi 156.000 Pengujian, Enumerasi Ruang Keadaan, dan Kalkulator TRL-5 oleh Tim EgoSpiking Universitas Brawijaya.">
   <title>JEDA — Satu Giliran untuk Mengoreksi Status Jalan · Tim EgoSpiking UB</title>
 
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23080c11'/%3E%3Crect x='12' y='12' width='40' height='40' rx='3' fill='none' stroke='%232af5c8' stroke-width='3'/%3E%3Crect x='22' y='22' width='20' height='20' fill='%23f5b73b'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23080c11'/%3E%3Crect x='12' y='12' width='40' height='40' rx='4' fill='none' stroke='%232af5c8' stroke-width='3.5'/%3E%3Crect x='22' y='22' width='20' height='20' rx='2' fill='%23f5b73b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/workbench_upgrade.css">
 </head>
 <body>
-  <a href="#dilema" class="skip-link" data-i18n="skip">Loncat ke laboratorium data</a>
+  <a href="#demo" class="skip-link" data-i18n="skip">Loncat ke laboratorium data</a>
+
+  <!-- Top 4px Live Scroll Progress Bar (titian-kerja & hashwatt signature) -->
+  <div class="kemajuan" aria-hidden="true"></div>
 
   <!-- Cinematic 000% -> 100% Retro-Industrial Preloader -->
   <div id="preloader" aria-hidden="true">
     <div class="pre-top">
       <span>JEDA · TIM EGOSPIKING UNIVERSITAS BRAWIJAYA</span>
-      <span>156.000 RUN · 43.381 UDP · TRL 4</span>
+      <span>156.000 RUN · 24.000 AUDIT RUANG-BERSIH · TRL 4</span>
     </div>
     <div class="pre-pct" id="prePct">000<em>%</em></div>
     <div class="retro-stripes"><i></i><i></i><i></i><i></i></div>
@@ -29,33 +33,47 @@
   <canvas id="cursorCanvas" aria-hidden="true"></canvas>
   <div id="edgeScrollThumb" aria-hidden="true"></div>
 
-  <!-- 4-Corner Minimal Sony Walkman / Kas Esok Fixed Chrome -->
-  <a class="corner-brand" href="#awal">
-    <span class="brand-slab">JEDA</span>
-    <span class="brand-script" data-i18n="brand_sub">Satu Giliran</span>
-  </a>
+  <!-- Floating 3-Part Pill Header (titian-kerja & hashwatt architecture + JEDA palette) -->
+  <header class="atas" aria-label="Navigasi utama">
+    <a class="merek-pil" href="#awal">
+      <span class="merek-ikon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="2" width="12" height="12" rx="2.5" stroke="#2af5c8" stroke-width="1.6"/>
+          <rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1" fill="#f5b73b"/>
+        </svg>
+      </span>
+      <span class="merek-teks">JEDA</span>
+      <span class="merek-sub" data-i18n="brand_sub">Satu Giliran</span>
+    </a>
 
-  <nav class="corner-nav" aria-label="Navigasi utama">
-    <button type="button" class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
-    <div class="corner-links" id="navLinks">
+    <nav class="nav-pil" id="mainNavPil" aria-label="Bagian halaman">
       <a href="#revealTrack" data-i18n="nav_story">Koreografi</a>
-      <a href="#dilema" data-i18n="nav_dilemma">Dilema 2 Pos</a>
-      <a href="#cad" data-i18n="nav_cad">Studio CAD 3D</a>
-      <a href="#replay" data-i18n="nav_replay">Jejak 180m</a>
-      <a href="#bukti" data-i18n="nav_evidence">Bukti 156K</a>
-      <a href="#bode" data-i18n="nav_bode">Bode &amp; Bingkai</a>
-      <a href="#replikasi" data-i18n="nav_card">Kartu Lapangan</a>
+      <a href="#cad" data-i18n="nav_3d">Instrumen 3D</a>
+      <a href="#rincian" data-i18n="nav_comp">Komponen</a>
+      <a href="#alur" data-i18n="nav_flow">Alur &amp; Tirai</a>
+      <a href="#demo" data-i18n="nav_demo">Demo Posko</a>
+      <a href="#bukti" data-i18n="nav_proof">Bukti 156K</a>
+      <a href="#biaya" data-i18n="nav_cost">Biaya TRL-5</a>
+    </nav>
+
+    <div class="aksi-atas">
+      <button type="button" class="pil-tombol emas" id="btnStartTour" data-i18n="btn_tour">Tur Panduan</button>
+      <button type="button" class="pil-tombol" id="btnSound" aria-pressed="false" aria-label="Suara instrumen">
+        <svg class="suara-ikon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 6.2H5.2L8.8 3.2V12.8L5.2 9.8H2.5V6.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path class="ombak" d="M11.2 5.4C12.1 6.2 12.6 7.1 12.6 8C12.6 8.9 12.1 9.8 11.2 10.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="ombak" d="M13 3.8C14.3 5 15 6.4 15 8C15 9.6 14.3 11 13 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="btn_sound">Suara</span>
+      </button>
+      <button type="button" class="pil-tombol" id="fxToggle" aria-pressed="true" data-i18n="fx_on">Kuas: Aktif</button>
+      <button type="button" class="pil-tombol" data-theme-btn="dark" aria-pressed="true" aria-label="Tema gelap">☾</button>
+      <button type="button" class="pil-tombol" data-theme-btn="light" aria-pressed="false" aria-label="Tema terang">☀</button>
+      <button type="button" class="pil-tombol" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" class="pil-tombol" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="pil-tombol nav-mobile-btn" id="btnNavMobile" aria-label="Menu">☰</button>
     </div>
-    <div class="corner-tools">
-      <button type="button" id="fxToggle" aria-pressed="true" data-i18n="fx_on">Kuas: Aktif</button>
-      <span class="sep"></span>
-      <button type="button" data-lang="id" aria-pressed="true">ID</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <span class="sep"></span>
-      <button type="button" data-theme-btn="dark" aria-pressed="true" aria-label="Gelap">☾</button>
-      <button type="button" data-theme-btn="light" aria-pressed="false" aria-label="Terang">☀</button>
-    </div>
-  </nav>
+  </header>
 
   <div class="corner-foot" data-i18n="corner_foot">
     Purwarupa riset komputasional TRL 4 · Tim EgoSpiking · Universitas Brawijaya · 2027
@@ -70,16 +88,15 @@
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
 
-    <!-- Vertical Tategaki Telemetry Spec Lines -->
     <div class="tategaki-specs" aria-hidden="true">
       <div class="v-col" data-i18n="tate_1">AMBANG ANALITIK τ* 18 MNT</div>
-      <div class="v-col" data-i18n="tate_2">BINGKAI BUKU UTANG 24 BYTE</div>
+      <div class="v-col" data-i18n="tate_2">BINGKAI BUKU UTANG 24 BITA</div>
       <div class="v-col" data-i18n="tate_3">156.000 SIMULASI BERPASANGAN</div>
     </div>
 
     <div class="hero-inner">
       <div class="hero-copy">
-        <div class="hero-kicker" data-i18n="hero_kicker">Golden Quill 2027 · Subtema Teknologi, AI &amp; Transformasi Digital</div>
+        <div class="pita-bab" data-scramble data-i18n="hero_kicker">Golden Quill 2027 · Subtema Teknologi, AI &amp; Transformasi Digital</div>
         <h1 class="hero-h1 brush-zone">
           <span class="ghost-4d nothin-touch" data-text="Satu giliran untuk" data-i18n="hero_h1_line1">Satu giliran untuk</span><br>
           <span class="ghost-4d line-accent nothin-touch" data-text="mengoreksi status jalan" data-i18n="hero_h1_line2">mengoreksi status jalan</span><br>
@@ -87,13 +104,12 @@
         </h1>
         <p class="hero-dek" data-i18n="hero_dek">Ketika kanal radio posko pascabencana terbuka untuk satu paket singkat, penjadwal JEDA-P dan JEDA-PA meminjam satu giliran bagi laporan penutupan jalan—lalu mengunci pelunasan deterministik agar pos sunyi tak pernah terlantar.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#revealTrack" data-i18n="cta_scroll">Mulai Koreografi Gulir ↓</a>
-          <a class="btn btn-outline" href="#dilema" data-i18n="cta_lab">Buka Meja Uji 2 Pos</a>
+          <a class="btn btn-primary" href="#demo">Mulai Demo Posko 2 Menit →</a>
+          <a class="btn btn-outline" href="#revealTrack" data-i18n="cta_scroll">Mulai Koreografi Gulir ↓</a>
         </div>
       </div>
 
-      <!-- Interactive Mini Retro Oscilloscope CRT Monitor (clicks straight to #dilema) -->
-      <a href="#dilema" class="mini-crt" aria-label="Buka simulator dua pos">
+      <a href="#demo" class="mini-crt" aria-label="Buka meja demo posko">
         <div class="crt-bezel">
           <canvas id="crtCanvas" width="380" height="280"></canvas>
         </div>
@@ -107,7 +123,7 @@
   </section>
 
   <!-- ======================================================================
-       CINEMATIC PINNED VIRTUAL SCROLL TRACK (#revealTrack — 680svh)
+       PRESERVED SIGNATURE SCROLL CHOREOGRAPHY (#revealTrack — 680svh)
        Act 1: 3D Extruded + 4D Neon-Ghost Fly-Through "J E D A"
        Act 2: Monumental 4D Ghost Emblem + Rising 4-Band Instrument Stripes
        Act 3: Full-Viewport Scroll-Driven 3D JEDA-NODE R1 Exploding Prototype
@@ -116,10 +132,8 @@
        ====================================================================== -->
   <section id="revealTrack" aria-label="Koreografi visual gulir JEDA">
     <div id="revealStage">
-      <!-- Act 1: 3D Extruded Metallic + 4D Neon-Ghost Fly-Through Letters -->
       <canvas id="flyLettersCanvas" class="stage-layer" aria-hidden="true"></canvas>
 
-      <!-- Act 2: Monumental 4D Ghost Emblem Lockup -->
       <div id="emblemLayer" class="stage-layer">
         <div class="emblem-lockup" id="emblemLockup">
           <div class="emblem-slab ghost-4d" data-text="JEDA">JEDA</div>
@@ -128,10 +142,9 @@
         </div>
       </div>
 
-      <!-- Act 3: Full-Viewport Scroll-Driven 3D JEDA-NODE R1 Hardware Stage -->
       <div id="protoStageLayer" class="stage-layer">
         <canvas id="protoScrollCanvas" aria-label="Animasi 3D perangkat JEDA-NODE R1 bereaksi terhadap guliran"></canvas>
-        <div class="proto-tategaki" aria-hidden="true">JEDA-NODE R1 · LORA AS923 · FRAM 64KB · IP67</div>
+        <div class="proto-tategaki" aria-hidden="true">JEDA-NODE R1 · LORA 921,5 MHZ · FRAM 32KB · IP67</div>
 
         <article class="detail-beat pos-tr" id="beat1">
           <div class="beat-kicker" data-i18n="beat1_kicker">01 · BENTURAN DI SLOT PERTAMA</div>
@@ -142,13 +155,13 @@
         <article class="detail-beat pos-bl" id="beat2">
           <div class="beat-kicker" data-i18n="beat2_kicker">02 · DELAPAN RAKITAN &amp; BIT UTANG FRAM</div>
           <h3 data-i18n="beat2_title">Papan JEDA-CORE v2.4 mengunci utang giliran tahan mati daya.</h3>
-          <p data-i18n="beat2_body">Saat rakitan JEDA-NODE R1 terurai, memori non-volatil FRAM 64Kb bersama ESP32-S3 dan radio Semtech SX1262 menyimpan bit utang dan session epoch. Sekalipun listrik posko padam total, pelunasan ke pos tertua tetap terjamin dalam batas 2N slot.</p>
+          <p data-i18n="beat2_body">Saat rakitan JEDA-NODE R1 terurai, memori non-volatil FRAM 32 KB bersama ESP32-S3 dan radio Semtech SX1262 menyimpan bit utang dan session epoch. Sekalipun listrik posko padam total, pelunasan ke pos tertua tetap terjamin dalam batas 2N transaksi.</p>
         </article>
 
         <article class="detail-beat pos-tl" id="beat3">
           <div class="beat-kicker" data-i18n="beat3_kicker">03 · PENAPIS H(z) &amp; KEMANDIRIAN 75 JAM</div>
           <h3 data-i18n="beat3_title">Adaptif terhadap pudar kanal, mandiri oleh LiFePO4 dan surya 10 Wp.</h3>
-          <p data-i18n="beat3_body">Fungsi alih EWMA H(z) = 0,2/(1 − 0,8z⁻¹) mengendalikan ambang τ adaptif secara real-time, sementara bingkai 24-byte (ToA 370,7 ms pada LoRa AS923 SF10) dan baterai LiFePO4 6000 mAh menopang 75 jam operasi padat.</p>
+          <p data-i18n="beat3_body">Fungsi alih EWMA H(z) = 0,2/(1 − 0,8z⁻¹) mengendalikan ambang τ adaptif, sementara bingkai 24 bita (ToA 370,69 ms pada LoRa 921,5 MHz SF10) dan baterai LiFePO4 6.000 mAh menopang 75 jam operasi padat.</p>
         </article>
 
         <div class="proto-progress-hud" aria-hidden="true">
@@ -158,13 +171,9 @@
         </div>
       </div>
 
-      <!-- Rising 4-Band Retro-Industrial Spectrum Stripes -->
       <div id="stageStripes" class="retro-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-      <!-- Act 4: Retro-Industrial Tile Mosaic Wipe -->
       <canvas id="mosaicShaderCanvas" class="stage-layer" aria-hidden="true"></canvas>
 
-      <!-- Act 5: Monumental "156.000" 5-Card 3D Perspective Evidence Carousel -->
       <div id="carouselLayer" class="stage-layer">
         <div class="giant-num-backdrop ghost-4d" data-text="156.000">156.000</div>
         <div class="carousel-stage" id="carouselStage"></div>
@@ -180,36 +189,36 @@
   </section>
 
   <!-- ======================================================================
-       INTERACTIVE ENGINEERING WORKBENCH (#workbench)
+       UPGRADED ENGINEERING WORKBENCH (#workbench — TITIAN-KERJA & HASHWATT)
        ====================================================================== -->
   <main id="workbench">
     <!-- Editorial Manifesto + 5-Card Staggered Specimen Strip -->
     <section class="ed-intro">
       <div class="wrap">
-        <div class="scramble-pill" data-scramble data-i18n="ed_eyebrow">Ringkasan Temuan Terverifikasi</div>
+        <div class="pita-bab" data-scramble data-i18n="ed_eyebrow">Ringkasan Temuan Terverifikasi</div>
         <h2 class="ed-big-quote brush-zone nothin-touch" data-i18n="ed_headline">JEDA lahir dari ketegangan nyata antara kecepatan menutup bahaya dan keadilan kabar pos terpencil.</h2>
         <div class="scatter-strip reveal">
-          <article class="sc-card">
+          <article class="sc-card kartu-chamfer">
             <div class="sc-kicker" data-i18n="sc1_k">GALAT SALAH TERBUKA</div>
             <div class="sc-val" id="scFo">2,69%</div>
             <p data-i18n="sc1_p">Rata-rata salah terbuka JEDA-PA pada kondisi dasar (1.000 benih berpasangan).</p>
           </article>
-          <article class="sc-card">
+          <article class="sc-card kartu-chamfer">
             <div class="sc-kicker" data-i18n="sc2_k">REDUKSI RELATIF</div>
             <div class="sc-val" id="scDrop">−63,5%</div>
             <p data-i18n="sc2_p">Penurunan salah terbuka JEDA-PA dibanding JEDA 18 (7,38% → 2,69%; p &lt; 0,001).</p>
           </article>
-          <article class="sc-card">
-            <div class="sc-kicker" data-i18n="sc3_k">SKALA PENGUJIAN</div>
-            <div class="sc-val">156.000</div>
-            <p data-i18n="sc3_p">13 kebijakan × 12 skenario stres × 1.000 benih plus 72.000 run sapuan ambang τ.</p>
+          <article class="sc-card kartu-chamfer">
+            <div class="sc-kicker">ENUMERASI &amp; RUANG-BERSIH</div>
+            <div class="sc-val">24.000</div>
+            <p>Lintasan terverifikasi ruang-bersih (|Δ| &lt; 10⁻⁵) + 13.120 keadaan penuh batas 2N − 1.</p>
           </article>
-          <article class="sc-card">
+          <article class="sc-card kartu-chamfer">
             <div class="sc-kicker" data-i18n="sc4_k">AUDIT SOKET UDP V2</div>
             <div class="sc-val" id="scUdp">43.381</div>
-            <p data-i18n="sc4_p">Datagram 24-byte (CRC-16 + HMAC-SHA256) terverifikasi dengan nol selisih peta.</p>
+            <p data-i18n="sc4_p">Datagram 24 bita (CRC-16 + HMAC-SHA256) terverifikasi dengan nol selisih peta.</p>
           </article>
-          <article class="sc-card">
+          <article class="sc-card kartu-chamfer">
             <div class="sc-kicker" data-i18n="sc5_k">KETAHANAN REBOOT</div>
             <div class="sc-val">25 / 25</div>
             <p data-i18n="sc5_p">Siklus mati-nyala paksa saat bit utang aktif, seluruhnya pulih utuh via FRAM/WAL.</p>
@@ -218,18 +227,388 @@
       </div>
     </section>
 
-    <!-- 02 / INTERACTIVE TWO-POST DILEMMA BENCH -->
-    <section id="dilema" class="band band-alt">
+    <!-- ====================================================================
+         SECTION 01: 360° CAD STUDIO + LIVE CIRCULAR X-RAY LENS (#cad)
+         ==================================================================== -->
+    <section id="cad" class="band">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec2_pill">Meja Uji Keputusan Dua Pos</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec2_h2">Satu celah transmisi, dua tuntutan keselamatan, satu buku utang.</h2>
+            <div class="pita-bab" data-scramble data-i18n="sec3_pill">01 · INSPEKSI PERANGKAT KERAS 360° &amp; LENSA X-RAY</div>
+            <h2 class="brush-zone nothin-touch" data-i18n="sec3_h2">JEDA-NODE R1: Bedah bebas delapan rakitan secara interaktif.</h2>
           </div>
-          <p data-i18n="sec2_p">Tentukan sendiri pos mana yang memakai slot pertama saat radio pulih, lalu amati tiga fase deterministik JEDA-P bekerja.</p>
+          <p data-i18n="sec3_p">Putar 360° sesuka hati, geser penggaris urai 0–100%, aktifkan Lensa X-Ray bundar untuk memindai rangka internal, dan klik pin 01–08.</p>
         </div>
 
-        <div class="scrolly-grid">
+        <div class="cad-shell reveal">
+          <div class="cad-viewport-card">
+            <div class="cad-topbar">
+              <div class="seg-group">
+                <button type="button" id="cadTab3d" aria-pressed="true" data-i18n="tab_3d">Model CAD 3D</button>
+                <button type="button" id="cadTabStudio" aria-pressed="false" data-i18n="tab_studio">Foto Studio PBR</button>
+              </div>
+              <div class="seg-group" id="cadRenderModes">
+                <button type="button" data-view="studio" aria-pressed="true" data-i18n="mode_studio">Permukaan PBR</button>
+                <button type="button" data-view="wire" aria-pressed="false" data-i18n="mode_wire">Rangka Kawat</button>
+                <button type="button" data-view="xray" aria-pressed="false" data-i18n="mode_xray">Tembus Pandang</button>
+              </div>
+              <button type="button" class="pil-tombol emas" id="btnXrayLens" aria-pressed="false" data-i18n="btn_xray">Lensa X-Ray</button>
+            </div>
+
+            <div class="cad-stage-wrap" id="cadStageWrap">
+              <canvas id="cadCanvas" aria-label="Model 3D interaktif JEDA-NODE R1"></canvas>
+              <canvas id="cadXrayCanvas" aria-hidden="true"></canvas>
+              <svg id="cadSvgLines" class="svg-garis-3d" aria-hidden="true"></svg>
+              <div class="cincin-xray" id="xrayRing" aria-hidden="true">
+                <div class="lencana-xray" id="xrayBadge">04 — Papan Utama JEDA-CORE</div>
+              </div>
+              <div id="cadPinsLayer"></div>
+              <div id="cadStudioGallery">
+                <figure>
+                  <img src="assets/jeda_node_studio.jpg" alt="Render studio PBR JEDA-NODE R1 terakit">
+                  <figcaption data-i18n="fig_cap_1">JEDA-NODE R1 — Rakitan Utuh Studio PBR</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/jeda_node_exploded.jpg" alt="Render studio PBR delapan lapisan terurai JEDA-NODE R1">
+                  <figcaption data-i18n="fig_cap_2">JEDA-NODE R1 — Susunan Terurai Delapan Lapis</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="kendali-bawah">
+              <div class="explode-control">
+                <span data-i18n="lbl_explode">Urai</span>
+                <input type="range" class="penggaris" id="explodeSlider" min="0" max="100" value="72" aria-label="Persentase urai rakitan 3D">
+                <output id="explodeOut" style="min-width:38px;color:var(--amber);font-weight:800">72%</output>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="btn btn-outline btn-sm" id="btnAutoRot" aria-pressed="true" data-i18n="btn_autorot_on">Putar 360°: Aktif</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnExplodeFull" data-i18n="btn_explode_all">Urai Penuh</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAssemble" data-i18n="btn_assemble">Rakit</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnZoomIn" aria-label="Perbesar">+</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnZoomOut" aria-label="Perkecil">−</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnResetCam" data-i18n="btn_reset_cam">Ulangi</button>
+              </div>
+            </div>
+
+            <div class="jujur-alat">
+              <span><strong>Status Validasi TRL 4:</strong> Rancangan perangkat konseptual &amp; verifikasi soket UDP lokal 43.381 datagram.</span>
+              <span>Frekuensi dalam-pita: <strong>921,5 MHz</strong> (Permen Komdigi 2/2025 · DC ≤ 1%)</span>
+            </div>
+          </div>
+
+          <aside class="cad-inspector">
+            <div class="font-mono" style="font-size:0.73rem;color:var(--amber)" data-i18n="insp_title">Daftar Komponen Bernomor (01–08)</div>
+            <div class="part-list" id="partList"></div>
+            <div class="part-detail-card" id="partDetail" style="border-top:4px solid var(--amber)">
+              <h4 id="pdTitle">04 — Papan Utama JEDA-CORE v2.4</h4>
+              <p id="pdDesc"></p>
+              <div class="spec-grid">
+                <div class="spec-item"><span data-i18n="spec_mat">Material &amp; IC</span><strong id="pdMat">-</strong></div>
+                <div class="spec-item"><span data-i18n="spec_mass">Massa &amp; Daya</span><strong id="pdMass">-</strong></div>
+                <div class="spec-item"><span data-i18n="spec_role">Peran di JEDA-P</span><strong id="pdRole">-</strong></div>
+                <div class="spec-item"><span data-i18n="spec_mit">Pengaman Lapangan</span><strong id="pdMit">-</strong></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01B: 4-GROUP HARDWARE SPECIFICATION MATRIX (#rincian)
+         (Exact titian-kerja & hashwatt .kelompok-rincian layout)
+         ==================================================================== -->
+    <section id="rincian" class="band band-alt">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="pita-bab" data-scramble>01B · RINCIAN EMPAT KELOMPOK RAKITAN</div>
+            <h2 class="brush-zone nothin-touch">Setiap komponen menjawab satu celah kegagalan komunikasi darurat.</h2>
+          </div>
+          <p>Klik kartu komponen mana pun di bawah ini untuk memutar dan memfokuskan model CAD 3D JEDA-NODE R1 ke rakitan terkait.</p>
+        </div>
+
+        <div class="kelompok-rincian reveal">
+          <div class="kategori-kiri">
+            <div class="kode-kel">KELOMPOK 01</div>
+            <h3>Radio Pita 921,5 MHz &amp; Jalur Darurat</h3>
+            <p>Menjamin pesan ancaman jiwa tidak pernah tertahan antrean status jalan rutin.</p>
+          </div>
+          <div class="grid-rinci-kanan">
+            <article class="kartu-rinci" data-focus-part="01">
+              <div class="kr-top"><span>RAKITAN 01</span><span>Fokus 3D →</span></div>
+              <h4>Antena Fiberglass 5 dBi &amp; Transceiver SX1262</h4>
+              <p>Memancarkan bingkai 24 bita pada kanal 921,5 MHz (SF10, BW 125 kHz, waktu pancar 370,69 ms; porsi 0,618% per menit).</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>Patuh batas duty cycle 1% Permen Komdigi No. 2/2025 dengan anggaran rugi lintasan 161,0 dB (~13,8 km NLOS).</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>Paket panjang melampaui batas regulasi atau runtuh saat pudar beruntun Gilbert-Elliott.</dd></div>
+              </dl>
+            </article>
+            <article class="kartu-rinci" data-focus-part="03">
+              <div class="kr-top"><span>RAKITAN 03</span><span>Fokus 3D →</span></div>
+              <h4>Sakelar Fisik SOS Darurat Berpelindung Ganda</h4>
+              <p>Jalur interupsi perangkat keras dengan tutup pengaman lipat aluminium yang memotong seluruh antrean penjadwalan rutin.</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>Memisahkan tegas panggilan penyelamatan jiwa dari pembaruan status infrastruktur jalan.</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>Risiko pesan darurat tertahan di belakang antrean pelunasan utang giliran.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="kelompok-rincian reveal">
+          <div class="kategori-kiri">
+            <div class="kode-kel">KELOMPOK 02</div>
+            <h3>Otak Penjadwal &amp; Memori FRAM</h3>
+            <p>Menyimpan bit utang giliran dan jejak autentikasi tiap pos sekalipun catu daya terputus mendadak.</p>
+          </div>
+          <div class="grid-rinci-kanan">
+            <article class="kartu-rinci" data-focus-part="04">
+              <div class="kr-top"><span>RAKITAN 04A</span><span>Fokus 3D →</span></div>
+              <h4>Papan JEDA-CORE (ESP32-S3 + FRAM SPI 32 KB)</h4>
+              <p>Mengeksekusi aturan enam cabang Persamaan (2) dan penapis EWMA H(z), serta mengunci bit utang d_t secara non-volatil.</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>FRAM tahan >10¹² siklus tulis instan tanpa aus seperti Flash; lolos 25/25 uji mulai ulang paksa.</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>Pemadaman listrik menghapus ingatan utang sehingga pos terpencil bisa kelaparan layanan.</dd></div>
+              </dl>
+            </article>
+            <article class="kartu-rinci" data-focus-part="04">
+              <div class="kr-top"><span>RAKITAN 04B</span><span>Fokus 3D →</span></div>
+              <h4>Koprocessor Kripto ATECC608B &amp; RTC DS3231SN</h4>
+              <p>Menandatangani tag HMAC-SHA256 terpotong 48-bit dan menjaga cap waktu sumber g_i terpisah dari penghitung versi 32-bit.</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>Mencegah injeksi laporan palsu dan menjaga satuan waktu umur informasi tetap eksak.</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>2.552 paket palsu pada uji soket UDP dapat merusak peta pusat komando.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="kelompok-rincian reveal">
+          <div class="kategori-kiri">
+            <div class="kode-kel">KELOMPOK 03</div>
+            <h3>Antarmuka Bistabil &amp; Pelindung IP67</h3>
+            <p>Memudahkan audit visual petugas lapangan di bawah terik matahari tanpa menguras baterai.</p>
+          </div>
+          <div class="grid-rinci-kanan">
+            <article class="kartu-rinci" data-focus-part="02">
+              <div class="kr-top"><span>RAKITAN 02</span><span>Fokus 3D →</span></div>
+              <h4>Layar E-Ink 2,13 Inci Bistabil &amp; Gasket Silikon</h4>
+              <p>Menampilkan status bit utang terakhir, nomor versi ACK, dan pos berikutnya tetap terbaca meskipun daya utama mati total.</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>Konsumsi daya 0 mW saat tampilan statis dan kontras tinggi di lapangan terbuka.</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>Layar OLED terus menyedot arus dan gelap saat baterai habis.</dd></div>
+              </dl>
+            </article>
+            <article class="kartu-rinci" data-focus-part="05">
+              <div class="kr-top"><span>RAKITAN 05 &amp; 07</span><span>Fokus 3D →</span></div>
+              <h4>Rangka Tengah CNC 6061-T6 &amp; Sasis Bawah GX16</h4>
+              <p>Perisai struktural tahan guncangan gempa susulan dengan konektor penerbangan berulir GX16 kedap debu dan hujan.</p>
+              <dl>
+                <div><dt>Alasan dipilih</dt><dd>Melindungi papan RF dan baterai di posko darurat luar ruang.</dd></div>
+                <div><dt>Jika tidak ada</dt><dd>Embun dan lumpur memicu hubung singkat pada konektor USB biasa.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="kelompok-rincian reveal">
+          <div class="kategori-kiri">
+            <div class="kode-kel">KELOMPOK 04</div>
+            <h3>Kemandirian Energi Pascabencana</h3>
+            <p>Menopang operasi multi-hari saat jaringan listrik PLN lumpuh bersamaan dengan menara seluler.</p>
+          </div>
+          <div class="grid-rinci-kanan">
+            <article class="kartu-rinci" data-focus-part="06">
+              <div class="kr-top"><span>RAKITAN 06</span><span>Fokus 3D →</span></div>
+              <h4>Paket Baterai LiFePO4 3,2 V 6.000 mAh (19,2 Wh)</h4>
+              <p>Kapasitas pakai 16,32 Wh (85% DoD) dengan kimia besi-fosfat stabil termal yang aman dari risiko terbakar.</p>
+              <dl>
+                <div><dt>Spesifikasi rancangan</dt><dd>Otonomi gelap analitik 75,0 jam pada beban jembatan penuh (5,22 Wh/hari) atau 78,4 hari mode relai hemat.</dd></div>
+              </dl>
+            </article>
+            <article class="kartu-rinci" data-focus-part="08">
+              <div class="kr-top"><span>RAKITAN 08</span><span>Fokus 3D →</span></div>
+              <h4>Sayap Surya Lipat Monokristalin 10 Wp &amp; MPPT</h4>
+              <p>Memanen sekitar 11,70 Wh/hari pada cuaca mendung hujan (1,8 jam matahari puncak, efisiensi 65%).</p>
+              <dl>
+                <div><dt>Spesifikasi rancangan</dt><dd>Memberi surplus energi 2,24× terhadap beban penuh harian (wajib diukur ulang pada uji fisik TRL 5).</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: DRAGGABLE SPLIT CURTAIN + B&W G1..G6 GATE FLOW + 2-POST BENCH (#alur)
+         ==================================================================== -->
+    <section id="alur" class="band">
+      <div class="wrap">
+        <div class="belah-dua reveal">
+          <div class="belah-kiri">
+            <div class="pita-bab" data-scramble>02 · TIRAI PERBANDINGAN &amp; GERBANG G1–G6</div>
+            <h2 class="brush-zone nothin-touch" style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.2rem,4vw,3.3rem);font-weight:400;margin-bottom:14px">Satu giliran pulih. Peta mana yang dilihat pusat komando?</h2>
+            <p style="color:var(--ink-muted);margin:0 0 14px">Geser pegangan bundar <strong>⇄</strong> pada tirai di samping untuk membandingkan layar pusat komando pada menit ke-71 hingga ke-75 tepat setelah pemadaman jaringan 20 menit berakhir.</p>
+            <p style="color:var(--ink-muted);margin:0;font-size:0.9rem">Aturan umur murni mendahulukan pos lama yang sebenarnya masih aman, sedangkan <strong>JEDA-P</strong> meminjam tepat satu giliran untuk memadamkan bahaya jalan putus lalu mengunci bit utang bagi pos tertua.</p>
+          </div>
+
+          <div class="belah-kanan">
+            <div class="tirai" id="tiraiPerbandingan" style="--b:52%">
+              <!-- Left Layer: Age / JEDA 18 (False-Open Hazard Persists!) -->
+              <div class="tirai-lapis tirai-kiri">
+                <div class="tirai-label-atas">
+                  <span class="lencana-bahaya">ATURAN USIA / JEDA 18 (TANPA PINJAMAN)</span>
+                  <span>MENIT 71–75</span>
+                </div>
+                <svg class="tirai-peta-svg" viewBox="0 0 520 165" fill="none" aria-hidden="true">
+                  <rect x="14" y="54" width="110" height="56" rx="8" stroke="#8ca0b5" stroke-width="2"/>
+                  <text x="69" y="79" fill="currentColor" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">POSKO INDUK</text>
+                  <text x="69" y="96" fill="#ff6b52" font-family="monospace" font-size="10" text-anchor="middle">Peta Keliru!</text>
+                  <path d="M124 68 C210 30, 290 30, 386 46" stroke="#2af5c8" stroke-width="3" stroke-dasharray="6 4"/>
+                  <text x="255" y="25" fill="#2af5c8" font-family="monospace" font-size="11" text-anchor="middle">Slot #1 → P-01 Utara (19 mnt · tetap buka)</text>
+                  <path d="M124 96 C210 134, 290 134, 386 118" stroke="#ff5232" stroke-width="4"/>
+                  <text x="255" y="148" fill="#ff6b52" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Ambulans diarahkan ke P-02 Selatan (JEMBATAN PUTUS!)</text>
+                  <rect x="388" y="24" width="118" height="44" rx="6" stroke="#2af5c8" stroke-width="1.8"/>
+                  <text x="447" y="50" fill="currentColor" font-family="monospace" font-size="11" text-anchor="middle">P-01: BUKA ✓</text>
+                  <rect x="388" y="96" width="118" height="48" rx="6" fill="rgba(255,82,50,0.22)" stroke="#ff5232" stroke-width="2"/>
+                  <text x="447" y="117" fill="#ff6b52" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">P-02: TAMPAK</text>
+                  <text x="447" y="133" fill="#ff6b52" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">HIJAU PALSU ✕</text>
+                </svg>
+                <div class="tirai-angka">
+                  <div>Salah terbuka 5 mnt awal: <strong style="color:#ff5232">18,25%</strong></div>
+                  <div>Rerata operasi B: <strong>7,38%</strong></div>
+                </div>
+              </div>
+
+              <!-- Right Clipped Layer: JEDA-P / JEDA-PA (1-Turn Borrow + Debt d=1) -->
+              <div class="tirai-lapis tirai-kanan">
+                <div class="tirai-label-atas">
+                  <span></span>
+                  <span class="lencana-aman">JEDA-P / JEDA-PA (PINJAM 1 GILIRAN + UTANG 1-BIT)</span>
+                </div>
+                <svg class="tirai-peta-svg" viewBox="0 0 520 165" fill="none" aria-hidden="true">
+                  <rect x="14" y="54" width="110" height="56" rx="8" stroke="#2af5c8" stroke-width="2.2"/>
+                  <text x="69" y="79" fill="currentColor" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">POSKO INDUK</text>
+                  <text x="69" y="96" fill="#2af5c8" font-family="monospace" font-size="10" text-anchor="middle">Bahaya Ditutup ✓</text>
+                  <path d="M124 68 C210 30, 290 30, 386 46" stroke="#f5b73b" stroke-width="3"/>
+                  <text x="255" y="25" fill="#f5b73b" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Slot #2 Terkunci FRAM (d=1) → Lunasi P-01 (≤ 2N)</text>
+                  <path d="M124 96 C210 134, 290 134, 386 118" stroke="#2af5c8" stroke-width="3.5"/>
+                  <text x="255" y="148" fill="#2af5c8" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Slot #1 Pinjam → P-02 Koreksi TUTUP · Ambulans Dialihkan ✓</text>
+                  <rect x="388" y="24" width="118" height="44" rx="6" stroke="#f5b73b" stroke-width="2"/>
+                  <text x="447" y="45" fill="currentColor" font-family="monospace" font-size="10" text-anchor="middle">P-01: UTANG d=1</text>
+                  <text x="447" y="59" fill="#f5b73b" font-family="monospace" font-size="10" text-anchor="middle">Lunas Giliran #2</text>
+                  <rect x="388" y="96" width="118" height="48" rx="6" fill="rgba(42,245,200,0.18)" stroke="#2af5c8" stroke-width="2.2"/>
+                  <text x="447" y="118" fill="#2af5c8" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">P-02: TERTUTUP</text>
+                  <text x="447" y="134" fill="#2af5c8" font-family="monospace" font-size="10" text-anchor="middle">Terkoreksi Sah ✓</text>
+                </svg>
+                <div class="tirai-angka">
+                  <div>Salah terbuka 5 mnt awal: <strong style="color:#2af5c8">10,74%</strong></div>
+                  <div>Rerata operasi B: <strong style="color:#2af5c8">2,69%</strong> (W −10,6 pp vs Bebas)</div>
+                </div>
+              </div>
+
+              <div class="tirai-pembatas" aria-hidden="true">
+                <div class="tirai-pegangan">⇄</div>
+              </div>
+              <input type="range" id="tiraiRange" min="8" max="92" value="52" aria-label="Geser tirai perbandingan peta posko">
+            </div>
+          </div>
+        </div>
+
+        <!-- High-Contrast Stark Black-on-White Gate Diagram Card (.bingkai-alur-bw from titian-kerja) -->
+        <div class="bingkai-alur-bw reveal">
+          <div class="alur-svg-kiri">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:800;margin-bottom:8px;letter-spacing:0.06em">BAGAN TEKNIS MONOKROM — ARSITEKTUR 2 SEGMEN &amp; ENAM GERBANG KEPUTUSAN (KLIK G1–G6)</div>
+            <svg id="bwFlowSvg" viewBox="0 0 680 270" fill="none" aria-label="Diagram alur gerbang G1 sampai G6">
+              <!-- Segmen 1 Box -->
+              <rect x="10" y="16" width="142" height="238" rx="6" fill="#fafafa" stroke="#0b1118" stroke-width="1.8"/>
+              <text x="81" y="36" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">SEGMEN 1 (LOKAL)</text>
+              <rect x="22" y="50" width="118" height="52" rx="4" fill="#ffffff" stroke="#0b1118" stroke-width="1.4"/>
+              <text x="81" y="71" fill="#0b1118" font-family="sans-serif" font-size="10.5" text-anchor="middle">12 Pos Mengamati</text>
+              <text x="81" y="87" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">x_i ∈ {0,1} + RTC</text>
+              <rect x="22" y="116" width="118" height="54" rx="4" fill="#ffffff" stroke="#0b1118" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="81" y="138" fill="#0b1118" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">SOS Darurat Fisik</text>
+              <text x="81" y="154" fill="#0b1118" font-family="monospace" font-size="9.5" text-anchor="middle">Bypass Langsung</text>
+              <rect x="22" y="184" width="118" height="54" rx="4" fill="#ffffff" stroke="#0b1118" stroke-width="1.4"/>
+              <text x="81" y="205" fill="#0b1118" font-family="sans-serif" font-size="10" text-anchor="middle">Pemicu Perubahan</text>
+              <text x="81" y="221" fill="#0b1118" font-family="monospace" font-size="9.5" text-anchor="middle">Hemat 87,8% Trafik</text>
+
+              <!-- Arrow Seg 1 -> Seg 2 -->
+              <path d="M152 210 H176 V58 H192" stroke="#0b1118" stroke-width="1.8"/>
+
+              <!-- Segmen 2 Gate Nodes G1..G5 -->
+              <g data-gnode="G1">
+                <rect x="192" y="22" width="144" height="62" rx="5" fill="#ffffff" stroke="#0b1118" stroke-width="1.6"/>
+                <text x="264" y="43" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G1 · Slot &amp; Calon</text>
+                <text x="264" y="60" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">a_t=1 &amp; v_i &gt; u_i ?</text>
+              </g>
+              <g data-gnode="G2">
+                <rect x="192" y="104" width="144" height="62" rx="5" fill="#ffffff" stroke="#0b1118" stroke-width="1.6"/>
+                <text x="264" y="125" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G2 · Utang d = 1 ?</text>
+                <text x="264" y="142" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">Ya → Lunasi h_t (d←0)</text>
+              </g>
+              <g data-gnode="G3">
+                <rect x="192" y="186" width="144" height="66" rx="5" fill="#fde68a" stroke="#0b1118" stroke-width="2.8"/>
+                <text x="264" y="208" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G3 · Kritis K_t* ≠ ∅</text>
+                <text x="264" y="225" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">Pinjam 1 → k_t* (d←1)</text>
+              </g>
+
+              <path d="M264 84 V104 M264 166 V186" stroke="#0b1118" stroke-width="1.8"/>
+              <path d="M336 218 H366 V54 H384" stroke="#0b1118" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+              <g data-gnode="G4">
+                <rect x="384" y="22" width="136" height="62" rx="5" fill="#ffffff" stroke="#0b1118" stroke-width="1.6"/>
+                <text x="452" y="43" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G4 · Usia A_h ≥ τ_t</text>
+                <text x="452" y="60" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">Ya → Layani h_t</text>
+              </g>
+              <g data-gnode="G5">
+                <rect x="384" y="104" width="136" height="62" rx="5" fill="#ffffff" stroke="#0b1118" stroke-width="1.6"/>
+                <text x="452" y="125" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G5 · Perubahan M_t</text>
+                <text x="452" y="142" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">m_t atau tertua h_t</text>
+              </g>
+              <path d="M452 84 V104" stroke="#0b1118" stroke-width="1.8"/>
+
+              <!-- G6 ACK & FRAM Commit Gate -->
+              <g data-gnode="G6">
+                <rect x="384" y="186" width="284" height="66" rx="5" fill="#ffffff" stroke="#0b1118" stroke-width="1.8"/>
+                <text x="526" y="208" fill="#0b1118" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">G6 · Bingkai 24 Bita &amp; Gerbang Konfirmasi ACK</text>
+                <text x="526" y="226" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">LoRa 921,5 MHz SF10 · Komit (u_i, g_i^ACK, d_t) ke FRAM</text>
+              </g>
+              <rect x="536" y="22" width="132" height="144" rx="5" fill="#f5f5f4" stroke="#0b1118" stroke-width="1.5"/>
+              <text x="602" y="46" fill="#0b1118" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">BUKTI ENUMERASI</text>
+              <text x="602" y="68" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">N = 2, 3, 4 penuh:</text>
+              <text x="602" y="86" fill="#0b1118" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">13.120 Keadaan</text>
+              <text x="602" y="106" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">0 Kebuntuan Utang</text>
+              <text x="602" y="124" fill="#0b1118" font-family="monospace" font-size="10" text-anchor="middle">Tunggu ≤ 2N − 1</text>
+              <text x="602" y="144" fill="#0b1118" font-family="monospace" font-size="9.5" text-anchor="middle">(Bebas: siklus ∞)</text>
+              <path d="M452 166 V186" stroke="#0b1118" stroke-width="1.8"/>
+            </svg>
+          </div>
+
+          <div class="detail-gerbang">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:800;margin-bottom:8px">INSPEKTOR ATURAN FORMAL (PERSAMAAN 1–2)</div>
+              <div class="baris-tombol-gerbang" role="group" aria-label="Pilih gerbang keputusan">
+                <button type="button" class="tombol-gerbang" data-gate="G1" aria-pressed="false">G1</button>
+                <button type="button" class="tombol-gerbang" data-gate="G2" aria-pressed="false">G2</button>
+                <button type="button" class="tombol-gerbang" data-gate="G3" aria-pressed="true">G3</button>
+                <button type="button" class="tombol-gerbang" data-gate="G4" aria-pressed="false">G4</button>
+                <button type="button" class="tombol-gerbang" data-gate="G5" aria-pressed="false">G5</button>
+                <button type="button" class="tombol-gerbang" data-gate="G6" aria-pressed="false">G6</button>
+              </div>
+            </div>
+            <div class="isi-gerbang">
+              <h4 id="gateTitle">Gerbang G3 — Peminjaman Satu Giliran Koreksi Kritis (K_t*)</h4>
+              <p id="gateDesc">Saat utang kosong (d_{t−1} = 0) dan ada jalan fisik tertutup yang masih tercatat terbuka di pusat (K_t* ≠ ∅), koreksi kritis tertua k_t* segera dikirim. Jika keputusan ini mendahului pos tertua yang telah mencapai ambang A_h ≥ τ_t, bit utang dikunci menjadi 1.</p>
+              <div class="rumus-gerbang" id="gateEq">Cabang 3: d_{t−1} = 0 ∧ K_t* ≠ ∅ ⇒ π_t = k_t*, d_baru = 1[A_h ≥ τ_t ∧ k_t* ≠ h_t]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Post Interactive Console (Preserved & Styled in Chamfered System) -->
+        <div class="scrolly-grid" id="dilema" style="margin-top:34px">
           <div class="scrolly-steps">
             <article class="step-card active reveal" data-phase="0">
               <span class="step-tag" data-i18n="step1_tag">Fase 01 · Benturan Prioritas</span>
@@ -244,13 +623,13 @@
             <article class="step-card reveal" data-phase="2">
               <span class="step-tag" data-i18n="step3_tag">Fase 03 · Pelunasan Wajib &amp; Batas 2N</span>
               <h3 data-i18n="step3_h">Kewajiban Lunas Tanpa Kelaparan</h3>
-              <p data-i18n="step3_p">Pada slot berikutnya, JEDA-P wajib melayani pos tertua sebelum menerima pinjaman baru—membuktikan Teorema 1 dengan batas tunggu maksimum 2N slot.</p>
+              <p data-i18n="step3_p">Pada slot berikutnya, JEDA-P wajib melayani pos tertua sebelum menerima pinjaman baru—membuktikan Proposisi 1 dengan batas tunggu maksimum 2N transaksi berhasil.</p>
             </article>
           </div>
 
           <div class="dilemma-stage reveal">
             <div class="dilemma-top">
-              <span style="color:var(--mint)" data-i18n="dilemma_title">Konsol Simulasi Dua Pos</span>
+              <span style="color:var(--mint)" data-i18n="dilemma_title">Simulasi Langsung Dua Pos</span>
               <span class="debt-badge" id="debtBadge" data-i18n="debt_0">Utang Giliran: 0</span>
             </div>
             <div class="node-duel">
@@ -283,136 +662,261 @@
       </div>
     </section>
 
-    <!-- 03 / INTERACTIVE 360° FREE-ORBIT CAD STUDIO -->
-    <section id="cad" class="band">
+    <!-- ====================================================================
+         SECTION 03: FLAGSHIP #demo WORKBENCH (EXACT HASHWATT/#DEMO + TITIAN-KERJA)
+         URL anchor: https://jeda-relay.vercel.app/#demo
+         ==================================================================== -->
+    <section id="demo" class="demo-band">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec3_pill">Inspeksi Perangkat Keras 360°</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec3_h2">JEDA-NODE R1: Bedah bebas delapan rakitan secara interaktif.</h2>
+        <div class="pita-bab" data-scramble data-i18n="demo_kicker">03 · MEJA VERIFIKASI &amp; PENJADWALAN INTERAKTIF</div>
+        <h2 class="brush-zone nothin-touch" style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.3rem,4.4vw,3.65rem);font-weight:400" data-i18n="demo_h2">Demo Posko: periksa satu giliran &amp; jejak 180 menit</h2>
+        <p class="demo-pengantar" data-i18n="demo_intro">Relai posko mengevaluasi setiap kesempatan kirim terhadap dua batas sekaligus: ambang usia laporan tertua (τ_t) dan batas toleransi pelanggaran operasi (ε). Klik atau geser grafik untuk mengaudit keputusan per menit, bit utang FRAM, serta rekomendasi kebijakan.</p>
+
+        <div class="meja-demo reveal" id="replay">
+          <!-- LEFT 8-COLUMN WORKBENCH CARD (.kiri-demo) -->
+          <div class="kiri-demo">
+            <div class="baris-atas-demo">
+              <div class="hari-strip" role="group" aria-label="Pilih rezim operasi">
+                <button type="button" class="pil-hari" data-demo-scen="Dasar" aria-pressed="true">
+                  <strong>Dasar · p=80%</strong><span>Putus mnt 51–70</span>
+                </button>
+                <button type="button" class="pil-hari" data-demo-scen="Kanal50" aria-pressed="false">
+                  <strong>Kanal 50%</strong><span>Degradasi radio</span>
+                </button>
+                <button type="button" class="pil-hari" data-demo-scen="Gilbert" aria-pressed="false">
+                  <strong>Burst Pudar</strong><span>Gilbert-Elliott</span>
+                </button>
+                <button type="button" class="pil-hari" data-demo-scen="KoridorRS" aria-pressed="false">
+                  <strong>Koridor RS</strong><span>3 Jalur prioritas</span>
+                </button>
+                <button type="button" class="pil-hari" data-demo-scen="Lossy20" aria-pressed="false">
+                  <strong>Hilang 20%</strong><span>Segmen-1 lokal</span>
+                </button>
+                <button type="button" class="pil-hari" data-demo-scen="Longsor91" aria-pressed="false">
+                  <strong>Longsor 91m</strong><span>Uji batas v5</span>
+                </button>
+              </div>
+
+              <div class="sakelar-mode-demo" role="group" aria-label="Mode visualisasi">
+                <button type="button" data-demo-view="curve" aria-pressed="true" data-i18n="mode_curve">Kurva 180 Menit</button>
+                <button type="button" data-demo-view="matrix" aria-pressed="false" data-i18n="mode_matrix">Matriks 13×6</button>
+              </div>
+            </div>
+
+            <!-- MODE 1: Interactive Crosshair SVG Time-Series Chart (hashwatt/#demo 1:1) -->
+            <div class="wadah-grafik-hari" id="demoCurveWrap">
+              <svg id="demoSvg" class="grafik-hari" viewBox="0 0 1000 430" aria-label="Grafik interaktif salah terbuka 180 menit"></svg>
+              <ul class="kunci-demo">
+                <li><i class="sw-garis-putus"></i> Acuan JEDA 18 (tanpa pinjam)</li>
+                <li><i class="sw-zona-aman"></i> Di bawah batas aman</li>
+                <li><i class="sw-zona-pinjam"></i> Zona pinjam / waspada</li>
+                <li><i class="sw-titik-sah"></i> Selaras &amp; utang lunas</li>
+                <li><i class="sw-wajik-pinjam"></i> Pinjam 1 giliran (d = 1)</li>
+                <li><span class="sw-silang-tolak">×</span> Putus / bahaya salah terbuka</li>
+              </ul>
+            </div>
+
+            <!-- MODE 2: 13x6 Chance-Constrained Interactive Matrix (titian-kerja 1:1) -->
+            <div class="wadah-matriks-78" id="demoMatrixWrap" aria-label="Matriks 78 sel evaluasi kendala probabilistik"></div>
+
+            <!-- Ruler Time Scrubber + Quick Jumps + Play -->
+            <div class="kontrol-jam-demo">
+              <div class="kepala-slider-demo">
+                <label for="demoMinSlider" data-i18n="lbl_minute_check">Menit operasi yang diperiksa</label>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <output id="demoMinOut">Menit ke-71 / 180</output>
+                  <button type="button" class="btn btn-primary btn-sm" id="demoPlayBtn">▶ Putar</button>
+                </div>
+              </div>
+              <input type="range" class="penggaris" id="demoMinSlider" min="1" max="180" step="1" value="71">
+              <div class="jump-btns" style="margin-top:8px">
+                <button type="button" class="jump-btn" data-demo-jump="50">m50 · Praputus</button>
+                <button type="button" class="jump-btn" data-demo-jump="65">m65 · Saat Putus</button>
+                <button type="button" class="jump-btn" data-demo-jump="71">m71 · Slot Pulih #1</button>
+                <button type="button" class="jump-btn" data-demo-jump="72">m72 · Pelunasan d=1</button>
+                <button type="button" class="jump-btn" data-demo-jump="75">m75 · +5 Menit</button>
+                <button type="button" class="jump-btn" data-demo-jump="120">m120 · Tunak</button>
+              </div>
+            </div>
+
+            <!-- Live 12-Corridor Mini Status Strip -->
+            <div class="strip-12-pos" id="demo12Strip" aria-label="Status kedua belas koridor jalan"></div>
           </div>
-          <p data-i18n="sec3_p">Putar 360° sesuka hati, geser pengurai rakitan 0–100%, ubah tampilan ke Rangka Kawat atau Tembus Pandang, dan klik pin bernomor 01–08 untuk memeriksa spesifikasi tekniknya.</p>
+
+          <!-- RIGHT 4-COLUMN DYNAMIC VERDICT & SLIDERS (.kanan-demo) -->
+          <div class="kanan-demo">
+            <div class="cap-putusan" id="demoVerdictCard" data-k="ragu" aria-live="polite">
+              <div class="cap-kepala">
+                <div class="cap-maskot" id="demoMascot"></div>
+                <div>
+                  <div class="cap-status-kecil" id="demoCapKicker">JEDA-PA · Dasar · m71</div>
+                  <div class="cap-judul" id="demoCapTitle">Pinjam 1 Giliran · Utang d = 1</div>
+                </div>
+              </div>
+              <p class="cap-sebab" id="demoCapReason">Menit ke-71: koreksi penutupan jalan meminjam satu giliran untuk menutup bahaya salah terbuka di peta pusat, lalu mengunci bit utang FRAM d = 1 bagi pos tertua.</p>
+              <div class="ukur-batang" id="demoGaugeBar" style="--s:20%;--r:32%;--v:45.7%">
+                <i class="u-ragu"></i>
+                <i class="u-sah"></i>
+                <b class="jarum"></b>
+              </div>
+              <div class="ukur-ket">
+                <span>0%</span>
+                <span id="demoGaugeLabel">P(U&gt;14%) = 45,7% vs batas ε = 20%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div class="kotak-kontrol-kanan">
+              <div>
+                <div class="kepala-slider-demo">
+                  <label for="demoEpsSlider" data-i18n="lbl_eps_sim">Toleransi kegagalan operasi (ε)</label>
+                  <output id="demoEpsOut">20%</output>
+                </div>
+                <input type="range" class="penggaris" id="demoEpsSlider" min="5" max="50" step="5" value="20">
+              </div>
+
+              <div>
+                <div class="kepala-slider-demo">
+                  <label for="demoLossSlider" data-i18n="lbl_ing_sim">Kehilangan laporan lokal Segmen-1</label>
+                  <output id="demoLossOut">data ideal (0%)</output>
+                </div>
+                <input type="range" class="penggaris" id="demoLossSlider" min="0" max="50" step="5" value="0">
+              </div>
+
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--ink-muted);margin-bottom:6px">BANDINGKAN CEPAT EMPAT ATURAN UTAMA:</div>
+                <div class="tombol-cepat" role="group" aria-label="Pilih kebijakan simulasi">
+                  <button type="button" class="pil-cepat" data-demo-pol="JEDA-PA" aria-pressed="true">JEDA-PA</button>
+                  <button type="button" class="pil-cepat" data-demo-pol="JEDA-P" aria-pressed="false">JEDA-P</button>
+                  <button type="button" class="pil-cepat" data-demo-pol="Tutup" aria-pressed="false">Tutup (ε≤5%)</button>
+                  <button type="button" class="pil-cepat" data-demo-pol="Bebas" aria-pressed="false">Bebas (0-Utg)</button>
+                </div>
+              </div>
+
+              <p class="rekap-demo" id="demoRollup">Rekap 1.000 operasi: memuat data terverifikasi…</p>
+            </div>
+          </div>
         </div>
 
-        <div class="cad-shell reveal">
-          <div class="cad-viewport-card">
-            <div class="cad-topbar">
-              <div class="seg-group">
-                <button type="button" id="cadTab3d" aria-pressed="true" data-i18n="tab_3d">Model CAD 3D</button>
-                <button type="button" id="cadTabStudio" aria-pressed="false" data-i18n="tab_studio">Foto Studio PBR</button>
-              </div>
-              <div class="seg-group" id="cadRenderModes">
-                <button type="button" data-view="studio" aria-pressed="true" data-i18n="mode_studio">Permukaan PBR</button>
-                <button type="button" data-view="wire" aria-pressed="false" data-i18n="mode_wire">Rangka Kawat</button>
-                <button type="button" data-view="xray" aria-pressed="false" data-i18n="mode_xray">Tembus Pandang</button>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnAutoRot" aria-pressed="true" data-i18n="btn_autorot_on">Putar 360°: Aktif</button>
+        <!-- Full-Width Model Specification Card (hashwatt "Tentang model AI" & titian-kerja .kartu-spes-model) -->
+        <section class="kartu-model reveal" aria-label="Spesifikasi mekanisme JEDA">
+          <h3>Tentang mekanisme penjadwalan JEDA &amp; audit ruang-bersih (TRL 4)</h3>
+          <dl class="dl-tiga">
+            <div>
+              <dt>Masukan Relai</dt>
+              <dd>Versi lokal v_i, versi terkonfirmasi ACK u_i, waktu pengamatan g_i^ACK, status jalan biner x_i ∈ {0,1} per kelas kendaraan, dan ketersediaan slot a_t.</dd>
             </div>
+            <div>
+              <dt>Keluaran &amp; Bit Utang</dt>
+              <dd>Satu bingkai 24 bita terautentikasi HMAC-SHA256 + CRC-16 beserta bit kewajiban layanan d_t ∈ {0,1} yang disimpan di memori FRAM tahan mati daya.</dd>
+            </div>
+            <div>
+              <dt>Penapis Digital H(z)</dt>
+              <dd>EWMA kausal H(z) = 0,2/(1 − 0,8z⁻¹) (f_c = 0,0357 siklus/mnt, reduksi derau putih 88,89%, respons 90% dalam 11 menit; teruji luar-sampel benih 2.000–2.999).</dd>
+            </div>
+            <div>
+              <dt>Skala Pembuktian</dt>
+              <dd>156.000 evaluasi utama (13 aturan × 12 skenario × 1.000 benih) + 24.000 lintasan verifikasi ruang-bersih independen (selisih &lt; 10⁻⁵) + 43.381 datagram UDP.</dd>
+            </div>
+            <div>
+              <dt>Jaminan Proposisi 1</dt>
+              <dd>Enumerasi penuh 13.120 keadaan jenuh (N = 2, 3, 4) membuktikan 0 kebuntuan utang dan batas tunggu ≤ 2N − 1 kiriman ber-ACK (24 kiriman untuk 12 pos).</dd>
+            </div>
+            <div>
+              <dt>Batas Kondisi Gagal</dt>
+              <dd>Pada kehilangan lokal ≥20% tanpa ulang lokal, B JEDA-P naik +0,15 pp di atas Bebas; pada putus 60 mnt + p=35%, semua aturan 1-laporan jenuh (U &gt; 60%).</dd>
+            </div>
+          </dl>
+        </section>
 
-            <div class="cad-stage-wrap">
-              <canvas id="cadCanvas" aria-label="Model 3D interaktif JEDA-NODE R1"></canvas>
-              <div id="cadPinsLayer"></div>
-              <div id="cadStudioGallery">
-                <figure>
-                  <img src="assets/jeda_node_studio.jpg" alt="Render studio PBR JEDA-NODE R1 terakit">
-                  <figcaption data-i18n="fig_cap_1">JEDA-NODE R1 — Rakitan Utuh Studio PBR</figcaption>
-                </figure>
-                <figure>
-                  <img src="assets/jeda_node_exploded.jpg" alt="Render studio PBR delapan lapisan terurai JEDA-NODE R1">
-                  <figcaption data-i18n="fig_cap_2">JEDA-NODE R1 — Susunan Terurai Delapan Lapis</figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <div class="cad-controls-bar">
-              <div class="explode-control">
-                <span data-i18n="lbl_explode">Jarak Urai</span>
-                <input type="range" id="explodeSlider" min="0" max="100" value="72" aria-label="Persentase urai rakitan 3D">
-                <output id="explodeOut" style="min-width:38px;color:var(--mint);font-weight:700">72%</output>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button type="button" class="btn btn-outline btn-sm" id="btnExplodeFull" data-i18n="btn_explode_all">Urai Penuh</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnAssemble" data-i18n="btn_assemble">Rakit</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnResetCam" data-i18n="btn_reset_cam">Sudut Awal</button>
-              </div>
-            </div>
-          </div>
-
-          <aside class="cad-inspector">
-            <div class="font-mono" style="font-size:0.73rem;color:var(--amber)" data-i18n="insp_title">Daftar Komponen Bernomor (01–08)</div>
-            <div class="part-list" id="partList"></div>
-            <div class="part-detail-card" id="partDetail">
-              <h4 id="pdTitle">04 — Papan Utama JEDA-CORE v2.4</h4>
-              <p id="pdDesc"></p>
-              <div class="spec-grid">
-                <div class="spec-item"><span data-i18n="spec_mat">Material &amp; IC</span><strong id="pdMat">-</strong></div>
-                <div class="spec-item"><span data-i18n="spec_mass">Massa &amp; Daya</span><strong id="pdMass">-</strong></div>
-                <div class="spec-item"><span data-i18n="spec_role">Peran di JEDA-P</span><strong id="pdRole">-</strong></div>
-                <div class="spec-item"><span data-i18n="spec_mit">Pengaman Lapangan</span><strong id="pdMit">-</strong></div>
-              </div>
-            </div>
-          </aside>
+        <!-- Hidden legacy replay hooks kept inert so base app.js remains 100% happy -->
+        <div style="display:none" aria-hidden="true">
+          <div id="replayPolicies"></div><button id="playBtn" type="button"></button>
+          <select id="speedSel"><option value="240">2x</option></select>
+          <span id="repMin">71</span><span id="repLinkBadge"></span><span id="repEwmaBadge"></span><span id="repErrBadge"></span>
+          <input type="range" id="repSlider" min="1" max="180" value="71">
+          <div id="corridorGrid"></div><div id="repExplain"></div><canvas id="replayChart"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- 04 / 180-MINUTE LIVE REPLAY LAB -->
-    <section id="replay" class="band band-alt">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec4_pill">Laboratorium Jejak 180 Menit</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec4_h2">Dua belas ruas bereaksi menit demi menit usai pemadaman total.</h2>
-          </div>
-          <p data-i18n="sec4_p">Bandingkan delapan kebijakan pada benih 100 dengan gangguan putus total menit 51–70 yang identik. Amati lonjakan pemulihan menit 71–75.</p>
-        </div>
-
-        <div class="lab-panel reveal">
-          <div class="lab-toolbar">
-            <div class="policy-pills" id="replayPolicies"></div>
-            <div style="display:flex;gap:8px;align-items:center">
-              <button type="button" class="btn btn-primary btn-sm" id="playBtn" data-i18n="btn_play">▶ Putar Jejak</button>
-              <select id="speedSel" class="fx-sel" aria-label="Kecepatan putar">
-                <option value="520">1× (520 ms)</option>
-                <option value="240">2× (240 ms)</option>
-                <option value="110">4× (110 ms)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="scrubber-box">
-            <div class="scrubber-head">
-              <span>MENIT <strong id="repMin" style="color:var(--mint);font-size:1.08rem">71</strong> / 180</span>
-              <span id="repLinkBadge" class="pill-tag">KANAL TERSEDIA</span>
-              <span id="repEwmaBadge" class="pill-tag">q_t = 0,21 · τ_eff = 36 mnt</span>
-              <span id="repErrBadge" style="color:var(--vermilion);font-weight:700">0 / 12 STATUS KELIRU</span>
-            </div>
-            <input type="range" id="repSlider" min="1" max="180" value="71" aria-label="Menit simulasi replay">
-            <div class="jump-btns">
-              <button type="button" class="jump-btn" data-jump="50">t = 50 (Praputus)</button>
-              <button type="button" class="jump-btn" data-jump="70">t = 70 (Akhir Putus)</button>
-              <button type="button" class="jump-btn" data-jump="71">t = 71 (Slot Pulih #1)</button>
-              <button type="button" class="jump-btn" data-jump="75">t = 75 (+5 mnt)</button>
-              <button type="button" class="jump-btn" data-jump="120">t = 120 (Stabil)</button>
-            </div>
-          </div>
-
-          <div class="corridor-grid" id="corridorGrid"></div>
-          <div id="repExplain" class="dilemma-feedback" style="margin-top:0"></div>
-          <div class="replay-chart-wrap"><canvas id="replayChart" aria-label="Grafik tren salah terbuka rata-rata 1.000 benih"></canvas></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / 156,000-RUN PARETO EVIDENCE & ANALYTICAL TAU SWEEP -->
+    <!-- ====================================================================
+         SECTION 04: EMPIRICAL EVIDENCE, PROPORTIONAL BENCHMARK BARS, PARETO & BODE (#bukti)
+         ==================================================================== -->
     <section id="bukti" class="band">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec5_pill">Evaluasi 156.000 Pengujian Berpasangan</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec5_h2">Batas keunggulan rasional JEDA-P, JEDA-PK, dan JEDA-PA di bidang Pareto.</h2>
+            <div class="pita-bab" data-scramble data-i18n="sec5_pill">04 · ADU LIMA PENDEKATAN &amp; BUKTI 156.000 PENGUJIAN</div>
+            <h2 class="brush-zone nothin-touch" data-i18n="sec5_h2">Menekan bahaya jalan putus tanpa menelantarkan pos terpencil.</h2>
           </div>
-          <p data-i18n="sec5_p">Eksplorasi 13 metode pada 12 rezim stres (termasuk pudar beruntun Gilbert-Elliott, koridor rumah sakit, dan badai churn 8%) beserta sapuan ambang analitik τ*.</p>
+          <p data-i18n="sec5_p">Perbandingan proporsional lima aturan representatif pada 1.000 operasi dasar, diikuti laboratorium Pareto 12 skenario, penapis Bode H(z), dan anatomi bingkai 24 bita.</p>
+        </div>
+
+        <!-- Proportional Horizontal Bar Benchmark Table (.tabel-adu from hashwatt & titian-kerja) -->
+        <div class="tabel-adu reveal" aria-label="Perbandingan lima pendekatan penjadwalan">
+          <div class="baris-adu">
+            <div class="adu-nama"><strong>1. Aturan Usia Murni (Max-Age)</strong><span>Selalu melayani pos terlama menunggu</span></div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Salah terbuka berbahaya (B)</span><strong>12,40%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-bahaya" style="width:94%"></div></div>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Pos paling tertinggal (W) · Gagal U&gt;14%</span><strong>11,00% · 0,4%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-mint" style="width:36%"></div></div>
+            </div>
+          </div>
+
+          <div class="baris-adu">
+            <div class="adu-nama"><strong>2. JEDA 18 (Ambang Tanpa Pinjam)</strong><span>Prioritas perubahan hanya di bawah 18 mnt</span></div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Salah terbuka berbahaya (B)</span><strong>7,38%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-bahaya" style="width:58%"></div></div>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Pos paling tertinggal (W) · Gagal U&gt;14%</span><strong>13,03% · 2,5%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-mint" style="width:43%"></div></div>
+            </div>
+          </div>
+
+          <div class="baris-adu">
+            <div class="adu-nama"><strong>3. Tutup (Unggul pada Toleransi Ketat ε ≤ 10%)</strong><span>Prioritas penutupan di bawah ambang 18 mnt</span></div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Salah terbuka berbahaya (B)</span><strong>5,90%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-amber" style="width:47%"></div></div>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Pos paling tertinggal (W) · Gagal U&gt;14%</span><strong>13,22% · 3,6%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-mint" style="width:44%"></div></div>
+            </div>
+          </div>
+
+          <div class="baris-adu">
+            <div class="adu-nama"><strong>4. Bebas (Prioritas Penutupan Tanpa Utang)</strong><span>Tanpa kewajiban pelunasan (siklus tunggu ∞)</span></div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Salah terbuka berbahaya (B)</span><strong>2,65%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-mint" style="width:21%"></div></div>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Pos paling tertinggal (W) · Gagal U&gt;14%</span><strong style="color:var(--vermilion)">27,55% · 97,9%</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-bahaya" style="width:92%"></div></div>
+            </div>
+          </div>
+
+          <div class="baris-adu kami">
+            <div class="adu-nama">
+              <strong style="color:var(--amber)">5. JEDA-P &amp; JEDA-PA (1 Giliran + Utang 1-Bit) ★</strong>
+              <span>96,67% manfaat dasar via 1-bit; adaptif H(z) saat kanal pudar</span>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Salah terbuka berbahaya (B)</span><strong style="color:var(--mint)">2,85% / 2,69% (−63,5%)</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-mint" style="width:21.5%"></div></div>
+            </div>
+            <div>
+              <div class="adu-metrik-lbl"><span>Pos paling tertinggal (W) · Hemat vs Bebas</span><strong style="color:var(--amber)">16,98% / 17,79% (−10,6 pp)</strong></div>
+              <div class="rel-batang"><div class="isi-batang b-amber" style="width:56%"></div></div>
+            </div>
+          </div>
         </div>
 
         <div class="evidence-grid reveal">
@@ -424,7 +928,7 @@
               </div>
               <div class="field-box">
                 <label for="tolSlider"><span data-i18n="lbl_tol">Batas Toleransi Kabar Tua (U)</span><output id="tolOut" style="color:var(--mint);font-weight:700">14,0%</output></label>
-                <input type="range" id="tolSlider" min="8" max="55" step="0.5" value="14">
+                <input type="range" class="penggaris" id="tolSlider" min="8" max="55" step="0.5" value="14">
               </div>
             </div>
 
@@ -456,25 +960,25 @@
 
             <div class="panel-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <div class="font-hud" style="font-weight:700;font-size:1.02rem" data-i18n="tau_title">Sapuan Ambang τ (6–36 Menit) &amp; Hukum Negative-Binomial</div>
+                <div class="font-hud" style="font-weight:700;font-size:1.02rem" data-i18n="tau_title">Sapuan Ambang τ (6–36 Menit) &amp; Kuantil Binomial</div>
                 <select id="tauCaseSel" class="fx-sel">
-                  <option value="Dasar">Dasar (τ* = 18m)</option>
-                  <option value="Kanal50">Kanal 50% (τ* = 32m)</option>
-                  <option value="Besar">24 Ruas (τ* = 35m)</option>
+                  <option value="Dasar">Dasar (τ* = 18m · eksak 19m)</option>
+                  <option value="Kanal50">Kanal 50% (τ* = 32m · eksak 33m)</option>
+                  <option value="Besar">24 Ruas (τ* = 35m · eksak 35m)</option>
                 </select>
               </div>
-              <div class="font-mono" style="font-size:0.71rem;color:var(--ink-muted);margin-top:4px" data-i18n="tau_sub">Garis tegak menandai prediksi analitik τ* = ⌈N/p + 1,5√(N(1−p))/p⌉ = 18 menit (N=12, p=0,80).</div>
+              <div class="font-mono" style="font-size:0.71rem;color:var(--ink-muted);margin-top:4px" data-i18n="tau_sub">Garis tegak menandai pendekatan analitik τ* = ⌈(N + 1,5√(N(1−p)))/p⌉ = 18 menit.</div>
               <div class="chart-canvas-box"><canvas id="tauCanvas"></canvas></div>
             </div>
           </div>
         </div>
 
-        <!-- CHANCE-CONSTRAINED COMMAND POST DECISION LAB (Audit §17) -->
+        <!-- CHANCE-CONSTRAINED COMMAND POST DECISION LAB -->
         <div class="panel-card reveal" id="labKeputusan" style="margin-top:24px">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
             <div>
-              <div class="font-hud" style="font-weight:700;font-size:1.1rem" data-i18n="cc_title">Laboratorium Keputusan Posko — Optimasi Kendala Probabilistik (13 Kebijakan)</div>
-              <div class="font-mono" style="font-size:0.73rem;color:var(--ink-muted);margin-top:3px" data-i18n="cc_sub">Pilih profil risiko posko: sistem menampilkan kebijakan ber-E[B] terendah yang memenuhi batas probabilitas pelanggaran P(U &gt; U_max) ≤ ε dan P(W &gt; W_max) ≤ ε beserta IK Wilson 95%.</div>
+              <div class="font-hud" style="font-weight:700;font-size:1.1rem" data-i18n="cc_title">Kalkulator Kendala Probabilistik Posko — Seluruh 13 Kebijakan (IK Wilson 95%)</div>
+              <div class="font-mono" style="font-size:0.73rem;color:var(--ink-muted);margin-top:3px" data-i18n="cc_sub">Pilih batas U_max, W_max, toleransi ε, prioritas koridor RS, dan kebutuhan autentikasi HMAC per pelapor.</div>
             </div>
             <span id="ccDataBadge" class="policy-pill" style="pointer-events:none;font-size:0.72rem">Data Terukur · 1.000 Benih</span>
           </div>
@@ -505,7 +1009,7 @@
             </div>
             <div class="field-box">
               <label for="ccEps">Toleransi Kegagalan ε <output id="ccEpsOut" style="color:var(--mint);font-weight:700">20%</output></label>
-              <input type="range" id="ccEps" min="5" max="50" step="5" value="20">
+              <input type="range" class="penggaris" id="ccEps" min="5" max="50" step="5" value="20">
             </div>
             <div class="field-box">
               <label for="ccRs">Prioritas Koridor RS</label>
@@ -524,28 +1028,26 @@
           </div>
           <div class="winner-banner" id="ccResult" style="flex-direction:column;align-items:flex-start;gap:6px;line-height:1.5">—</div>
         </div>
-      </div>
-    </section>
 
-    <!-- 06 / INTERACTIVE BODE DIGITAL FILTER & 24-BYTE WIRE INSPECTOR -->
-    <section id="bode" class="band band-alt">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec6_pill">Penapis Digital Bode &amp; Protokol 24-Byte</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec6_h2">Dari fungsi alih kanal H(z) ke bingkai kawat tahan korupsi.</h2>
+        <!-- Expandable Deep-Dive Accordions (hashwatt <details> pattern) -->
+        <details class="akordeon-riset reveal">
+          <summary>Rincian ablasi faktorial penuh 2³ = 8, penggabungan paket setara waktu pancar (0,55% TX), dan uji batas kegagalan v5</summary>
+          <div class="isi-akordeon">
+            <p style="margin:0 0 10px"><strong>1. Ablasi Faktorial 2³ = 8 (Pemecah Seri Siklik Seragam):</strong> Pada Kanal 50%, efek utama prioritas penutupan F₁ (−3,94 pp), peminjaman berutang F₂ (−4,86 pp), dan penapis adaptif EWMA F₃ (−2,30 pp) saling menguatkan; menghapus bit utang (Bebas) membuat keterlambatan pos terburuk W melonjak dari 41,38% ke 55,12%.</p>
+            <p style="margin:0 0 10px"><strong>2. Penggabungan Laporan pada Anggaran Pancar Identik (0,548%–0,551% TX):</strong> Paket hibrida <strong>JEDA-Bundle-2 (40 bita)</strong> mempertahankan HMAC tiap pelapor sambil menekan U dari 13,49% ke 8,66% dan W ke 11,13% (dengan kompromi B naik dari 2,79% ke 4,10%). Ringkasan Bitmap-12 (24 bita) mencapai B = 2,03% dan U = 1,96%, tetapi meniadakan bukti kriptografi asal tiap pos.</p>
+            <p style="margin:0"><strong>3. Uji Batas Luar-Sampel (Benih 2.000–2.999):</strong> Pada longsor persisten (~91 menit), JEDA-PA menurunkan B dari 5,45% (JEDA 18) ke 3,15%; pada koefisien α = 0,20, U luar-sampel menyentuh 14,03% sehingga posko dengan syarat mutlak U ≤ 14% disarankan memilih Tutup atau JEDA-P.</p>
           </div>
-          <p data-i18n="sec6_p">Geser koefisien α untuk memantau magnitudo, fase, dan peluruhan putus kanal yang mengendalikan JEDA-PA. Klik setiap segmen bingkai JEDA-WIRE v2.</p>
-        </div>
+        </details>
 
-        <div class="bode-grid reveal">
+        <!-- BODE H(z) & 24-BYTE WIRE INSPECTOR + PUBLICATION PLOTS -->
+        <div class="bode-grid reveal" id="bode" style="margin-top:26px">
           <div class="panel-card">
             <div class="field-box" style="margin-bottom:14px">
               <label for="alphaSlider">
                 <span data-i18n="lbl_alpha">Koefisien EWMA α (Acuan 0,20)</span>
                 <output id="alphaOut" style="color:var(--mint);font-weight:700">α = 0,20 · z = 0,80</output>
               </label>
-              <input type="range" id="alphaSlider" min="0.05" max="0.50" step="0.01" value="0.20">
+              <input type="range" class="penggaris" id="alphaSlider" min="0.05" max="0.50" step="0.01" value="0.20">
             </div>
             <div class="hero-kpis" style="margin-bottom:12px">
               <div class="kpi-mini"><strong id="bodeFc" style="color:var(--mint)">0,0357</strong><span data-i18n="bode_k1">f_c (siklus/mnt)</span></div>
@@ -558,48 +1060,185 @@
 
           <div style="display:flex;flex-direction:column;gap:20px">
             <div class="panel-card">
-              <div class="font-hud" style="font-weight:700;font-size:1.02rem;margin-bottom:6px" data-i18n="wire_title">Anatomi Bingkai Biner JEDA-WIRE v2 (24 Byte · Patuh Duty-Cycle 1% LoRa SF10)</div>
+              <div class="font-hud" style="font-weight:700;font-size:1.02rem;margin-bottom:6px" data-i18n="wire_title">Anatomi Bingkai Biner JEDA-WIRE v2 (24 Bita · LoRa 921,5 MHz SF10)</div>
               <div class="wire-frame-bar" id="wireBar"></div>
               <div class="dilemma-feedback" id="wireDetail" style="margin-top:8px;min-height:76px"></div>
               <div class="hero-kpis" style="margin-top:12px">
-                <div class="kpi-mini"><strong>370,7 ms</strong><span>LoRa SF10 ToA</span></div>
-                <div class="kpi-mini"><strong>161 dB</strong><span data-i18n="wire_k2">Batas Redaman</span></div>
+                <div class="kpi-mini"><strong>370,69 ms</strong><span>ToA · T_off 36,70s</span></div>
+                <div class="kpi-mini"><strong>161,0 dB</strong><span data-i18n="wire_k2">Rugi Lintasan Maks</span></div>
                 <div class="kpi-mini"><strong style="color:var(--mint)">25 / 25</strong><span data-i18n="wire_k3">Reboot FRAM Utuh</span></div>
               </div>
             </div>
 
             <div class="panel-card">
-              <div class="font-hud" style="font-weight:700;font-size:1.02rem;margin-bottom:10px" data-i18n="fig_title">Lembar Gambar Teknik Standar Publikasi</div>
+              <div class="font-hud" style="font-weight:700;font-size:1.02rem;margin-bottom:10px" data-i18n="fig_title">Lembar Gambar Teknik Standar Publikasi (300 DPI)</div>
               <div class="fig-tabs" id="figTabs">
-                <button type="button" class="policy-pill" data-fig="assets/fig_plantuml_2segmen_v4.png" aria-pressed="true">Alur 2-Segmen (6-Cabang)</button>
+                <button type="button" class="policy-pill" data-fig="assets/fig_plantuml_2segmen_v5_wide.png" aria-pressed="true">Alur 3-Lajur (6-Cabang)</button>
                 <button type="button" class="policy-pill" data-fig="assets/fig_chance_constrained_v4.png" aria-pressed="false">Risiko Pelanggaran (13 Metode)</button>
                 <button type="button" class="policy-pill" data-fig="assets/fig_bode_upgraded_v4.png" aria-pressed="false">Bode &amp; Seleksi α</button>
                 <button type="button" class="policy-pill" data-fig="assets/fig_v4_master_proof.png" aria-pressed="false">Koordinasi · Ablasi 2³ · Bundling</button>
                 <button type="button" class="policy-pill" data-fig="assets/fig_cad_exploded_annotated.png" aria-pressed="false">CAD Terurai 01–08</button>
               </div>
-              <div class="fig-frame"><img id="figPreview" src="assets/fig_plantuml_2segmen_v4.png" alt="Gambar teknik JEDA"></div>
+              <div class="fig-frame"><img id="figPreview" src="assets/fig_plantuml_2segmen_v5_wide.png" alt="Gambar teknik JEDA"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 07 / PRINTABLE 5-STAGE FIELD PROTOCOL SHEET + SHA-256 VAULT -->
-    <section id="replikasi" class="band">
+    <!-- ====================================================================
+         SECTION 05: 2x3 HONEST SIMULATION LIMITATIONS GRID (.batas from hashwatt)
+         ==================================================================== -->
+    <section class="band band-alt" id="batas">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <div class="scramble-pill" data-scramble data-i18n="sec7_pill">Kartu Keputusan Lapangan &amp; Arsip SHA-256</div>
-            <h2 class="brush-zone nothin-touch" data-i18n="sec7_h2">Panduan ringkas posko dan keterbukaan penuh seluruh bukti uji.</h2>
+            <div class="pita-bab" data-scramble>05 · BATAS MODEL &amp; KEJUJURAN ILMIAH</div>
+            <h2 class="brush-zone nothin-touch">Enam hal yang belum dibuktikan oleh simulasi ini.</h2>
           </div>
-          <p data-i18n="sec7_p">Cetak lembar keputusan luring di bawah untuk simulasi latihan BPBD, atau unduh seluruh berkas verifikasi deterministik beserta checksum SHA-256.</p>
+          <p>Mengetahui kapan sebuah aturan tidak lagi mencukupi sama pentingnya dengan mengetahui keunggulannya.</p>
+        </div>
+
+        <div class="grid-batas reveal">
+          <div class="item-batas">
+            <h4>1. Waktu tempuh nyata kendaraan</h4>
+            <p>Metrik B dan D mengukur lamanya peta posko keliru dalam pos-menit, belum mengukur pengurangan menit perjalanan ambulans pada jaringan jalan raya nyata.</p>
+          </div>
+          <div class="item-batas">
+            <h4>2. Status jalan per kelas kendaraan</h4>
+            <p>Model mengasumsikan pengamatan biner (terbuka/tertutup) untuk satu kelas kendaraan yang disepakati; jalur yang hanya tembus motor atau 4×4 memerlukan verifikasi operator.</p>
+          </div>
+          <div class="item-batas">
+            <h4>3. Batas 2N berbasis kiriman ber-ACK</h4>
+            <p>Proposisi 1 menjamin paling banyak 2N transaksi terkonfirmasi (24 kiriman untuk 12 pos), bukan batas menit mutlak saat kanal radio atau balasan ACK terputus panjang.</p>
+          </div>
+          <div class="item-batas">
+            <h4>4. Sensitivitas frekuensi perubahan</h4>
+            <p>Saat peluang perubahan jalan turun ke 0,4%/menit, selisih B menyempit (0,49% vs 0,47%) dan penghematan W menyusut menjadi 0,25 poin persentase.</p>
+          </div>
+          <div class="item-batas">
+            <h4>5. Kejenuhan pada bencana majemuk ekstrem</h4>
+            <p>Ketika jaringan padam 60 menit disertai 9 ruas putus dan peluang kirim sisa 35%, seluruh kebijakan satu-laporan mengalami U &gt; 60% sehingga kapasitas fisik wajib ditambah.</p>
+          </div>
+          <div class="item-batas">
+            <h4>6. Kesiapan perangkat masih TRL 4</h4>
+            <p>Konsumsi arus baterai LiFePO4, ketahanan tulis FRAM saat daya dicabut fisik, dan jangkauan radio 921,5 MHz di medan berbukit masih harus diuji pada dua unit fisik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06: INTERACTIVE TRL-5 COST & SOLAR-BATTERY CALCULATOR (#biaya)
+         (Exact titian-kerja #biaya & hashwatt #biaya 7/5 layout matching Tabel B3)
+         ==================================================================== -->
+    <section id="biaya" class="band">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="pita-bab" data-scramble>06 · KALKULATOR BIAYA UJI TRL-5 &amp; NERACA ENERGI</div>
+            <h2 class="brush-zone nothin-touch">Perencanaan biaya dua perangkat uji terbatas dan kemandirian daya.</h2>
+          </div>
+          <p>Sesuaikan jumlah unit, jam matahari puncak saat cuaca mendung, atau aktifkan skenario radio pinjaman tanpa selubung khusus.</p>
+        </div>
+
+        <div class="neraca-biaya reveal">
+          <div class="biaya-kiri">
+            <div>
+              <div class="kepala-slider-demo">
+                <label for="costUnits">Jumlah perangkat JEDA-NODE R1 yang dirakit</label>
+                <output id="costUnitsOut">2 unit</output>
+              </div>
+              <input type="range" class="penggaris" id="costUnits" min="2" max="14" step="1" value="2">
+            </div>
+
+            <div>
+              <div class="kepala-slider-demo">
+                <label for="costPsh">Jam matahari puncak harian (cuaca mendung = 1,8 jam)</label>
+                <output id="costPshOut">1,8 jam/hari</output>
+              </div>
+              <input type="range" class="penggaris" id="costPsh" min="0" max="4.5" step="0.3" value="1.8">
+            </div>
+
+            <div>
+              <div class="kepala-slider-demo">
+                <label for="costTxRate">Laju pengiriman rata-rata relai (SF10 · 24 bita)</label>
+                <output id="costTxOut">1,0 /mnt</output>
+              </div>
+              <input type="range" class="penggaris" id="costTxRate" min="0.5" max="1.6" step="0.1" value="1.0">
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.88rem;color:var(--ink);padding-top:4px">
+              <input type="checkbox" id="costLoaner" style="margin-top:4px;accent-color:var(--amber)">
+              <span><strong>Skenario hemat pra-selubung:</strong> mulai uji logika dengan komputer posko &amp; papan radio tanpa sasis IP67, panel surya lipat, dan baterai khusus.</span>
+            </label>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetCost">Kembali ke asumsi Tabel B3 (2 unit)</button>
+              <span class="font-mono" style="font-size:0.71rem;color:var(--ink-muted)">Plafon perencanaan awal esai: ≤ Rp6.000.000</span>
+            </div>
+          </div>
+
+          <div class="biaya-kanan">
+            <div class="font-mono" style="font-size:0.71rem;color:var(--ink-muted);text-transform:uppercase">ESTIMASI TOTAL BIAYA PERANGKAT &amp; PAKET UKUR</div>
+            <div class="angka-emas-besar" id="costTotalBig">Rp5.460.000</div>
+            <div class="font-mono" style="font-size:0.74rem;color:var(--mint);margin-bottom:14px">Taksiran ritel komponen dalam negeri 2026 (bukan harga produksi massal)</div>
+
+            <div class="baris-nilai"><span>Biaya rakitan inti (ESP32-S3, SX1262, FRAM, E-Ink, IP67)</span><strong id="costUnitBreak">Rp2.380.000 / unit</strong></div>
+            <div class="baris-nilai"><span>Paket ukur (sensor arus INA226, atenuator RF 30 dB, cadangan)</span><strong id="costKitBreak">Rp700.000</strong></div>
+            <div class="baris-nilai"><span>Otonomi gelap beban jembatan penuh (5,22 Wh/hari)</span><strong id="costDarkHigh">75,0 jam gelap</strong></div>
+            <div class="baris-nilai"><span>Otonomi gelap mode relai hemat (2,71 mA · 0,21 Wh/hari)</span><strong id="costDarkLow">78,4 hari gelap</strong></div>
+            <div class="baris-nilai"><span>Panen surya 10 Wp (efisiensi sistem 65%)</span><strong id="costSolarMargin">11,70 Wh/hr (2,24×)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07: 4-WEEK BPBD TRIAL ROADMAP + OFFLINE FIELD CARD + SHA-256 VAULT (#replikasi)
+         ==================================================================== -->
+    <section id="replikasi" class="band band-alt">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="pita-bab" data-scramble data-i18n="sec7_pill">07 · PETA JALAN LATIHAN 4 PEKAN &amp; ARSIP REPRODUKSIBILITAS</div>
+            <h2 class="brush-zone nothin-touch" data-i18n="sec7_h2">Tahap validasi menuju latihan posko dan keterbukaan bukti uji.</h2>
+          </div>
+          <p data-i18n="sec7_p">Empat tahap uji berdampingan tanpa mengganggu prosedur resmi BPBD, dilengkapi kartu keputusan cetak luring dan unduhan kode sumber.</p>
+        </div>
+
+        <div class="daftar-langkah reveal" id="langkah">
+          <div class="kartu-langkah">
+            <div class="tahap-waktu">PEKAN 1 · SDG 3.d</div>
+            <h4>Sepakati Kelas Kendaraan &amp; Ambang</h4>
+            <p>BPBD, pengelola jalan, dan rumah sakit menetapkan daftar ruas prioritas, kelas kendaraan acuan, serta batas U_max, W_max, dan ε.</p>
+            <em>Syarat lanjut: matriks ambang disetujui bersama.</em>
+          </div>
+          <div class="kartu-langkah">
+            <div class="tahap-waktu">PEKAN 2 · SDG 9.1</div>
+            <h4>Uji Fisik Dua Radio 921,5 MHz</h4>
+            <p>Satu unit menjadi relai dan satu penerima (komputer menirukan 12 pos); ukur daya pancar efektif, waktu pancar, arus nyata, dan ACK hilang.</p>
+            <em>Hentikan jika porsi waktu pancar &gt; 1%.</em>
+          </div>
+          <div class="kartu-langkah">
+            <div class="tahap-waktu">PEKAN 3 · SDG 11.b</div>
+            <h4>Latihan Bayangan Operator Posko</h4>
+            <p>Jalankan JEDA berdampingan dengan prosedur lama tanpa memengaruhi keberangkatan; putar ulang catatan yang sama pada Tutup dan Bebas.</p>
+            <em>Hentikan jika pesan SOS tertahan atau status tak terverifikasi tampak aman.</em>
+          </div>
+          <div class="kartu-langkah">
+            <div class="tahap-waktu">PEKAN 4 · SDG 16.6</div>
+            <h4>Audit Pencabutan Daya &amp; Log FRAM</h4>
+            <p>Uji pemutusan catu daya fisik saat bit utang bernilai 1 dan periksa keterlacakan seluruh keputusan pelayanan beserta 5% kiriman terlambat.</p>
+            <em>Perluas hanya jika utang 100% pulih &amp; batas ε terpenuhi.</em>
+          </div>
         </div>
 
         <article class="manual-card reveal" id="kartuLapangan">
           <div class="manual-card-head">
             <div>
               <h3 data-i18n="card_title">LEMBAR KEPUTUSAN PENJADWALAN POSKO — PROTOKOL JEDA-P / JEDA-PA</h3>
-              <p data-i18n="card_sub">Instrumen Acuan Luring (TRL 4) · Mematuhi Teorema Batas 2N &amp; Pemisahan Jalur Darurat SOS</p>
+              <p data-i18n="card_sub">Instrumen Acuan Luring (TRL 4) · Mematuhi Proposisi 1 (Batas 2N) &amp; Pemisahan Jalur Darurat SOS</p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="window.print()" data-i18n="btn_print">Cetak Kartu PDF</button>
           </div>
@@ -621,44 +1260,86 @@
               <p data-i18n="c_s4_b">Apabila peminjaman mendahului pos lain yang usianya telah melampaui ambang τ_t (18 mnt dasar atau adaptif H(z)), kunci bit utang = 1 di FRAM.</p>
             </div>
             <div class="manual-step">
-              <strong data-i18n="c_s5_t">TAHAP 5 · VERIFIKASI BINGKAI 24-BYTE</strong>
+              <strong data-i18n="c_s5_t">TAHAP 5 · VERIFIKASI BINGKAI 24 BITA</strong>
               <p data-i18n="c_s5_b">Posko induk hanya memperbarui peta jika CRC-16 sah, tag HMAC-SHA256 cocok, dan pasangan (epoch, ver) lebih baru dari catatan terakhir.</p>
             </div>
           </div>
         </article>
 
-        <div class="vault-grid reveal">
+        <div class="vault-grid kartu-chamfer reveal" style="overflow:hidden">
           <article class="vault-card">
             <div>
-              <div class="vault-tag" data-i18n="v1_tag">Data · 156.000 Run</div>
-              <h3 data-i18n="v1_h">Ringkasan Statistik &amp; IK 95%</h3>
-              <p data-i18n="v1_p">Agregat 13 kebijakan × 12 skenario × 1.000 benih berpasangan lengkap dengan uji Wilcoxon dan Indeks Jain.</p>
+              <div class="vault-tag" data-i18n="v1_tag">Data · 156.000 + v5</div>
+              <h3 data-i18n="v1_h">Ringkasan Statistik, Wilson 95% &amp; Uji Batas</h3>
+              <p data-i18n="v1_p">Agregat 13 kebijakan × 12 skenario, enumerasi penuh 13.120 keadaan, validasi luar-sampel α, dan rincian biaya TRL-5.</p>
             </div>
-            <a class="btn btn-outline btn-sm" href="assets/ringkas_v2.json" download>ringkas_v2.json ↓</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-outline btn-sm" href="assets/ringkas_v2.json" download>ringkas_v2.json ↓</a>
+              <a class="btn btn-outline btn-sm" href="assets/jeda_exp_v5_results.json" download>jeda_exp_v5.json ↓</a>
+            </div>
           </article>
           <article class="vault-card">
             <div>
-              <div class="vault-tag" data-i18n="v2_tag">Protokol · 43.381 Datagram</div>
-              <h3 data-i18n="v2_h">Audit UDP v2, LoRa &amp; Daya</h3>
-              <p data-i18n="v2_p">Log integritas bingkai 24-byte (CRC-16, HMAC, 25/25 reboot FRAM), ToA SX1262, dan neraca surya.</p>
+              <div class="vault-tag" data-i18n="v2_tag">Protokol &amp; Ruang-Bersih</div>
+              <h3 data-i18n="v2_h">Audit UDP 43.381, LoRa 921,5 MHz &amp; Clean-Room</h3>
+              <p data-i18n="v2_p">Log integritas bingkai 24 bita (25/25 reboot FRAM), model SX1262 dalam-pita, serta laporan audit ruang-bersih 24.000 lintasan.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="btn btn-outline btn-sm" href="assets/verifikasi_udp_v2.json" download>UDP v2 ↓</a>
-              <a class="btn btn-outline btn-sm" href="assets/hardware_lora_budget.json" download>LoRa &amp; Daya ↓</a>
+              <a class="btn btn-outline btn-sm" href="assets/cleanroom_audit_report.json" download>Clean-Room ↓</a>
             </div>
           </article>
           <article class="vault-card">
             <div>
-              <div class="vault-tag" data-i18n="v3_tag">Integritas · SHA-256</div>
-              <h3 data-i18n="v3_h">Manifes Hash &amp; Batas TRL 4</h3>
-              <p data-i18n="v3_p">Daftar sidik jari SHA-256 seluruh keluaran riset. Validasi lapangan bersama BPBD tetap diperlukan sebelum operasi nyata.</p>
+              <div class="vault-tag" data-i18n="v3_tag">Repositori &amp; SHA-256</div>
+              <h3 data-i18n="v3_h">Kode Sumber GitHub &amp; 28 Pemeriksaan Otomatis</h3>
+              <p data-i18n="v3_p">Jalankan verify_repro.py untuk memverifikasi 28 klaim angka naskah secara langsung dari berkas keluaran mentah.</p>
             </div>
-            <a class="btn btn-primary btn-sm" href="assets/MANIFEST_SHA256.json" download>MANIFEST_SHA256.json ↓</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="https://github.com/Bikzrtss/jeda-relay/tree/main/research" target="_blank" rel="noopener">GitHub Research ↗</a>
+              <a class="btn btn-outline btn-sm" href="assets/MANIFEST_SHA256.json" download>SHA-256 ↓</a>
+            </div>
           </article>
         </div>
+
+        <details class="akordeon-riset reveal" style="margin-top:20px">
+          <summary>Daftar sumber ilmiah &amp; regulasi utama (Harvard–Anglia)</summary>
+          <div class="isi-akordeon" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px 22px;font-size:0.8rem">
+            <div>• BNPB (2016) <em>Perka BNPB No. 3/2016 Sistem Komando Penanganan Darurat Bencana</em>.</div>
+            <div>• Costa, Codreanu &amp; Ephremides (2016) <em>IEEE Trans. Inf. Theory</em>, 62(4), pp. 1897–1910.</div>
+            <div>• Dinas PUPR Aceh (2025) <em>Posko dan Titik Jalan/Jembatan Putus Aceh</em>, 12 Desember.</div>
+            <div>• Holguín-Veras et al. (2012) <em>J. Operations Management</em>, 30(7–8), pp. 494–506.</div>
+            <div>• ITU (2020) <em>ITU Guidelines for National Emergency Telecommunication Plans</em>.</div>
+            <div>• Kadota et al. (2018) <em>IEEE/ACM Trans. Networking</em>, 26(6), pp. 2637–2650.</div>
+            <div>• Komdigi (2025) <em>Permen Komdigi No. 2/2025 Spektrum Izin Kelas LPWAN 920–923 MHz</em>.</div>
+            <div>• Komdigi (2026a, 2026b) <em>Laporan Pemulihan BTS Papua (9 Des) &amp; Gempa Flores NTT (15 Agu)</em>.</div>
+            <div>• Luo &amp; Pappas (2025) <em>IEEE Trans. Inf. Theory</em>, 71(10), pp. 7976–7989.</div>
+            <div>• Maatouk et al. (2020) <em>Age of Incorrect Information, IEEE/ACM Trans. Networking</em>, 28(5).</div>
+            <div>• Munari &amp; Badia (2025) <em>IEEE Trans. Communications</em>, 73(11), pp. 10495–10508.</div>
+            <div>• Semtech Corporation (2021) <em>SX1261/SX1262 Sub-GHz RF Transceiver Datasheet Rev. 2.1</em>.</div>
+            <div>• Tripathi &amp; Modiano (2021) <em>Age Debt, IEEE INFOCOM Workshops</em>, pp. 1–6.</div>
+            <div>• Yates et al. (2021) <em>Age of Information Survey, IEEE JSAC</em>, 39(5), pp. 1183–1210.</div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
+
+  <!-- Floating Guided Tour Dock (.dok-tur from titian-kerja) -->
+  <aside class="dok-tur" id="tourDock" aria-live="polite">
+    <div class="segmen-tur" id="tourSegs"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <strong id="tourTitle" style="font-family:'Space Grotesk',sans-serif;font-size:0.98rem;color:var(--amber);display:block;margin-bottom:4px">1/6 · Koreografi Transisi 4D JEDA</strong>
+        <p id="tourBody" style="margin:0;font-size:0.83rem;color:#cbd5e1;line-height:1.48">Gulir untuk melihat huruf 3D/4D JEDA melintas dan perangkat JEDA-NODE R1 terurai otomatis.</p>
+      </div>
+      <button type="button" class="pil-tombol" id="tourClose" aria-label="Tutup tur">✕</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn-outline btn-sm" id="tourPrev">← Sebelumnya</button>
+      <button type="button" class="btn btn-primary btn-sm" id="tourNext">Berikutnya →</button>
+    </div>
+  </aside>
 
   <!-- MONUMENTAL RETRO-INDUSTRIAL FOOTER -->
   <footer class="site-footer">
@@ -670,18 +1351,18 @@
           <div class="footer-col-title" data-i18n="footer_col1">Navigasi</div>
           <div class="footer-pills">
             <a class="footer-pill" href="#awal">Hero 4D &amp; CRT</a>
-            <a class="footer-pill" href="#revealTrack">Koreografi 3D Gulir</a>
-            <a class="footer-pill" href="#cad">Studio CAD 360°</a>
-            <a class="footer-pill" href="#replikasi">Kartu Lapangan PDF</a>
+            <a class="footer-pill" href="#revealTrack">Koreografi 4D Gulir</a>
+            <a class="footer-pill" href="#cad">Instrumen 3D &amp; X-Ray</a>
+            <a class="footer-pill" href="#demo">Demo Posko (#demo)</a>
           </div>
         </div>
         <div>
           <div class="footer-col-title" data-i18n="footer_col2">Bukti Komputasional</div>
           <div class="footer-pills">
-            <a class="footer-pill" href="#replay">Jejak 180 Menit</a>
-            <a class="footer-pill" href="#bukti">Pareto 156.000 Run</a>
-            <a class="footer-pill" href="#bode">Bode H(z) &amp; 24B Wire</a>
-            <a class="footer-pill" href="assets/MANIFEST_SHA256.json" download>Manifes SHA-256 ↓</a>
+            <a class="footer-pill" href="#alur">Tirai &amp; Gerbang G1–G6</a>
+            <a class="footer-pill" href="#bukti">Adu 5 Aturan &amp; Pareto</a>
+            <a class="footer-pill" href="#biaya">Kalkulator Biaya TRL-5</a>
+            <a class="footer-pill" href="#replikasi">Kartu Lapangan PDF</a>
           </div>
         </div>
         <div>
@@ -695,7 +1376,7 @@
         </div>
         <div>
           <div class="footer-col-title">JEDA · Satu Giliran</div>
-          <p style="margin:0 0 12px;font-size:0.85rem;color:#9cb0c5;line-height:1.58" data-i18n="footer_note">Instrumen penelitian komputasional dan purwarupa perangkat lunak/keras konseptual (TRL 4) oleh Tim EgoSpiking Universitas Brawijaya untuk GOLDEN QUILL 2027. Seluruh 156.000 pengujian, 43.381 datagram UDP v2, dan model CAD 3D direproduksi secara deterministik.</p>
+          <p style="margin:0 0 12px;font-size:0.85rem;color:#9cb0c5;line-height:1.58" data-i18n="footer_note">Instrumen penelitian komputasional dan purwarupa perangkat lunak/keras konseptual (TRL 4) oleh Tim EgoSpiking Universitas Brawijaya untuk GOLDEN QUILL 2027. Seluruh 156.000 pengujian, 24.000 audit ruang-bersih, 43.381 datagram UDP v2, dan model CAD 3D direproduksi secara deterministik.</p>
           <div class="font-mono" style="font-size:0.74rem;color:#2af5c8" id="liveClock">WIB --:--:--</div>
         </div>
       </div>
@@ -712,5 +1393,6 @@
   <script src="assets/i18n.js"></script>
   <script src="assets/cad3d.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/workbench_upgrade.js"></script>
 </body>
 </html>
