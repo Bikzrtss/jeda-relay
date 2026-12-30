@@ -1,0 +1,71 @@
+@startuml
+!pragma useVerticalIf on
+scale 1.6
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam defaultFontColor #000000
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam arrowColor #000000
+skinparam arrowThickness 1.3
+skinparam activityBorderColor #000000
+skinparam activityBorderThickness 1.3
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #000000
+skinparam activityDiamondBackgroundColor #F2F2F2
+skinparam partitionBorderColor #000000
+skinparam partitionBorderThickness 1.4
+skinparam partitionBackgroundColor #FFFFFF
+skinparam wrapWidth 380
+
+title **Alur Dua Segmen & Aturan 6-Cabang Keputusan JEDA (Persamaan 1–2)**
+
+start
+
+partition "SEGMEN 1 — Pengumpulan Lokal (Pos Lapangan → Relai Posko)" {
+  :Pos mengamati status jalan terkini (x_i);
+  if (Tombol fisik SOS darurat ditekan?) then (Ya)
+    :Kirim langsung melalui jalur darurat fisik\n(terpisah dari seluruh antrean rutin);
+    stop
+  elseif (Status berubah atau pesan berkala 10 menit?) then (Ya)
+    :Kirim pembaruan ke Relai Posko\n(memangkas lalu lintas pengumpulan hingga 87,8%);
+  else (Tidak)
+    :Tahan di pos tanpa pengiriman rutin;
+    stop
+  endif
+}
+
+partition "SEGMEN 2 — Penjadwalan JEDA (Relai Posko → Pusat Komando)" {
+  :Perbarui versi relai v_i dan waktu observasi;\nHitung umur terkonfirmasi A_i(t) = t − g_i^ACK dan calon C_t = {i : v_i > u_i};
+  if (Kanal tersedia dan C_t tidak kosong?) then (Tidak — Cabang 1)
+    :Tunda transaksi & pertahankan utang d_(t-1);\nPerbarui tapis kanal q_t = 0,2·a_t + 0,8·q_(t-1);
+    stop
+  else (Ya)
+    :Tentukan ambang aktif tau_t (18 mnt pada JEDA-P; adaptif H(z) pada JEDA-PA);
+    if (Utang layanan aktif? d_(t-1) = 1) then (Ya — Cabang 2)
+      :Layani calon tertua h_t (lunasi utang);\nSiapkan bit utang baru d_baru = 0;
+    elseif (Ada koreksi kritis K_t* ?) then (Ya — Cabang 3)
+      :Layani koreksi kritis tertua k_t*;\nJika A_h ≥ tau_t dan k_t* ≠ h_t → d_baru = 1 (pinjam 1 giliran)\nSelain itu → d_baru = 0;
+    elseif (Pos tertua melampaui ambang? A_h ≥ tau_t) then (Ya — Cabang 4)
+      :Layani calon tertua h_t; siapkan d_baru = 0;
+    elseif (Ada perubahan nonkritis M_t ?) then (Ya — Cabang 5)
+      :Layani perubahan tertua m_t; siapkan d_baru = 0;
+    else (Lainnya — Cabang 6)
+      :Layani calon tertua h_t; siapkan d_baru = 0;
+    endif
+  endif
+}
+
+partition "SEGMEN 3 — Transmisi 24 Bita & Gerbang Konfirmasi ACK" {
+  :Kemas bingkai 24 bita JEDA-WIRE v2 (Epoch FRAM, ID, Versi 32-bit, RTC, HMAC-SHA256, CRC-16);\nKirim menuju Pusat Komando (LoRa SF10 · 370,69 ms);
+  if (Balasan ACK sah diterima kembali oleh relai?) then (Ya)
+    :Perbarui (u_i, g_i^ACK, b_i) dan simpan utang d_t = d_baru ke memori non-volatil FRAM;
+  else (Belum / Hilang)
+    :Pertahankan (u_i, g_i^ACK, b_i) dan status tertunda (cegah asumsi terkirim palsu);
+  endif
+}
+
+stop
+@enduml

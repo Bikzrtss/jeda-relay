@@ -3,7 +3,7 @@
 **Judul:** *JEDA: Satu Giliran untuk Mengoreksi Status Jalan Saat Jaringan Posko Pulih*  
 **Tim:** EgoSpiking — Bimo Satrio (Ketua), Ivan Fadhila, Putra Pangeran Jeremia  
 **Institusi:** Universitas Brawijaya, Malang  
-**Status Validasi:** TRL 4 (simulasi komputasional terkontrol dan verifikasi protokol UDP lokal; belum melalui uji perangkat keras fisik lapangan).
+**Status Validasi:** TRL 4 (simulasi komputasional terkontrol, enumerasi ruang keadaan menyeluruh, audit ruang-bersih independen, dan verifikasi protokol UDP lokal; belum melalui uji perangkat keras fisik lapangan).
 
 ---
 
@@ -31,18 +31,20 @@ pip install numpy scipy matplotlib pillow
 | `ringkas_v2.json` | Ringkasan rerata & IK 95% seluruh 13 kebijakan × 12 skenario | Artefak tersimpan | Tabel 2, Tabel 3, Tabel 4 |
 | `jeda_exp_v3.py` | 7 eksperimen v3 (koordinasi A–E, sensitivitas kapasitas 0,5–8/mnt, pemulihan kondisi awal identik $t=70$, sapuan $\alpha$ EWMA, kuantil Binomial) | ~120 detik | Gambar 2d, Tabel B1, Gambar B1 |
 | `jeda_exp_v4.py` | 6 penyempurnaan v4: optimasi kendala probabilistik 13 kebijakan (IK Wilson 95%), uji 4-indikator terpisah `KoridorRS`, uji berpasangan koordinasi A–E, ablasi faktorial penuh $2^3=8$ (`M1..M8`), penggabungan paket pada anggaran waktu pancar fisik identik (Kondisi A & B), dan kalibrasi multimetrik $\tau \in \{18,32,35\}$ | ~150 detik | Gambar 2, Gambar 3, Tabel 4, Tabel 5, Tabel A1–A4 |
+| `jeda_exp_v5_exhaustive.py` | Enumerasi ruang keadaan menyeluruh $N \in \{2,3,4\}$ (13.120 keadaan penuh; batas ketat $2N-1 \le 2N$; siklus kelaparan tak terbatas pada `Bebas`), validasi luar-sampel $\alpha$ (`benih 2000..2999`), uji batas kegagalan longsor persisten asimetris & bencana majemuk ekstrem, serta rincian BoM 2 unit TRL 5 | ~125 detik | Subbab 2.2, 2.6, 2.7, Tabel A5, Tabel B1, Tabel B3 |
+| `independent_audit.py` | Implementasi ruang-bersih (*clean-room*) independen tanpa impor kode simulator utama; memverifikasi 24.000 lintasan (`|selisih| < 10⁻⁵`) dan 0 pelanggaran batas $2N$ jenuh | ~75 detik | Subbab 2.2, 2.3, Tabel C1 |
 | `uji_udp_v2.py` | Verifikasi soket UDP lokal protokol 24 bita `JEDA-WIRE v2` (43.381 datagram, CRC-16, HMAC-SHA256, 25/25 simulasi pemutusan daya FRAM/WAL) | ~8 detik | Subbab 2.7, Tabel C1 |
-| `hardware_lora_budget.json` | Pemodelan analitik *Time-on-Air* Semtech SX1262 (BW 125 kHz, CR 4/5) & estimasi anggaran tautan NLOS | Artefak tersimpan | Tabel B2 |
-| `jeda_alur_2segmen_v4.puml` | Sumber diagram alur monokrom dua segmen & 6 cabang keputusan (Persamaan 1–2) | <2 detik | Gambar 1 |
+| `hardware_lora_budget.json` | Pemodelan analitik *Time-on-Air* Semtech SX1262 (BW 125 kHz, CR 4/5), estimasi anggaran tautan NLOS, dan neraca daya LiFePO4 19,2 Wh | Artefak tersimpan | Tabel B2, Tabel B3 |
+| `jeda_alur_2segmen_v5.puml` | Spesifikasi alur monokrom tiga lajur dua segmen & 6 cabang keputusan (Persamaan 1–2) | <2 detik | Gambar 1 |
 | `generate_figures_v4.py` | Generator grafik ilmiah 300 DPI (`fig_chance_constrained_v4.png`, `fig_bode_upgraded_v4.png`, `fig_v4_master_proof.png`) | ~6 detik | Gambar 2, Gambar 3, Gambar B1 |
-| `verify_repro.py` | Skrip pemeriksaan otomatis konsistensi seluruh angka kunci pada naskah terhadap berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
+| `verify_repro.py` | Skrip pemeriksaan otomatis 28 klaim numerik kunci pada naskah terhadap seluruh berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
 
 ---
 
 ## 3. Kamus Data (`hasil_uji_v2.csv`)
 
 - `kondisi`: Nama skenario (`Dasar`, `Kanal50`, `ACK20`, `ACKblok`, `Lambat`, `Serentak`, `Jarang`, `Pulih`, `Besar`, `Gilbert`, `KoridorRS`, `Badai8`).
-- `seed`: Benih acak deterministik (`100` hingga `1099`; berpasangan lintas seluruh 13 kebijakan).
+- `seed`: Benih acak deterministik (`100` hingga `1099`; berpasangan lintas seluruh 13 kebijakan; benih uji luar-sampel terpisah `2000` hingga `2999` pada `jeda_exp_v5_exhaustive.py`).
 - `metode`: Salah satu dari 13 kebijakan (`Usia`, `Perubahan`, `Bonus6`, `Bonus8`, `Bonus12`, `BonusAsim`, `JEDA18`, `Tutup`, `Bebas`, `JEDA-P`, `JEDA-PK`, `JEDA-PA`, `Opt-Biaya`).
 - `buka` ($B$): Persentase pos-menit kesalahan status terbuka (jalan fisik tertutup $s_i=1$, layar pusat menampilkan terbuka $y_i=0$).
 - `tutup` ($D$): Persentase pos-menit kesalahan status tertutup (jalan fisik terbuka $s_i=0$, layar pusat menampilkan tertutup $y_i=1$).
@@ -60,14 +62,16 @@ pip install numpy scipy matplotlib pillow
 # 1. Jalankan ulang simulasi inti 156.000 evaluasi
 python jeda_sim_v2.py
 
-# 2. Jalankan ulang eksperimen lanjutan v3 dan v4 (1.000 benih berpasangan)
+# 2. Jalankan ulang eksperimen lanjutan v3, v4, enumerasi v5, dan audit ruang-bersih independen
 python jeda_exp_v3.py
 python jeda_exp_v4.py
+python jeda_exp_v5_exhaustive.py
+python independent_audit.py
 
 # 3. Jalankan ulang verifikasi protokol 24 bita UDP lokal
 python uji_udp_v2.py
 
-# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis
+# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis (28 pemeriksaan)
 python generate_figures_v4.py
 python verify_repro.py
 ```

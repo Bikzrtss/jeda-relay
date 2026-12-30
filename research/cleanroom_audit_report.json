@@ -1,0 +1,6 @@
+{
+  "cleanroom_trajectories_verified": 24000,
+  "max_abs_metric_discrepancy": 4.81e-06,
+  "proposisi1_saturated_2N_violations": 0,
+  "max_observed_saturated_wait_over_2N": 0.8333
+}
