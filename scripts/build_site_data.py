@@ -20,6 +20,16 @@ out = {
     "bom": v5["exp9d_cost_bom_trl5"]["bom_2unit_trl5"],
     "lora": hw["lora_as923"], "energi": hw["energy_budget"], "udp": udp, "ruangBersih": clean,
 }
+# Peta keputusan v6. Selama JSON-nya belum ada di cabang ini, isi lama di data.js dipertahankan.
+v6 = os.path.join(R, "research", "jeda_exp_v6_results.json")
+if os.path.exists(v6):
+    d = json.load(open(v6))
+    pick = lambda c: {k[:-7]: p for k, p in c["pilihan"].items() if k.endswith("_wilson")}
+    out["peta"] = {"laju": {r: pick(c) for r, c in d["laju"].items()}, "benihBaru": pick(d["pilihan"]["luar_sampel"])}
+else:
+    old = open(os.path.join(R, "assets", "data.js")).read()
+    out["peta"] = json.loads(old[old.index("JEDA_DATA=") + 10:old.rindex(";")])["peta"]
+
 def strip(o):
     if isinstance(o, dict): return {k: strip(x) for k, x in o.items() if k not in ("p_raw",)}
     if isinstance(o, list): return [strip(x) for x in o]
