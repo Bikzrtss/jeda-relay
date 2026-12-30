@@ -27,7 +27,7 @@ pip install numpy scipy matplotlib pillow
 | Berkas | Fungsi | Estimasi Durasi | Tabel / Gambar pada Naskah |
 | :--- | :--- | :---: | :--- |
 | `jeda_sim_v2.py` | Simulator inti 13 kebijakan × 12 skenario × 1.000 benih berpasangan (`100..1099`; eksplorasi terpisah `0..99`) = 156.000 evaluasi | ~140 detik | Tabel 2, Tabel 3, Gambar 3 |
-| `hasil_uji_v2.csv` | Data mentah 156.000 baris per benih (semua 16 metrik) | Artefak tersimpan | Sumber primer seluruh tabel v2 & v4 |
+| `hasil_uji_v2.csv` | Data mentah 156.000 baris per benih (semua 16 metrik), 22,6 MB; tidak disimpan di repositori, ditulis ulang oleh `jeda_sim_v2.py` | Dibuat saat simulasi | Sumber primer seluruh tabel v2 & v4 |
 | `ringkas_v2.json` | Ringkasan rerata & IK 95% seluruh 13 kebijakan × 12 skenario | Artefak tersimpan | Tabel 2, Tabel 3, Tabel 4 |
 | `jeda_exp_v3.py` | 7 eksperimen v3 (koordinasi A–E, sensitivitas kapasitas 0,5–8/mnt, pemulihan kondisi awal identik $t=70$, sapuan $\alpha$ EWMA, kuantil Binomial) | ~120 detik | Gambar 2d, Tabel B1, Gambar B1 |
 | `jeda_exp_v4.py` | 6 penyempurnaan v4: optimasi kendala probabilistik 13 kebijakan (IK Wilson 95%), uji 4-indikator terpisah `KoridorRS`, uji berpasangan koordinasi A–E, ablasi faktorial penuh $2^3=8$ (`M1..M8`), penggabungan paket pada anggaran waktu pancar fisik identik (Kondisi A & B), dan kalibrasi multimetrik $\tau \in \{18,32,35\}$ | ~150 detik | Gambar 2, Gambar 3, Tabel 4, Tabel 5, Tabel A1–A4 |
@@ -37,7 +37,9 @@ pip install numpy scipy matplotlib pillow
 | `hardware_lora_budget.json` | Pemodelan analitik *Time-on-Air* Semtech SX1262 (BW 125 kHz, CR 4/5), estimasi anggaran tautan NLOS, dan neraca daya LiFePO4 19,2 Wh | Artefak tersimpan | Tabel B2, Tabel B3 |
 | `jeda_alur_2segmen_v5.puml` | Spesifikasi alur monokrom tiga lajur dua segmen & 6 cabang keputusan (Persamaan 1–2) | <2 detik | Gambar 1 |
 | `generate_figures_v4.py` | Generator grafik ilmiah 300 DPI (`fig_chance_constrained_v4.png`, `fig_bode_upgraded_v4.png`, `fig_v4_master_proof.png`) | ~6 detik | Gambar 2, Gambar 3, Gambar B1 |
-| `verify_repro.py` | Skrip pemeriksaan otomatis 28 klaim numerik kunci pada naskah terhadap seluruh berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
+| `jeda_exp_v6_validasi.py` | Validasi pilihan kebijakan pada benih baru `2000..2999`, sapuan laju perubahan status 0,4%–8% per menit, pencatatan utang saat ACK, kehilangan laporan ke relai dengan cara pengumpulan yang sama untuk semua aturan, serta batas EIRP dan otonomi penerima aktif | ~45 detik (4 inti) | Tabel 4, Tabel A5, Subbab 2.5–2.7 |
+| `generate_figures_v6.py` | Grafik naskah ukuran cetak 14 cm dari berkas JSON | ~5 detik | Gambar 2, Gambar 3, Gambar B1 |
+| `verify_repro.py` | Skrip pemeriksaan otomatis 35 klaim numerik kunci pada naskah terhadap seluruh berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
 
 ---
 
@@ -66,12 +68,13 @@ python jeda_sim_v2.py
 python jeda_exp_v3.py
 python jeda_exp_v4.py
 python jeda_exp_v5_exhaustive.py
+python jeda_exp_v6_validasi.py
 python independent_audit.py
 
 # 3. Jalankan ulang verifikasi protokol 24 bita UDP lokal
 python uji_udp_v2.py
 
-# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis (28 pemeriksaan)
-python generate_figures_v4.py
+# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis (35 pemeriksaan)
+python generate_figures_v6.py
 python verify_repro.py
 ```

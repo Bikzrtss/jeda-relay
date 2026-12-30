@@ -108,7 +108,30 @@ def main():
     assert_close("Energy dark high-load hours", hw["energy_budget"]["autonomy_hours_dark_high_load"], 75.0, tol=0.1)
     print("  [PASS] TRL-5 2-unit BoM (Rp5.460.000) & analytical energy budget (75,0 h high-load / 78,4 d low-power)")
 
-    print("\nALL 28 REPRODUCIBILITY & CLEAN-ROOM CHECKS PASSED 100%!")
+    # 9. Uji validasi v6 (Tabel 4, Tabel A5, Subbab 2.5-2.7, Tabel B1)
+    r6 = load_json("jeda_exp_v6_results.json")
+    peta = {rate: [r6["laju"][rate]["pilihan"][f"{k}_wilson"] for k in
+                   ("14/20/5", "14/20/10", "14/20/20", "14/25/40", "16/25/10", "16/25/20")]
+            for rate in ("0.004", "0.01", "0.02", "0.04", "0.08")}
+    assert peta == {
+        "0.004": ["Bebas"] * 6,
+        "0.01": ["JEDA-P"] + ["Bebas"] * 5,
+        "0.02": ["Tutup", "BonusAsim", "JEDA-P", "JEDA-PA", "JEDA-PA", "Bebas"],
+        "0.04": ["Tutup", "Tutup", "BonusAsim", "BonusAsim", "BonusAsim", "JEDA-PA"],
+        "0.08": ["Tutup", "Tutup", "Tutup", "BonusAsim", "BonusAsim", "BonusAsim"],
+    }, peta
+    a = r6["pilihan"]["benih_utama"]["pilihan"]; b = r6["pilihan"]["luar_sampel"]["pilihan"]
+    assert sum(a[k] == b[k] for k in a if k.endswith("wilson")) == 4
+    print("  [PASS] Peta keputusan 6 profil x 5 laju (Tabel 4); 4 dari 6 pilihan tetap pada benih baru")
+    seg = r6["segmen1"]["0.35"]
+    assert_close("Hilang 35% + ulang, JEDA-PA B%", seg["rerata"]["JEDA-PA|ulang"][0], 3.33)
+    assert_close("Hilang 35% + ulang, Bebas B%", seg["rerata"]["Bebas|ulang"][0], 3.53)
+    assert_close("Hilang 35% + ulang, Bebas W%", seg["rerata"]["Bebas|ulang"][1], 36.15)
+    assert_close("ACK20 utang dicatat saat ACK, W%", r6["utang_ack"]["saat_ack"]["W"], 26.69)
+    assert_close("Jangkauan model pada EIRP 20 dBm (km)", r6["perangkat"]["tautan_sf10"]["patuh_perangkat_ujung"]["jangkauan_terhalang_km"], 10.96)
+    assert_close("Otonomi penerima selalu aktif (hari)", r6["perangkat"]["otonomi_hari"]["penerima_selalu_aktif_5,3mA"], 26.52)
+
+    print("\nSEMUA PEMERIKSAAN LULUS (28 pemeriksaan v2-v5 dan 7 pemeriksaan v6).")
 
 
 if __name__ == "__main__":
