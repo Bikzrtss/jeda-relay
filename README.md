@@ -1,28 +1,38 @@
-# JEDA · Relay & Telemetry Workbench (`jeda-relay`)
+# JEDA: satu giliran untuk mengoreksi status jalan
 
-> **JEDA: Satu Giliran untuk Mengoreksi Status Jalan Saat Jaringan Posko Pulih**  
-> Tim EgoSpiking — Universitas Brawijaya · GOLDEN QUILL 2027 (Subtema 1: Teknologi, AI & Transformasi Digital)
+Situs pendamping esai tim EgoSpiking, Universitas Brawijaya, untuk GOLDEN QUILL 2027 (Subtema 1).
 
-- **Live Production Deployment**: [https://jeda-relay.vercel.app](https://jeda-relay.vercel.app)
-- **Repository**: [https://github.com/Bikzrtss/jeda-relay](https://github.com/Bikzrtss/jeda-relay)
+- Situs: https://jeda-relay.vercel.app
+- Kode: https://github.com/Bikzrtss/jeda-relay
 
-## Ringkasan Teknis
+## Isi situs
 
-`jeda-relay` adalah workbench rekayasa interaktif untuk algoritma penjadwalan telemetri pascabencana **JEDA-P**, **JEDA-PK**, dan **JEDA-PA** beserta perangkat lapangan **JEDA-NODE R1** (LoRa AS923, FRAM non-volatil, LiFePO4 75 jam, sayap surya 10 Wp).
+| Bagian | Yang bisa dilakukan |
+|---|---|
+| Alat 3D | Mengurai JEDA-NODE R1 menjadi 12 komponen bernama, memilih satu komponen, dan melihat isi alat dengan lensa X-ray |
+| Transisi JEDA | Huruf JEDA dari situs sebelumnya, digerakkan oleh gulir |
+| Cara kerja | Lima momen pinjam dan lunasi, tirai dua peta dari operasi simulasi yang sama, serta bagan enam gerbang |
+| Laboratorium | Menentukan batas posko, lalu menjalankan 13 aturan pada 1.000 operasi di peramban |
+| Bukti | Uji koordinasi, kapasitas, ruas rumah sakit, penggabungan paket, penapis kanal, dan hitung ulang 156.000 evaluasi |
+| Biaya | Taksiran komponen, waktu pancar, dan daya |
 
-### Fitur Utama
-- **Scroll Cinematic Reveal (`680svh`)**: Transformasi tipografi 3D titanium `J E D A` dengan efek *4D Neon-Ghost*, animasi *explode* `JEDA-NODE R1` 8 rakitan berbasis scroll, transisi mosaik retro-industri, dan kartu pembuktian `156.000` lari simulasi.
-- **CAD 3D Interaktif (Three.js)**: Model rakitan `01`–`08` dapat diputar 360°, di-*explode* secara mulus (`0%–100%`), diinspeksi per komponen, dilengkapi *auto-rotate* dan indikator proyeksi waktu nyata.
-- **Workbench Eksperimen 156.000 Lari**: Pemutar ulang pemulihan 180 menit (`JEDA 18` vs `JEDA-P` vs `JEDA-PA`), kurva Pareto + CI 95% + uji Wilcoxon, analisis kalibrasi ambang $\tau^*$ distribusi Binomial Negatif, dan Diagram Bode penapis digital $H(z)$.
-- **Tema & Bahasa**: Mode Gelap (*Tektronix 1984 / Apollo Gunmetal*) & Mode Terang (*Drafting Vellum*), dwibahasa **Indonesia / English**, serta **Kartu Keputusan Lapangan Siap Cetak** (5 tahap, tahan listrik padam).
+Status bukti: TRL 4, yaitu simulasi dan uji protokol di jaringan lokal. Belum ada data lapangan. Model 3D adalah rancangan.
 
-## Menjalankan Secara Lokal
+## Asal angka
+
+- `assets/sim.js` adalah padanan `research/jeda_sim_v2.py` di JavaScript, termasuk pembangkit acaknya.
+- `assets/data.js` dibuat dari berkas JSON penelitian. Jalankan ulang setiap kali JSON berubah.
 
 ```bash
-python -m http.server 8765
-# Buka http://127.0.0.1:8765
+python3 scripts/build_site_data.py
+node tests/sim_parity.cjs          # membandingkan simulator dengan rerata penelitian
 ```
 
-## Lisensi & Reproduksibilitas
+## Menjalankan
 
-Seluruh data eksperimen yang ditampilkan di situs ini bersumber langsung dari keluaran terverifikasi (`assets/ringkas_v2.json`, `assets/verifikasi_udp_v2.json`, `assets/hardware_lora_budget.json`, `assets/tau_sweep.json`) dengan jejak hash SHA-256 (`assets/MANIFEST_SHA256.json`). Validasi saat ini berada pada **TRL 4 (skala laboratorium & UDP lokal)**.
+```bash
+python3 -m http.server 8765        # buka http://localhost:8765
+node tests/ui_smoke.cjs            # uji antarmuka, butuh Playwright
+```
+
+Parameter URL: `?lang=en` dan `?theme=light`.
