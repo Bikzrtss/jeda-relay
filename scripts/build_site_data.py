@@ -20,15 +20,25 @@ out = {
     "bom": v5["exp9d_cost_bom_trl5"]["bom_2unit_trl5"],
     "lora": hw["lora_as923"], "energi": hw["energy_budget"], "udp": udp, "ruangBersih": clean,
 }
-# Peta keputusan v6. Selama JSON-nya belum ada di cabang ini, isi lama di data.js dipertahankan.
+# Hasil v6 dan v7. Selama JSON-nya belum ada di cabang ini, isi lama di data.js dipertahankan.
+old = open(os.path.join(R, "assets", "data.js")).read()
+old = json.loads(old[old.index("JEDA_DATA=") + 10:old.rindex(";")])
 v6 = os.path.join(R, "research", "jeda_exp_v6_results.json")
 if os.path.exists(v6):
     d = json.load(open(v6))
     pick = lambda c: {k[:-7]: p for k, p in c["pilihan"].items() if k.endswith("_wilson")}
     out["peta"] = {"laju": {r: pick(c) for r, c in d["laju"].items()}, "benihBaru": pick(d["pilihan"]["luar_sampel"])}
 else:
-    old = open(os.path.join(R, "assets", "data.js")).read()
-    out["peta"] = json.loads(old[old.index("JEDA_DATA=") + 10:old.rindex(";")])["peta"]
+    out["peta"] = old["peta"]
+v7 = [os.path.join(R, "research", "jeda_exp_v7_" + n + ".json") for n in ("results", "datasheet")]
+if all(map(os.path.exists, v7)):
+    d, h = (json.load(open(f)) for f in v7)
+    rules = POL + ["Tutup", "Opt-Biaya"]
+    out["nyata"] = {"data": d["data"], "tunda": {c: {p: [v[p]["tutup_rerata"], v[p]["buka_rerata"]] for p in rules} for c, v in d["putar_ulang"].items()}}
+    out["acak"] = {k: {p: d["skenario_acak"]["uji"][p][k]["p95"] for p in rules} for k in ("L3", "L5")}
+    out["batas"] = {"baterai": h["alat"]["baterai_hari"], "flashHari": h["alat"]["memori"]["flash_hari_1_tulis_per_menit"]}
+else:
+    out.update({k: old[k] for k in ("nyata", "acak", "batas") if k in old})
 
 def strip(o):
     if isinstance(o, dict): return {k: strip(x) for k, x in o.items() if k not in ("p_raw",)}
