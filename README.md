@@ -14,7 +14,7 @@ Situs pendamping esai tim EgoSpiking, Universitas Brawijaya, untuk GOLDEN QUILL 
 | Transisi JEDA | Huruf JEDA dari situs sebelumnya, digerakkan oleh gulir |
 | Cara kerja | Lima momen pinjam dan lunasi, tirai dua peta dari operasi simulasi yang sama, serta bagan enam gerbang |
 | Laboratorium | Menentukan batas posko, lalu menjalankan 13 aturan pada 1.000 operasi di peramban |
-| Bukti | Uji koordinasi, kapasitas, ruas rumah sakit, penggabungan paket, penapis kanal, dan hitung ulang 156.000 evaluasi |
+| Bukti | Putar ulang 373 perubahan status jalan nyata, 1.000 skenario acak, uji koordinasi, kapasitas, ruas rumah sakit, penggabungan paket, penapis kanal, dan hitung ulang 156.000 evaluasi |
 | Biaya | Taksiran komponen, waktu pancar, dan daya |
 
 Status bukti: TRL 4, yaitu simulasi dan uji protokol di jaringan lokal. Belum ada data lapangan. Model 3D adalah rancangan.
