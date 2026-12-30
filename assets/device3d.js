@@ -19,6 +19,8 @@ window.JedaDevice = (function () {
 
   /* offset = exploded position added to the assembled one; grow = exploded scale
      (chips are enlarged so their print stays legible); focus = scale when isolated. */
+  /* order in which parts leave the case, outermost first */
+  const LEAVE = [1.5, 1.2, 0, 0.5, 3, 3.6, 4.2, 4.8, 6, 7, 7.6, 2.2], SPAN = 0.52;
   const LAYOUT = [
     { off: [-2.75, -1.3, 0.1], grow: 1, focus: 1.35, anchor: [0, 0.75, 0], side: "L", view: [0.25, 0] },
     { off: [0, 1.62, 0], grow: 1, focus: 1.1, anchor: [-1.45, 0.05, 0.6], side: "L", view: [0.75, -0.5] },
@@ -257,7 +259,8 @@ window.JedaDevice = (function () {
     }
     const packet = add(new THREE.SphereGeometry(0.11, 24, 16), std(AMBER, 0.3, 0, { emissive: AMBER, emissiveIntensity: 2 }), 0, 0, 0); packet.visible = false;
     const mats = new Set(); grp.traverse((o) => o.material && mats.add(o.material));
-    return { grp, posts, packet, mats };
+    const rings = [0, 1].map(() => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.022, 8, 72), new THREE.MeshBasicMaterial({ color: MINT, transparent: true, depthWrite: false })); r.rotation.x = Math.PI / 2; r.position.set(-1.35, 4.3, -0.72); r.visible = false; grp.add(r); return r; });
+    return { grp, posts, packet, mats, rings };
   }
 
   async function create(opts) {
@@ -289,15 +292,15 @@ window.JedaDevice = (function () {
     }
     makeThumbs();
 
-    const st = { explode: 0, target: 0, yaw: -0.52, pitch: 0.5, dYaw: 0, dPitch: 0, zoom: 1, active: -1, spin: !reduced, t: 0, lens: { x: 0, y: 0, on: false, r: 120 }, w: 0, h: 0, drawn: false };
-    const v = new THREE.Vector3(), white = new THREE.Color();
+    const st = { explode: 0, target: 0, yaw: -0.52, pitch: 0.5, dYaw: 0, dPitch: 0, zoom: 1, active: -1, beat: -1, lift: 0, spin: !reduced, t: 0, lens: { x: 0, y: 0, on: false, r: 120 }, w: 0, h: 0, drawn: false };
+    const UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), white = new THREE.Color();
     function resize() {
       st.w = stage.clientWidth; st.h = stage.clientHeight; const d = Math.min(2, devicePixelRatio || 1);
       R.setPixelRatio(d); R.setSize(st.w, st.h, false); L.setPixelRatio(d); L.setSize(st.lens.r * 2, st.lens.r * 2, false); st.drawn = false;
     }
     addEventListener("resize", resize); resize();
 
-    let net = null, netT = 9, sent = -1;
+    let net = null, netT = 9, sent = -1, vel = 0, float = 0, lift = 0;
     function setNet(row, borrow) {
       net = row; netT = 0; sent = row.link ? row.chosen : -1;
       dio.posts.forEach((p, i) => {
@@ -312,29 +315,39 @@ window.JedaDevice = (function () {
     const ease = (x) => x * x * (3 - 2 * x), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
     function frame(dt) {
       st.t += dt; const wide = st.w > 900, narrow = st.w <= 900;
-      st.explode = Math.abs(st.target - st.explode) < 0.0004 ? st.target : damp(st.explode, st.target, 5.5, dt);
+      /* critically damped spring: no sudden start, no overshoot, same result at any frame rate */
+      if (st.explode === st.target) vel = 0;
+      else {
+        const k = 3.4, d = st.explode - st.target, q = (vel + k * d) * dt, x = Math.exp(-k * dt);
+        vel = (vel - k * q) * x; st.explode = st.target + (d + q) * x;
+        if (Math.abs(st.explode - st.target) < 0.0004 && Math.abs(vel) < 0.002) { st.explode = st.target; vel = 0; }
+      }
       const e = ease(st.explode), any = st.active >= 0;
       st.focusMix = damp(st.focusMix || 0, any ? 1 : 0, 6, dt);
-      const sway = st.spin ? (st.explode > 0.3 ? Math.sin(st.t * 0.35) * 0.16 : st.t * 0.16) : 0;
-      if (st.explode > 0.3 && st.wasLow) { st.dYaw = 0; st.dPitch = 0; }
-      st.wasLow = st.explode <= 0.3;
+      const sway = st.spin ? Math.sin(st.t * 0.35) * 0.16 : 0;
+      if (Math.abs(st.target - st.explode) > 0.02) { st.dYaw = damp(Math.atan2(Math.sin(st.dYaw), Math.cos(st.dYaw)), 0, 3, dt); st.dPitch = damp(st.dPitch, 0, 3, dt); }   /* return to the front view while the parts travel */
+      float = damp(float, !reduced && st.explode > 0.98 ? 1 : 0, 1.5, dt);
       const spinYaw = st.spin ? (st.t * 0.16) % (Math.PI * 2) : 0, wrap = spinYaw > Math.PI ? spinYaw - Math.PI * 2 : spinYaw;
-      world.rotation.set(st.pitch * (1 - e) + 0.44 * e + st.dPitch, st.yaw + st.dYaw + (st.explode > 0.3 ? sway : 0) * e + wrap * (1 - e), 0);
+      world.rotation.set(st.pitch * (1 - e) + 0.44 * e + st.dPitch, st.yaw + st.dYaw + sway * e + wrap * (1 - e), 0);
       const hh = (narrow ? 4.4 / Math.min(1, st.w / st.h * 1.05) * 0.9 : Math.max(5.6, 8.95 * st.h / st.w)) * (1 - e) + (narrow ? Math.max(4.6, 4.3 * st.h / st.w) : Math.max(4.55, (st.w < 1240 ? 7.2 : 6.3) * st.h / st.w)) * e;
-      const half = hh / st.zoom, asp = st.w / Math.max(1, st.h);
+      lift = damp(lift, st.lift, 3, dt);   /* room for the message card */
+      const half = hh / st.zoom * (1 + 0.2 * lift * e), asp = st.w / Math.max(1, st.h);
       cam.left = -half * asp; cam.right = half * asp; cam.top = half; cam.bottom = -half; cam.updateProjectionMatrix();
-      world.position.set((1 - e) * (wide ? half * asp * 0.4 : 0), (1 - e) * (narrow ? -half * 0.43 : -0.55) + e * (narrow ? 0.7 : -0.15), 0);
+      world.position.set((1 - e) * (wide ? half * asp * 0.4 : 0), (1 - e) * (narrow ? -half * 0.43 : -0.55) + e * ((narrow ? 0.7 : -0.15) + lift * 0.62), 0);
       const inv = world.quaternion.clone().invert();
 
       dev.parts.forEach((p, i) => {
         p.foc = damp(p.foc, st.active === i ? 1 : 0, 6, dt); const f = ease(p.foc);
-        const grow = 1 + (p.grow - 1) * e;
+        const u = Math.min(1, Math.max(0, (st.explode - LEAVE[i] / 7.6 * (1 - SPAN)) / SPAN)), ei = ease(u);   /* own share of the travel */
+        const grow = 1 + (p.grow - 1) * ei;
         const fit = p.focus * (narrow ? 1.12 : 1);
-        const s = grow + (fit - grow) * f;
-        v.copy(p.base).addScaledVector(p.exp, e);
+        p.beat = damp(p.beat || 0, st.beat === i ? 1 : 0, 7, dt);
+        const s = (grow + (fit - grow) * f) * (1 + 0.13 * p.beat * (1 - f));
+        v.copy(p.base).addScaledVector(p.exp, ei); v.y += Math.sin(st.t * 1.1 + i * 1.7) * 0.035 * float * (1 - f);
+        p.group.rotation.y = f * Math.sin(st.t * 0.7) * (reduced ? 0 : 0.42);
         if (f > 0.001) {
           const c = new THREE.Vector3(wide ? -half * asp * 0.2 : 0, narrow ? half * 0.47 : 0.3, 6).sub(world.position).applyQuaternion(inv);
-          const o = p.mid.clone().multiplyScalar(-s); v.lerp(c.add(o), f);
+          const o = p.mid.clone().multiplyScalar(-s).applyAxisAngle(UP, p.group.rotation.y); v.lerp(c.add(o), f);
         }
         p.group.position.copy(v); p.group.scale.setScalar(s);
         const want = any && st.active !== i ? (narrow ? 0.04 : 0.09) : 1; p.vis = damp(p.vis, want, 8, dt);
@@ -346,6 +359,10 @@ window.JedaDevice = (function () {
       const dop = Math.max(0, 1 - st.explode * 2.6); dio.grp.visible = dop > 0.01; dio.grp.position.y = -e * 3;
       if (dio.grp.visible) dio.mats.forEach((m) => { m.opacity = dop; });
       netT += dt; const u = netT / 0.75;
+      dio.rings.forEach((r, k) => {   /* the relay sends on: rings leave the antenna tip */
+        const a = (netT - 0.7 - k * 0.22) / 0.9; r.visible = sent >= 0 && a > 0 && a < 1 && dop > 0.4;
+        if (r.visible) { r.scale.setScalar(0.3 + a * 2.1); r.material.opacity = (1 - a) * 0.75 * dop; }
+      });
       dio.packet.visible = sent >= 0 && u < 1 && dop > 0.4;
       if (dio.packet.visible) { const d = dio.posts[sent].dir, r = 4.4 + (0.3 - 4.4) * u; dio.packet.position.set(d.x * r, 0.8 + Math.sin(u * Math.PI) * 1.5, d.z * r); }
       if (net) dio.posts.forEach((p, i) => { p.lamp.scale.setScalar(net.truth[i] && !net.map[i] ? 1.25 + Math.sin(st.t * 7) * 0.35 : i === sent && u < 1 ? 1.5 : 1); });
@@ -363,13 +380,18 @@ window.JedaDevice = (function () {
       const p = dev.parts[i]; v.set(...p.anchor); p.group.localToWorld(v); v.project(cam);
       return [(v.x * 0.5 + 0.5) * st.w, (-v.y * 0.5 + 0.5) * st.h];
     }
+    /* screen position of a part's middle, for the message path */
+    function center(i) {
+      const p = dev.parts[i]; v.copy(p.mid); p.group.localToWorld(v); v.project(cam);
+      return [(v.x * 0.5 + 0.5) * st.w, (-v.y * 0.5 + 0.5) * st.h];
+    }
     const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
     function hit(x, y) {
       pt.set(x / st.w * 2 - 1, -(y / st.h) * 2 + 1); ray.setFromCamera(pt, cam);
       const list = []; dev.parts.forEach((p) => { if (p.vis > 0.5) list.push(...p.meshes); });
       const h = ray.intersectObjects(list, false)[0]; return h ? h.object.userData.part : -1;
     }
-    return { st, frame, project, hit, setNet, thumbs, resize, sides: LAYOUT.map((l) => l.side) };
+    return { st, frame, project, center, hit, setNet, thumbs, resize, sides: LAYOUT.map((l) => l.side) };
   }
 
   return { create };

@@ -13,7 +13,7 @@
 <script>try{var q=new URLSearchParams(location.search),s=localStorage.jedaTema;if((q.get("theme")||s)==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/fonts-ui.css">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="lewati" href="#demo" data-en="Skip to the lab">Langsung ke laboratorium</a>
@@ -50,6 +50,8 @@
     <span class="lencana-lensa" id="lencanaLensa" aria-hidden="true"></span>
     <svg class="svg-garis" id="garis" aria-hidden="true"></svg>
     <div class="label-lapis" id="labelLapis"></div>
+    <svg class="arus" id="arus" aria-hidden="true"><path class="rel-arus"/><path class="isi-arus"/><g><circle r="17"/><circle r="6.5"/></g></svg>
+    <aside class="kartu-pesan" id="pesan" hidden aria-live="polite"><span id="psKode"></span><b id="psJudul"></b><p id="psIsi"></p><div class="segmen" id="psSegmen" aria-hidden="true"></div></aside>
 
     <div class="judul-alat">
       <div class="pita-bab" data-en="Emergency relay for road status">Relai darurat untuk status jalan</div>
@@ -76,6 +78,7 @@
 
     <div class="kendali-bawah" role="group" aria-label="Kendali model 3D">
       <label><span data-en="Explode">Urai</span><input type="range" class="penggaris" id="slUrai" min="0" max="100" value="0" aria-label="Urai"><output id="outUrai">0%</output></label>
+      <button type="button" class="tombol tombol-pesan" id="btnPesan" aria-pressed="false" data-en="Follow a message">Ikuti pesan</button>
       <button type="button" class="tombol" id="btnPutar" aria-pressed="true" data-en="Rotate">Putar</button>
       <button type="button" class="tombol kecil-hilang" id="btnLensa" aria-pressed="true" data-en="X-ray lens">Lensa X-ray</button>
       <button type="button" class="tombol" id="btnDekat" aria-label="Perbesar">+</button>
@@ -326,13 +329,13 @@
 
 <aside class="dok-tur" id="tur" hidden aria-live="polite">
   <div><h4 id="turJudul"></h4><p id="turIsi"></p><div class="segmen" id="turSegmen" aria-hidden="true"></div></div>
-  <div class="grup-pil"><button type="button" class="tombol" id="turMundur" data-en="Back">Mundur</button><button type="button" class="tombol aktif" id="turMaju" data-en="Next">Lanjut</button><button type="button" class="tombol" id="turTutup" data-en="Close">Tutup</button></div>
+  <div class="grup-pil"><button type="button" class="tombol" id="turOtomatis" aria-pressed="false" data-en="Autoplay">Otomatis</button><button type="button" class="tombol" id="turMundur" data-en="Back">Mundur</button><button type="button" class="tombol aktif" id="turMaju" data-en="Next">Lanjut</button><button type="button" class="tombol" id="turTutup" data-en="Close">Tutup</button></div>
 </aside>
 
-<script src="assets/sim.js?v=9"></script>
-<script src="assets/data.js?v=9"></script>
+<script src="assets/sim.js?v=10"></script>
+<script src="assets/data.js?v=10"></script>
 <script src="assets/three-bundle.js" defer></script>
-<script src="assets/device3d.js?v=9" defer></script>
-<script src="assets/app.js?v=9" defer></script>
+<script src="assets/device3d.js?v=10" defer></script>
+<script src="assets/app.js?v=10" defer></script>
 </body>
 </html>
