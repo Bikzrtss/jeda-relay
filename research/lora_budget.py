@@ -23,7 +23,7 @@ def compute_lora_and_energy():
     g_tx = 5.0         # 5 dBi fiberglass omnidirectional whip
     g_rx = 5.0
     feeder_loss = 2.0  # SMA coax + surge arrestor
-    freq_mhz = 923.2
+    freq_mhz = 921.5   # In-band Indonesia LPWAN 920-923 MHz (Permen Komdigi No. 2 Tahun 2025)
 
     sf_table = []
     for sf in range(7, 13):

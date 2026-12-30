@@ -92,19 +92,19 @@ def make_chance_constrained_figure():
                  color="#0F172A")
 
     for thr, col, lbl, ypos in [
-        (5.0,  "#059669", "Toleransi 5%",  11.7),
-        (10.0, "#D97706", "10%",           10.5),
-        (20.0, "#7C3AED", "20%",            9.3),
+        (5.0,  "#059669", "5%",  -0.78),
+        (10.0, "#D97706", "10%", -0.78),
+        (20.0, "#7C3AED", "20%", -0.78),
     ]:
-        ax1.axvline(thr, color=col, ls="--", lw=1.2)
-        ax1.text(thr + 0.8, ypos, lbl, fontsize=7.5, fontweight="bold", color=col,
-                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=col, alpha=0.92))
+        ax1.axvline(thr, color=col, ls="--", lw=1.15, zorder=2)
+        ax1.text(thr, ypos, lbl, fontsize=7.2, fontweight="bold", color=col, ha="center", va="bottom",
+                 bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=col, alpha=0.96), clip_on=False)
 
     ax1.set_yticks(y); ax1.set_yticklabels(labels, fontsize=8.6)
     ax1.invert_yaxis()
-    ax1.set_xlim(0, 128)
+    ax1.set_xlim(0, 130)
     ax1.set_xlabel("Probabilitas Melampaui Batas Informasi Kedaluwarsa P(U > 14%) [%]")
-    ax1.set_title("(a) Pelanggaran U > 14% per 1.000 Operasi (+ IK Wilson 95%)", fontsize=9.6)
+    ax1.set_title("(a) Pelanggaran U > 14% per 1.000 Operasi (+ IK Wilson 95%)", fontsize=9.6, pad=16)
     ax1.grid(True, axis="x", alpha=0.55)
 
     # Panel (b): Chance-Constrained Decision Frontier: E[B] vs P(U > 14%)
@@ -112,12 +112,14 @@ def make_chance_constrained_figure():
     ax2.axvspan(5, 20, color="#EFF6FF", alpha=0.70, zorder=0)
     ax2.axvspan(20, 50, color="#FEFCE8", alpha=0.65, zorder=0)
     ax2.axvspan(50, 105, color="#FEF2F2", alpha=0.55, zorder=0)
+    for thr, col in [(5.0, "#059669"), (20.0, "#2563EB"), (50.0, "#D97706")]:
+        ax2.axvline(thr, color=col, ls="--", lw=0.85, alpha=0.55, zorder=1)
 
     offsets = {
-        "Usia": (3.2, -0.35), "Bonus6": (3.2, 0.30), "JEDA18": (2.8, -0.58),
-        "Tutup": (4.0, -0.45), "Bonus8": (3.2, 0.40), "BonusAsim": (3.2, -0.55),
-        "JEDA-P": (-22, -0.78), "JEDA-PK": (3.0, 0.48), "JEDA-PA": (3.0, -0.55),
-        "Bonus12": (3.0, 0.35), "Opt-Biaya": (-20, 0.60), "Perubahan": (-23, 0.45), "Bebas": (-19, -0.70),
+        "Usia": (3.2, -0.30), "Bonus6": (3.2, 0.28), "JEDA18": (3.2, -0.58),
+        "Tutup": (3.6, -0.42), "Bonus8": (3.4, 0.36), "BonusAsim": (3.2, -0.48),
+        "JEDA-P": (-19.5, -0.78), "JEDA-PK": (-19.5, 0.48), "JEDA-PA": (3.2, -0.58),
+        "Bonus12": (3.0, 0.32), "Opt-Biaya": (-21.0, 0.58), "Perubahan": (-23.5, 0.42), "Bebas": (-18.5, -0.72),
     }
     for p in order:
         px = cc[p]["viol_U14"]["wilson"][0]
@@ -127,7 +129,7 @@ def make_chance_constrained_figure():
         sz = 62 if p in ("Tutup", "BonusAsim", "JEDA-P", "JEDA-PA", "Bebas") else 38
         ax2.scatter([px], [py], color=c, marker=mk, s=sz, zorder=5, edgecolor="white", lw=0.9)
         dx, dy = offsets.get(p, (2, 0.25))
-        ax2.text(px + dx, py + dy, NAME_MAP.get(p, p), fontsize=7.5,
+        ax2.text(px + dx, py + dy, NAME_MAP.get(p, p), fontsize=7.4,
                  fontweight="bold" if p in ("Tutup", "BonusAsim", "JEDA-P", "JEDA-PA", "Bebas") else "normal",
                  color="#0F172A")
 
@@ -136,15 +138,15 @@ def make_chance_constrained_figure():
     ax2.plot([cc[p]["viol_U14"]["wilson"][0] for p in front],
              [cc[p]["B_mean"] for p in front], color="#0F172A", ls=":", lw=1.1, zorder=3)
 
-    ax2.text(0.4, 13.15, "≤5%\nTutup", ha="left", fontsize=7.2, fontweight="bold", color="#065F46")
-    ax2.text(14.5, 13.15, "5–20%\nBonus Asim", ha="center", fontsize=7.2, fontweight="bold", color="#1E40AF")
-    ax2.text(35.5, 13.15, "20–50%\nJEDA-P / PA", ha="center", fontsize=7.2, fontweight="bold", color="#92400E")
-    ax2.text(77.5, 13.15, ">50% Pelanggaran\n(Risiko Kelaparan Tinggi)", ha="center", fontsize=7.2, fontweight="bold", color="#991B1B")
+    ax2.text(2.5, 13.45, "≤5%\nTutup", ha="center", fontsize=6.8, fontweight="bold", color="#065F46")
+    ax2.text(12.8, 13.45, "5–20%\nBonus Asim.", ha="center", fontsize=6.8, fontweight="bold", color="#1E40AF")
+    ax2.text(35.0, 13.45, "20–50%\nJEDA-P / PA", ha="center", fontsize=6.9, fontweight="bold", color="#92400E")
+    ax2.text(77.5, 13.45, ">50% Pelanggaran\n(Risiko Kelaparan Tinggi)", ha="center", fontsize=6.9, fontweight="bold", color="#991B1B")
 
-    ax2.set_xlim(-2, 105); ax2.set_ylim(1.4, 14.3)
+    ax2.set_xlim(-2, 105); ax2.set_ylim(1.4, 14.55)
     ax2.set_xlabel("Probabilitas Pelanggaran P(U > 14%) [%]")
     ax2.set_ylabel("Rerata Kesalahan Status Terbuka E[B] (%)")
-    ax2.set_title("(b) Batas Keputusan Toleransi Kegagalan (E[B] vs P)", fontsize=9.6)
+    ax2.set_title("(b) Batas Keputusan Toleransi Kegagalan (E[B] vs P)", fontsize=9.6, pad=16)
     ax2.grid(True, alpha=0.55)
 
     out_p = FIG / "fig_chance_constrained_v4.png"
