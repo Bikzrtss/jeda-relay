@@ -36,10 +36,15 @@ pip install numpy scipy matplotlib pillow
 | `uji_udp_v2.py` | Verifikasi soket UDP lokal protokol 24 bita `JEDA-WIRE v2` (43.381 datagram, CRC-16, HMAC-SHA256, 25/25 simulasi pemutusan daya FRAM/WAL) | ~8 detik | Subbab 2.7, Tabel C1 |
 | `hardware_lora_budget.json` | Pemodelan analitik *Time-on-Air* Semtech SX1262 (BW 125 kHz, CR 4/5), estimasi anggaran tautan NLOS, dan neraca daya LiFePO4 19,2 Wh | Artefak tersimpan | Tabel B2, Tabel B3 |
 | `jeda_alur_2segmen_v5.puml` | Spesifikasi alur monokrom tiga lajur dua segmen & 6 cabang keputusan (Persamaan 1–2) | <2 detik | Gambar 1 |
-| `generate_figures_v4.py` | Generator grafik ilmiah 300 DPI (`fig_chance_constrained_v4.png`, `fig_bode_upgraded_v4.png`, `fig_v4_master_proof.png`) | ~6 detik | Gambar 2, Gambar 3, Gambar B1 |
+| `generate_figures_v4.py` | Generator grafik ilmiah 300 DPI (`fig_chance_constrained_v4.png`, `fig_bode_upgraded_v4.png`, `fig_v4_master_proof.png`) | ~6 detik | Gambar 3, Gambar 4 |
 | `jeda_exp_v6_validasi.py` | Validasi pilihan kebijakan pada benih baru `2000..2999`, sapuan laju perubahan status 0,4%–8% per menit, pencatatan utang saat ACK, kehilangan laporan ke relai dengan cara pengumpulan yang sama untuk semua aturan, serta batas EIRP dan otonomi penerima aktif | ~45 detik (4 inti) | Tabel 4, Tabel A5, Subbab 2.5–2.7 |
-| `generate_figures_v6.py` | Grafik naskah ukuran cetak 14 cm dari berkas JSON | ~5 detik | Gambar 2, Gambar 3, Gambar B1 |
-| `verify_repro.py` | Skrip pemeriksaan otomatis 35 klaim numerik kunci pada naskah terhadap seluruh berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
+| `generate_figures_v6.py` | Grafik naskah ukuran cetak 14 cm dari berkas JSON | ~5 detik | Gambar 3, Gambar 4 |
+| `siapkan_data_v7.py` | Mengekstrak perubahan status jalan akibat bahaya alam dari Historical DriveBC Events 2012 | ~5 detik | Subbab 2.6 |
+| `jeda_exp_v7_data_nyata.py` | Putar ulang 373 perubahan status jalan nyata dan 2.000 skenario acak (1.000 latih, 1.000 uji) | ~4 menit (4 inti) | Subbab 2.6, Gambar 5 |
+| `jeda_exp_v7_datasheet.py` | Batas galat komponen dari lembar data, sebaran otonomi baterai, kanal dengan peluang terima terukur | ~1 menit | Subbab 2.8, Tabel D1 |
+| `generate_figures_v7.py` | Gambar 5 dan diagram Bode (Gambar B1) | ~5 detik | Gambar 5, Gambar B1 |
+| `jeda_alur_v7.html`, `jeda_urutan_v7.puml` | Sumber diagram alir dan diagram urutan UML hitam putih | - | Gambar 1, Gambar 2 |
+| `verify_repro.py` | Skrip pemeriksaan otomatis 44 klaim numerik kunci pada naskah terhadap seluruh berkas JSON hasil | <1 detik | Audit integritas menyeluruh |
 
 ---
 
@@ -69,12 +74,23 @@ python jeda_exp_v3.py
 python jeda_exp_v4.py
 python jeda_exp_v5_exhaustive.py
 python jeda_exp_v6_validasi.py
+python jeda_exp_v7_data_nyata.py
+python jeda_exp_v7_datasheet.py
 python independent_audit.py
 
 # 3. Jalankan ulang verifikasi protokol 24 bita UDP lokal
 python uji_udp_v2.py
 
-# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis (35 pemeriksaan)
+# 4. Regenerasi seluruh grafik 300 DPI dan jalankan audit konsistensi otomatis (44 pemeriksaan)
 python generate_figures_v6.py
+python generate_figures_v7.py
 python verify_repro.py
 ```
+
+---
+
+## 5. Sumber data terbuka v7
+
+- `transisi_jalan_bc2012.csv` diturunkan dari *Historical DriveBC Events* (Government of British Columbia, Open Government Licence - British Columbia, https://open.canada.ca/data/en/dataset/cdf6ab31-fa03-479a-b6e0-f9a0c71edf91). Berkas tahun 2012 diambil dari salinan publik di GitHub karena portal asal tidak dapat dijangkau saat penelitian. Penyebab yang dipilih: longsor, salju longsor (termasuk penutupan pencegahan), banjir, jalan tergerus, puing, kebakaran hutan, pohon atau kabel listrik tumbang.
+- Peluang terima LoRa: Gonzalez-Palacio dkk. (2023), doi:10.3390/data8010004.
+- Rentang arus tidur, kapasitas pakai, jumlah kiriman ulang, dan toleransi resistor 1% adalah asumsi tim, bukan hasil ukur.

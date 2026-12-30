@@ -1,0 +1,28 @@
+@startuml
+scale 3
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Liberation Serif
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #FFFFFF
+skinparam noteBackgroundColor #FFFFFF
+skinparam sequenceGroupBackgroundColor #FFFFFF
+skinparam responseMessageBelowArrow false
+hide footbox
+participant "Pos A\n(longsor baru)" as A
+participant "Pos B\n(kabar 19 menit)" as B
+participant "Relai JEDA" as R
+participant "Pusat komando" as P
+== Menit ke-1: longsor didahulukan ==
+A -> R : jalan A tertutup
+B -> R : jalan B masih terbuka
+R -> P : kirim laporan A
+note over R : B tertunda,\nutang = 1
+P --> R : ACK, peta A menjadi tertutup
+== Menit ke-2: utang dibayar ==
+R -> P : kirim laporan B
+P --> R : ACK, kabar B segar kembali
+note over R : utang = 0
+@enduml

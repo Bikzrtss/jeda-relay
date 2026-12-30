@@ -1,0 +1,389 @@
+id,waktu,status,distrik,penyebab
+-38050,2012-12-18T01:31:56,1,West Kootenay District,Avalanche Control
+-38050,2012-12-18T09:04:35,0,West Kootenay District,Avalanche Control
+-38036,2012-12-16T18:55:53,1,West Kootenay District,Avalanche Control
+-38036,2012-12-17T09:00:28,0,West Kootenay District,Avalanche Control
+-37966,2012-12-11T06:40:00,1,Peace District,Avalanche Control
+-37966,2012-12-11T09:04:00,0,Peace District,Avalanche Control
+-37932,2012-12-07T12:44:00,1,West Kootenay District,Avalanche Control
+-37932,2012-12-07T14:31:00,0,West Kootenay District,Avalanche Control
+-37902,2012-12-05T06:08:00,1,West Kootenay District,Avalanche Control
+-37902,2012-12-05T09:25:00,0,West Kootenay District,Winter Highway Maintenance
+-37870,2012-12-01T06:30:00,1,West Kootenay District,Avalanche Control
+-37870,2012-12-01T09:03:00,0,West Kootenay District,Avalanche Control
+-33083,2012-04-11T15:23:00,1,West Kootenay District,Avalanche Control
+-33083,2012-04-12T01:46:00,0,West Kootenay District,Avalanche Control
+-33035,2012-04-08T20:30:00,1,Rocky Mountain District,Avalanche Control
+-33035,2012-04-09T16:36:00,0,Rocky Mountain District,Avalanche Control
+-33034,2012-04-08T20:26:00,1,Rocky Mountain District,Avalanche Control
+-33034,2012-04-09T16:36:00,0,Rocky Mountain District,Avalanche Control
+-32860,2012-03-30T11:38:33,1,West Kootenay District,Avalanche Control
+-32860,2012-03-30T12:13:34,0,West Kootenay District,Avalanche Control
+-32460,2012-03-13T10:03:21,1,Rocky Mountain District,Avalanche Control
+-32460,2012-03-13T19:34:34,0,Rocky Mountain District,Avalanche Control
+-32431,2012-03-11T16:04:00,1,Bulkley Stikine District,Avalanche Control
+-32431,2012-03-11T20:07:00,0,Bulkley Stikine District,Avalanche Control
+-32415,2012-03-09T14:38:00,1,Bulkley Stikine District,Avalanche Control
+-32415,2012-03-09T15:18:00,0,Bulkley Stikine District,Avalanche Control
+-32412,2012-03-09T12:37:00,1,Bulkley Stikine District,Avalanche Control
+-32412,2012-03-09T14:11:00,0,Bulkley Stikine District,Avalanche Control
+-32315,2012-03-05T08:37:00,1,Rocky Mountain District,Avalanche Control
+-32315,2012-03-05T08:37:00,-1,Rocky Mountain District,Avalanche Control
+-32304,2012-03-04T05:03:00,1,Rocky Mountain District,Avalanche Control
+-32304,2012-03-04T17:09:00,0,Rocky Mountain District,Avalanche Control
+-32274,2012-02-29T10:43:03,1,Peace District,Avalanche Control
+-32274,2012-02-29T13:14:29,0,Peace District,Avalanche Control
+-32215,2012-02-23T09:20:36,1,Rocky Mountain District,Avalanche Control
+-32215,2012-02-23T17:38:20,0,Rocky Mountain District,Avalanche Control
+-32203,2012-02-22T10:29:53,1,Rocky Mountain District,Avalanche Control
+-32203,2012-02-22T13:48:01,0,Rocky Mountain District,Avalanche Control
+-32111,2012-02-14T09:15:16,1,Fort George District,Avalanche Control
+-32111,2012-02-14T14:33:04,0,Fort George District,Avalanche Control
+-32097,2012-02-13T11:11:35,1,Fort George District,Avalanche Control
+-32097,2012-02-14T09:11:05,-1,Fort George District,Avalanche Control
+-32095,2012-02-13T10:45:30,1,Fort George District,Avalanche Control
+-32095,2012-02-13T10:45:30,-1,Fort George District,Avalanche Control
+-31872,2012-01-30T08:25:13,1,Rocky Mountain District,Avalanche Control
+-31872,2012-01-30T17:34:47,0,Rocky Mountain District,Avalanche Control
+-31867,2012-01-29T15:09:48,1,West Kootenay District,Avalanche Control
+-31867,2012-01-29T17:15:54,0,West Kootenay District,Avalanche Control
+-31860,2012-01-29T06:47:40,1,Rocky Mountain District,Avalanche Control
+-31860,2012-01-29T18:36:12,0,Rocky Mountain District,Avalanche Control
+-31858,2012-01-28T17:53:03,1,Skeena District,Avalanche Control
+-31858,2012-01-29T16:41:41,0,Skeena District,Winter Highway Maintenance
+-31855,2012-01-28T19:21:34,1,Skeena District,Avalanche Control
+-31855,2012-01-29T18:09:09,0,Skeena District,Avalanche Control
+-31838,2012-01-27T09:20:14,1,Rocky Mountain District,Avalanche Control
+-31838,2012-01-27T10:50:25,0,Rocky Mountain District,Avalanche Control
+-31827,2012-01-26T17:50:41,1,Thompson Nicola District,Avalanche Control
+-31827,2012-01-27T13:06:17,0,Thompson Nicola District,Avalanche Control
+-31786,2012-01-25T09:28:46,1,Skeena District,Avalanche Control
+-31786,2012-01-25T09:28:46,-1,Skeena District,Avalanche Control
+-31782,2012-01-25T05:20:38,1,Rocky Mountain District,Avalanche Control
+-31782,2012-01-25T08:27:35,0,Rocky Mountain District,Avalanche Control
+-31779,2012-01-25T00:20:37,1,Rocky Mountain District,Avalanche Control
+-31779,2012-01-25T13:41:42,0,Rocky Mountain District,Avalanche Control
+-31776,2012-01-25T12:30:08,1,Peace District,Avalanche Control
+-31776,2012-01-25T14:26:14,0,Peace District,Avalanche Control
+-31773,2012-01-24T12:07:32,1,Skeena District,Avalanche Control
+-31773,2012-01-24T13:05:47,0,Skeena District,Avalanche Control
+-31740,2012-01-21T21:14:16,1,Rocky Mountain District,Avalanche Control
+-31740,2012-01-22T15:55:30,0,Rocky Mountain District,Avalanche Control
+-31739,2012-01-21T21:13:23,1,Rocky Mountain District,Avalanche Control
+-31739,2012-01-22T11:19:13,0,Rocky Mountain District,Avalanche Control
+-31736,2012-01-21T14:53:56,1,Rocky Mountain District,Avalanche Control
+-31736,2012-01-21T18:37:16,0,Rocky Mountain District,Avalanche Control
+-31651,2012-01-10T16:35:00,1,Bulkley Stikine District,Avalanche Control
+-31651,2012-01-10T19:01:00,0,Bulkley Stikine District,Avalanche Control
+-31637,2012-01-10T13:29:00,1,Bulkley Stikine District,Avalanche Control
+-31637,2012-01-10T15:59:00,0,Bulkley Stikine District,Avalanche Control
+-31630,2012-01-08T13:27:00,1,Bulkley Stikine District,Avalanche Control
+-31630,2012-01-08T16:16:00,0,Bulkley Stikine District,Avalanche Control
+-31618,2012-01-06T10:38:00,1,Rocky Mountain District,Avalanche Control
+-31618,2012-01-06T15:47:00,0,Rocky Mountain District,Avalanche Control
+-31595,2012-01-05T07:46:00,1,Rocky Mountain District,Avalanche Control
+-31595,2012-01-05T16:56:00,-1,Rocky Mountain District,Avalanche Control
+-31578,2012-01-04T11:10:00,1,Rocky Mountain District,Avalanche Control
+-31578,2012-01-04T11:10:00,-1,Rocky Mountain District,Avalanche Control
+123580,2012-01-04T02:23:00,1,Bulkley Stikine District,Avalanche
+123580,2012-01-04T13:47:00,0,Bulkley Stikine District,Avalanche
+123596,2012-01-04T04:43:00,1,Bulkley Stikine District,High Avalanche Hazard
+123596,2012-01-04T17:31:00,0,Bulkley Stikine District,Debris on Road
+123663,2012-01-04T12:09:00,1,Bulkley Stikine District,High Avalanche Hazard
+123663,2012-01-04T18:03:00,0,Bulkley Stikine District,High Avalanche Hazard
+123740,2012-01-05T02:19:00,1,Skeena District,Rock Slide
+123740,2012-01-05T11:53:00,0,Skeena District,Rock Slide
+125100,2012-01-18T01:26:21,1,Thompson Nicola District,Hydro Lines Down
+125100,2012-01-18T02:28:14,0,Thompson Nicola District,Hydro Lines Down
+125229,2012-01-19T05:33:59,1,Lower Mainland District,Hydro Lines Down
+125229,2012-01-19T06:58:08,0,Lower Mainland District,Hydro Lines Down
+125507,2012-01-21T12:12:50,1,Rocky Mountain District,High Avalanche Hazard
+125507,2012-01-21T14:54:26,0,Rocky Mountain District,High Avalanche Hazard
+125575,2012-01-22T12:11:15,1,Vancouver Island District,Tree on Road
+125575,2012-01-22T12:46:08,0,Vancouver Island District,Tree on Road
+125610,2012-01-22T18:25:23,1,Vancouver Island District,Tree on Road
+125610,2012-01-22T18:25:23,-1,Vancouver Island District,Tree on Road
+125616,2012-01-22T18:27:18,1,Vancouver Island District,Debris on Road
+125616,2012-01-22T18:58:00,0,Vancouver Island District,Debris on Road
+125696,2012-01-24T02:29:02,1,Rocky Mountain District,High Avalanche Hazard
+125696,2012-01-24T10:45:02,0,Rocky Mountain District,High Avalanche Hazard
+125849,2012-01-24T22:39:02,1,Rocky Mountain District,High Avalanche Hazard
+125849,2012-01-25T12:28:14,-1,Rocky Mountain District,High Avalanche Hazard
+125913,2012-01-25T04:36:19,1,West Kootenay District,High Avalanche Hazard
+125913,2012-01-25T09:03:27,0,West Kootenay District,High Avalanche Hazard
+125952,2012-01-25T07:48:09,1,Cariboo District,High Avalanche Hazard
+125952,2012-01-25T09:37:52,0,Cariboo District,High Avalanche Hazard
+126316,2012-01-28T20:46:20,1,Rocky Mountain District,High Avalanche Hazard
+126316,2012-01-30T15:53:56,0,Rocky Mountain District,High Avalanche Hazard
+126395,2012-01-29T08:36:09,1,Rocky Mountain District,High Avalanche Hazard
+126395,2012-01-29T16:27:21,0,Rocky Mountain District,High Avalanche Hazard
+126428,2012-01-29T20:20:36,1,West Kootenay District,High Avalanche Hazard
+126428,2012-01-30T08:05:54,0,West Kootenay District,High Avalanche Hazard
+126449,2012-01-30T02:37:02,1,West Kootenay District,High Avalanche Hazard
+126449,2012-01-30T14:27:00,0,West Kootenay District,High Avalanche Hazard
+126556,2012-01-31T03:14:41,1,Bulkley Stikine District,High Avalanche Hazard
+126556,2012-01-31T15:02:56,0,Bulkley Stikine District,High Avalanche Hazard
+126717,2012-02-01T09:12:00,1,Cariboo District,Rock Slide
+126717,2012-02-01T16:46:00,0,Cariboo District,Rock Slide
+126852,2012-02-02T13:14:00,1,West Kootenay District,Avalanche
+126852,2012-02-02T13:26:00,0,West Kootenay District,Avalanche
+128083,2012-02-15T23:18:58,1,Cariboo District,Rock Slide
+128083,2012-02-16T11:05:13,0,Cariboo District,Rock Slide
+128961,2012-02-22T01:43:28,1,Rocky Mountain District,High Avalanche Hazard
+128961,2012-02-22T10:58:05,0,Rocky Mountain District,High Avalanche Hazard
+129002,2012-02-22T05:54:24,1,Rocky Mountain District,Avalanche
+129002,2012-02-22T15:49:10,0,Rocky Mountain District,Avalanche
+129437,2012-02-25T03:40:29,1,West Kootenay District,High Avalanche Hazard
+129437,2012-02-25T11:44:38,0,West Kootenay District,High Avalanche Hazard
+129644,2012-02-26T21:30:55,1,Okanagan Shuswap District,Hydro Lines Down
+129644,2012-02-27T04:49:38,0,Okanagan Shuswap District,Hydro Lines Down
+130209,2012-03-03T05:15:00,1,Rocky Mountain District,High Avalanche Hazard
+130209,2012-03-03T11:25:00,0,Rocky Mountain District,High Avalanche Hazard
+130271,2012-03-03T12:22:00,1,Rocky Mountain District,High Avalanche Hazard
+130271,2012-03-04T13:10:00,0,Rocky Mountain District,High Avalanche Hazard
+130278,2012-03-03T13:05:00,1,Rocky Mountain District,High Avalanche Hazard
+130278,2012-03-04T12:19:00,0,Rocky Mountain District,High Avalanche Hazard
+130286,2012-03-03T16:03:00,1,Rocky Mountain District,High Avalanche Hazard
+130286,2012-03-04T09:23:00,0,Rocky Mountain District,High Avalanche Hazard
+130286,2012-03-04T10:17:00,1,Rocky Mountain District,High Avalanche Hazard
+130286,2012-03-04T19:25:00,0,Rocky Mountain District,High Avalanche Hazard
+130287,2012-03-03T16:24:00,1,Rocky Mountain District,High Avalanche Hazard
+130287,2012-03-04T07:37:00,0,Rocky Mountain District,High Avalanche Hazard
+130373,2012-03-04T12:39:00,1,Rocky Mountain District,High Avalanche Hazard
+130373,2012-03-04T19:45:00,0,Rocky Mountain District,High Avalanche Hazard
+130388,2012-03-04T13:42:00,1,Rocky Mountain District,High Avalanche Hazard
+130388,2012-03-05T18:07:00,0,Rocky Mountain District,High Avalanche Hazard
+130395,2012-03-04T18:08:00,1,Cariboo District,Avalanche
+130395,2012-03-05T12:52:00,-1,Cariboo District,Avalanche
+130405,2012-03-04T21:06:00,1,Rocky Mountain District,High Avalanche Hazard
+130405,2012-03-06T09:28:00,0,Rocky Mountain District,High Avalanche Hazard
+130504,2012-03-05T11:39:00,1,Rocky Mountain District,High Avalanche Hazard
+130504,2012-03-06T17:03:00,0,Rocky Mountain District,High Avalanche Hazard
+130518,2012-03-05T16:40:00,1,Cariboo District,Avalanche
+130518,2012-03-05T18:04:00,0,Cariboo District,Avalanche
+130826,2012-03-10T18:35:00,1,Rocky Mountain District,Avalanche
+130826,2012-03-11T09:15:00,0,Rocky Mountain District,Avalanche
+130905,2012-03-11T12:32:00,1,Rocky Mountain District,High Avalanche Hazard
+130905,2012-03-11T16:32:00,0,Rocky Mountain District,High Avalanche Hazard
+131018,2012-03-12T09:38:00,1,Vancouver Island District,Hydro Lines Down
+131018,2012-03-12T12:32:00,0,Vancouver Island District,Hydro Lines Down
+131047,2012-03-12T09:24:00,1,Lower Mainland District,Tree on Road
+131047,2012-03-12T09:37:00,0,Lower Mainland District,Tree on Road
+131047,2012-03-12T09:53:00,1,Lower Mainland District,Tree on Road
+131047,2012-03-12T14:27:00,0,Lower Mainland District,Tree on Road
+131049,2012-03-12T09:24:00,1,Vancouver Island District,Debris on Road
+131049,2012-03-12T15:24:00,0,Vancouver Island District,Debris on Road
+131064,2012-03-12T10:45:00,1,Lower Mainland District,Flooding
+131064,2012-03-12T12:54:00,0,Lower Mainland District,Flooding
+131107,2012-03-12T13:24:00,1,Lower Mainland District,Hydro Lines Down
+131107,2012-03-12T22:37:00,0,Lower Mainland District,Hydro Lines Down
+131109,2012-03-12T13:41:00,1,Lower Mainland District,Tree on Road
+131109,2012-03-12T13:44:00,0,Lower Mainland District,Tree on Road
+131110,2012-03-12T13:52:00,1,Lower Mainland District,Tree on Road
+131110,2012-03-12T15:15:00,0,Lower Mainland District,Tree on Road
+131114,2012-03-12T15:21:00,1,Cariboo District,Hydro Lines Down
+131114,2012-03-12T15:59:00,0,Cariboo District,Hydro Lines Down
+131314,2012-03-13T23:40:20,1,Rocky Mountain District,Avalanche
+131314,2012-03-14T07:49:42,-1,Rocky Mountain District,Avalanche
+132255,2012-03-20T19:15:35,1,Thompson Nicola District,Avalanche
+132255,2012-03-21T15:59:29,0,Thompson Nicola District,High Avalanche Hazard
+132256,2012-03-20T19:17:27,1,Lower Mainland District,Avalanche
+132256,2012-03-21T16:01:18,0,Lower Mainland District,High Avalanche Hazard
+132590,2012-03-26T12:32:47,1,Rocky Mountain District,Avalanche
+132590,2012-03-26T14:40:12,0,Rocky Mountain District,Avalanche
+132671,2012-03-29T01:59:37,1,Lower Mainland District,Hydro Lines Down
+132671,2012-03-29T04:52:21,0,Lower Mainland District,Hydro Lines Down
+132827,2012-03-30T12:39:02,1,Rocky Mountain District,High Avalanche Hazard
+132827,2012-03-30T20:16:14,0,Rocky Mountain District,High Avalanche Hazard
+133249,2012-04-07T18:06:00,1,Rocky Mountain District,Hydro Lines Down
+133249,2012-04-07T20:45:00,0,Rocky Mountain District,Hydro Lines Down
+133264,2012-04-08T21:38:00,1,Bulkley Stikine District,Rock Slide
+133264,2012-04-08T23:17:00,0,Bulkley Stikine District,Rock Slide
+133278,2012-04-10T00:31:00,1,Rocky Mountain District,Avalanche
+133278,2012-04-10T14:04:00,0,Rocky Mountain District,High Avalanche Hazard
+133287,2012-04-10T18:22:00,1,Rocky Mountain District,Rock Slide
+133287,2012-04-10T22:41:00,0,Rocky Mountain District,Rock Slide
+133300,2012-04-11T15:57:00,1,Rocky Mountain District,Avalanche
+133300,2012-04-11T19:07:00,0,Rocky Mountain District,High Avalanche Hazard
+133303,2012-04-11T19:09:00,1,Rocky Mountain District,High Avalanche Hazard
+133303,2012-04-11T20:03:00,0,Rocky Mountain District,High Avalanche Hazard
+133381,2012-04-14T08:52:04,1,Lower Mainland District,Hydro Lines Down
+133381,2012-04-14T09:58:51,0,Lower Mainland District,Hydro Lines Down
+133496,2012-04-21T01:11:53,1,Rocky Mountain District,Mud Slide
+133496,2012-04-21T15:35:28,0,Rocky Mountain District,Mud Slide
+133507,2012-04-23T07:37:03,1,Okanagan Shuswap District,Hydro Lines Down
+133507,2012-04-23T16:30:20,0,Okanagan Shuswap District,Hydro Lines Down
+133526,2012-04-24T06:44:04,1,Fort George District,Wash Out
+133526,2012-04-24T08:44:40,0,Fort George District,Wash Out
+133526,2012-04-24T21:00:58,1,Fort George District,Wash Out
+133526,2012-04-25T08:02:44,0,Fort George District,Wash Out
+133532,2012-04-25T01:59:29,1,West Kootenay District,Mud Slide
+133532,2012-04-25T04:59:29,0,West Kootenay District,Mud Slide
+133553,2012-04-26T08:52:30,1,Rocky Mountain District,Mud Slide
+133553,2012-04-26T16:26:09,0,Rocky Mountain District,Mud Slide
+133575,2012-04-26T17:56:39,1,Bulkley Stikine District,Wash Out
+133575,2012-04-28T23:33:43,0,Bulkley Stikine District,Wash Out
+133576,2012-04-26T20:20:15,1,West Kootenay District,Mud Slide
+133576,2012-04-27T08:12:56,0,West Kootenay District,Mud Slide
+133577,2012-04-26T20:53:12,1,Okanagan Shuswap District,Mud Slide
+133577,2012-04-27T07:06:54,0,Okanagan Shuswap District,Mud Slide
+133580,2012-04-26T23:39:44,1,West Kootenay District,Mud Slide
+133580,2012-04-27T01:47:00,0,West Kootenay District,Mud Slide
+133590,2012-05-04T11:55:00,1,West Kootenay District,Wash Out
+133590,2012-05-04T15:01:00,0,West Kootenay District,Wash Out
+133620,2012-04-30T12:01:34,1,Skeena District,Rock Slide
+133620,2012-04-30T17:06:47,0,Skeena District,Rock Slide
+133638,2012-05-01T19:28:00,1,Rocky Mountain District,Mud Slide
+133638,2012-05-02T10:25:00,0,Rocky Mountain District,Mud Slide
+133644,2012-05-02T07:26:00,1,West Kootenay District,High Avalanche Hazard
+133644,2012-05-02T12:32:00,0,West Kootenay District,High Avalanche Hazard
+133663,2012-05-03T19:41:00,1,Fort George District,Wash Out
+133663,2012-05-03T22:05:00,0,Fort George District,Wash Out
+133737,2012-05-11T10:29:00,1,Bulkley Stikine District,Hydro Lines Down
+133737,2012-05-11T11:59:00,0,Bulkley Stikine District,Hydro Lines Down
+133743,2012-05-12T14:17:00,1,Cariboo District,Forest Fire
+133743,2012-05-12T14:17:00,-1,Cariboo District,Forest Fire
+133744,2012-05-12T14:22:00,1,Cariboo District,Forest Fire
+133744,2012-05-12T16:01:00,0,Cariboo District,Forest Fire
+133757,2012-05-14T15:27:49,1,Lower Mainland District,High Avalanche Hazard
+133757,2012-05-14T19:47:03,0,Lower Mainland District,High Avalanche Hazard
+133768,2012-05-16T14:32:18,1,Rocky Mountain District,Hydro Lines Down
+133768,2012-05-16T15:09:24,0,Rocky Mountain District,Hydro Lines Down
+133771,2012-05-16T21:24:12,1,Rocky Mountain District,Mud Slide
+133771,2012-05-17T12:17:15,0,Rocky Mountain District,Mud Slide
+133890,2012-05-30T14:59:04,1,Lower Mainland District,Hydro Lines Down
+133890,2012-05-30T18:28:13,0,Lower Mainland District,Hydro Lines Down
+133913,2012-06-03T14:49:00,1,Bulkley Stikine District,Hydro Lines Down
+133913,2012-06-03T16:02:00,0,Bulkley Stikine District,Hydro Lines Down
+133950,2012-06-06T03:10:00,1,Rocky Mountain District,Mud Slide
+133950,2012-06-07T12:02:00,0,Rocky Mountain District,Mud Slide
+133986,2012-06-06T20:23:00,1,West Kootenay District,Mud Slide
+133986,2012-06-06T21:02:00,0,West Kootenay District,Mud Slide
+133987,2012-06-06T20:37:00,1,West Kootenay District,Wash Out
+133987,2012-06-07T16:36:00,0,West Kootenay District,Wash Out
+133997,2012-06-07T08:43:00,1,Fort George District,Wash Out
+133997,2012-06-07T16:44:00,0,Fort George District,Wash Out
+134004,2012-06-07T17:00:00,1,West Kootenay District,Wash Out
+134004,2012-06-07T18:06:00,0,West Kootenay District,Wash Out
+134004,2012-06-08T06:11:00,1,West Kootenay District,Wash Out
+134004,2012-06-08T15:18:00,0,West Kootenay District,Wash Out
+134009,2012-06-08T04:33:00,1,Okanagan Shuswap District,Hydro Lines Down
+134009,2012-06-08T05:53:00,0,Okanagan Shuswap District,Hydro Lines Down
+134025,2012-06-08T09:16:00,1,Bulkley Stikine District,Wash Out
+134025,2012-06-09T19:18:00,0,Bulkley Stikine District,Wash Out
+134043,2012-06-11T09:10:00,1,Bulkley Stikine District,Debris on Road
+134043,2012-06-11T15:55:00,0,Bulkley Stikine District,Debris on Road
+134075,2012-06-15T15:36:20,1,Cariboo District,Hydro Lines Down
+134075,2012-06-15T17:07:49,0,Cariboo District,Hydro Lines Down
+134084,2012-06-16T19:40:03,1,Rocky Mountain District,Rock Slide
+134084,2012-06-17T11:33:11,0,Rocky Mountain District,Debris on Road
+134085,2012-06-17T02:20:26,1,Fort George District,Mud Slide
+134085,2012-06-17T14:26:38,0,Fort George District,Mud Slide
+134117,2012-06-21T05:01:58,1,Rocky Mountain District,Rock Slide
+134117,2012-06-21T11:34:16,0,Rocky Mountain District,Rock Slide
+134139,2012-06-23T14:40:41,1,Fort George District,Mud Slide
+134139,2012-06-24T15:55:07,0,Fort George District,Mud Slide
+134143,2012-06-23T16:47:52,1,Fort George District,Flooding
+134143,2012-06-23T18:48:59,0,Fort George District,Flooding
+134147,2012-06-23T17:46:47,1,Rocky Mountain District,Mud Slide
+134147,2012-06-24T13:26:05,-1,Rocky Mountain District,Mud Slide
+134148,2012-06-23T18:15:58,1,Okanagan Shuswap District,Flooding
+134148,2012-06-24T20:32:20,0,Okanagan Shuswap District,Flooding
+134159,2012-06-23T20:47:14,1,Okanagan Shuswap District,Flooding
+134159,2012-07-01T17:02:00,0,Okanagan Shuswap District,Flooding
+134163,2012-06-24T01:54:54,1,Fort George District,Flooding
+134163,2012-06-24T23:13:30,0,Fort George District,Flooding
+134176,2012-06-24T10:03:37,1,Rocky Mountain District,Mud Slide
+134176,2012-06-25T15:33:12,0,Rocky Mountain District,Mud Slide
+134177,2012-06-24T10:42:13,1,Rocky Mountain District,Mud Slide
+134177,2012-06-26T15:07:23,0,Rocky Mountain District,Mud Slide
+134289,2012-07-05T08:28:00,1,Okanagan Shuswap District,Mud Slide
+134289,2012-07-05T08:47:00,-1,Okanagan Shuswap District,Mud Slide
+134290,2012-07-05T08:45:00,1,Okanagan Shuswap District,Flooding
+134290,2012-07-05T11:38:00,0,Okanagan Shuswap District,Flooding
+134364,2012-07-15T06:24:32,1,Okanagan Shuswap District,Hydro Lines Down
+134364,2012-07-15T06:49:11,0,Okanagan Shuswap District,Hydro Lines Down
+134375,2012-07-15T16:24:28,1,Rocky Mountain District,Mud Slide
+134375,2012-07-15T16:24:28,-1,Rocky Mountain District,Mud Slide
+134376,2012-07-15T16:33:38,1,Rocky Mountain District,Mud Slide
+134376,2012-07-15T18:46:33,0,Rocky Mountain District,Mud Slide
+134377,2012-07-15T16:44:59,1,Rocky Mountain District,Mud Slide
+134377,2012-07-15T18:45:55,0,Rocky Mountain District,Mud Slide
+134383,2012-07-16T14:27:14,1,Okanagan Shuswap District,Wash Out
+134383,2012-07-16T15:49:25,0,Okanagan Shuswap District,Wash Out
+134387,2012-07-17T17:05:14,1,West Kootenay District,Mud Slide
+134387,2012-07-17T19:15:30,0,West Kootenay District,Mud Slide
+134390,2012-07-18T13:07:33,1,Rocky Mountain District,Mud Slide
+134390,2012-07-18T16:50:58,0,Rocky Mountain District,Mud Slide
+134440,2012-07-22T19:54:04,1,Okanagan Shuswap District,Hydro Lines Down
+134440,2012-07-22T19:58:26,0,Okanagan Shuswap District,Hydro Lines Down
+134461,2012-07-24T08:05:58,1,Cariboo District,Mud Slide
+134461,2012-07-24T10:50:48,0,Cariboo District,Mud Slide
+134485,2012-07-26T13:56:57,1,Rocky Mountain District,Mud Slide
+134485,2012-07-26T16:33:56,0,Rocky Mountain District,Mud Slide
+134509,2012-07-30T03:35:29,1,Okanagan Shuswap District,Forest Fire
+134509,2012-07-30T14:59:57,0,Okanagan Shuswap District,Forest Fire
+134512,2012-07-30T14:06:50,1,Okanagan Shuswap District,Hydro Lines Down
+134512,2012-07-31T03:22:34,0,Okanagan Shuswap District,Hydro Lines Down
+134579,2012-08-08T15:27:00,1,Fort George District,Wash Out
+134579,2012-08-09T04:13:00,0,Fort George District,Wash Out
+134590,2012-08-10T05:08:00,1,Okanagan Shuswap District,Hydro Lines Down
+134590,2012-08-10T06:02:00,-1,Okanagan Shuswap District,Hydro Lines Down
+134592,2012-08-10T06:01:00,1,Okanagan Shuswap District,Hydro Lines Down
+134592,2012-08-10T10:09:00,0,Okanagan Shuswap District,Hydro Lines Down
+134687,2012-08-21T20:38:09,1,Cariboo District,Forest Fire
+134687,2012-08-22T12:13:12,0,Cariboo District,Forest Fire
+134729,2012-08-25T19:06:23,1,Vancouver Island District,Forest Fire
+134729,2012-08-25T19:51:36,0,Vancouver Island District,Forest Fire
+134853,2012-09-09T18:30:00,1,Okanagan Shuswap District,Forest Fire
+134853,2012-09-09T19:28:00,0,Okanagan Shuswap District,Forest Fire
+134856,2012-09-09T20:01:00,1,Okanagan Shuswap District,Forest Fire
+134856,2012-09-10T00:26:00,0,Okanagan Shuswap District,Forest Fire
+134903,2012-09-18T15:35:30,1,Okanagan Shuswap District,Forest Fire
+134903,2012-09-18T17:31:21,0,Okanagan Shuswap District,Forest Fire
+134947,2012-09-27T07:58:17,1,Cariboo District,Hydro Lines Down
+134947,2012-09-27T10:22:19,0,Cariboo District,Hydro Lines Down
+134996,2012-10-01T15:16:00,1,Thompson Nicola District,Forest Fire
+134996,2012-10-01T15:49:00,0,Thompson Nicola District,Forest Fire
+135001,2012-10-01T19:02:00,1,Vancouver Island District,Tree on Road
+135001,2012-10-01T19:22:00,0,Vancouver Island District,Tree on Road
+135125,2012-10-10T14:56:00,1,Okanagan Shuswap District,Hydro Lines Down
+135125,2012-10-10T17:21:00,0,Okanagan Shuswap District,Hydro Lines Down
+135243,2012-10-16T14:27:03,1,West Kootenay District,Hydro Lines Down
+135243,2012-10-16T14:39:19,0,West Kootenay District,Hydro Lines Down
+135345,2012-10-19T16:15:54,1,Lower Mainland District,Debris on Road
+135345,2012-10-19T16:32:28,0,Lower Mainland District,Debris on Road
+135765,2012-10-26T04:13:06,1,Lower Mainland District,Hydro Lines Down
+135765,2012-10-26T08:27:00,0,Lower Mainland District,Hydro Lines Down
+135902,2012-10-27T22:48:39,1,Cariboo District,Hydro Lines Down
+135902,2012-10-28T09:07:43,0,Cariboo District,Hydro Lines Down
+136560,2012-11-05T08:29:00,1,Lower Mainland District,Hydro Lines Down
+136560,2012-11-05T08:37:00,0,Lower Mainland District,Hydro Lines Down
+136723,2012-11-07T08:02:00,1,Okanagan Shuswap District,Hydro Lines Down
+136723,2012-11-07T09:29:00,0,Okanagan Shuswap District,Hydro Lines Down
+137973,2012-11-19T10:13:59,1,Vancouver Island District,Flooding
+137973,2012-11-20T06:54:13,0,Vancouver Island District,Flooding
+139769,2012-12-04T06:37:00,1,Lower Mainland District,Tree on Road
+139769,2012-12-04T08:07:00,0,Lower Mainland District,Tree on Road
+139956,2012-12-05T08:23:00,1,Rocky Mountain District,Rock Slide
+139956,2012-12-05T12:21:00,0,Rocky Mountain District,Rock Slide
+140582,2012-12-10T03:35:00,1,Peace District,High Avalanche Hazard
+140582,2012-12-10T09:10:00,0,Peace District,High Avalanche Hazard
+141530,2012-12-17T17:08:15,1,Rocky Mountain District,Collision
+141530,2012-12-18T02:08:18,0,Rocky Mountain District,Hydro Lines Down
+141789,2012-12-19T11:10:29,1,Vancouver Island District,Hydro Lines Down
+141789,2012-12-19T12:34:50,0,Vancouver Island District,Hydro Lines Down
+141813,2012-12-19T14:22:17,1,Lower Mainland District,Hydro Lines Down
+141813,2012-12-19T18:14:55,0,Lower Mainland District,Hydro Lines Down
+141852,2012-12-19T23:01:22,1,Thompson Nicola District,High Avalanche Hazard
+141852,2012-12-21T07:33:20,0,Thompson Nicola District,High Avalanche Hazard
+141853,2012-12-19T23:04:39,1,Lower Mainland District,High Avalanche Hazard
+141853,2012-12-21T07:32:48,0,Lower Mainland District,High Avalanche Hazard
+141964,2012-12-20T12:59:39,1,Rocky Mountain District,Hydro Lines Down
+141964,2012-12-20T22:49:34,0,Rocky Mountain District,Hydro Lines Down
+142232,2012-12-22T15:55:55,1,Vancouver Island District,Rock Slide
+142232,2012-12-22T16:29:17,0,Vancouver Island District,Rock Slide
+142827,2012-12-29T10:04:33,1,Lower Mainland District,Hydro Lines Down
+142827,2012-12-29T17:07:38,0,Lower Mainland District,Hydro Lines Down
+142837,2012-12-29T10:36:20,1,Thompson Nicola District,Hydro Lines Down
+142837,2012-12-29T17:08:51,0,Thompson Nicola District,Hydro Lines Down

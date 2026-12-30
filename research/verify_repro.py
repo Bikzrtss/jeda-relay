@@ -131,7 +131,23 @@ def main():
     assert_close("Jangkauan model pada EIRP 20 dBm (km)", r6["perangkat"]["tautan_sf10"]["patuh_perangkat_ujung"]["jangkauan_terhalang_km"], 10.96)
     assert_close("Otonomi penerima selalu aktif (hari)", r6["perangkat"]["otonomi_hari"]["penerima_selalu_aktif_5,3mA"], 26.52)
 
-    print("\nSEMUA PEMERIKSAAN LULUS (28 pemeriksaan v2-v5 dan 7 pemeriksaan v6).")
+    # 10. Data terbuka, skenario acak, dan lembar data v7 (Subbab 2.6 dan 2.8, Tabel D1)
+    r7, d7 = load_json("jeda_exp_v7_results.json"), load_json("jeda_exp_v7_datasheet.json")
+    assert (r7["data"]["peristiwa"], r7["data"]["perubahan"]) == (190, 373)
+    j24 = r7["putar_ulang"]["24|normal"]
+    assert_close("Jalan nyata 24 ruas, Tutup (menit)", j24["Tutup"]["tutup_rerata"], 12.33)
+    assert_close("Jalan nyata 24 ruas, JEDA-P (menit)", j24["JEDA-P"]["tutup_rerata"], 0.20)
+    assert_close("Pembukaan 24 ruas, JEDA-P (menit)", j24["JEDA-P"]["buka_rerata"], 13.41)
+    acak = r7["skenario_acak"]
+    assert acak["latih"]["pilihan_L5_rerata"] == acak["uji"]["pilihan_L5_rerata"] == "JEDA-PA"
+    for m, x in (("JEDA-PA", .035), ("Bebas", .395), ("Tutup", .423)):
+        assert_close(f"Kerugian tambahan 95% kasus, {m}", acak["uji"][m]["L5"]["p95"], x, tol=.001)
+    assert acak["uji"]["pilihan_L3_p95"] == "Opt-Biaya"
+    assert_close("Jam DS3231, galat 30 hari (detik)", d7["alat"]["jam"]["galat_30hari_s"], 11.66)
+    assert_close("Baterai, nilai tengah (hari)", d7["alat"]["baterai_hari"]["p50"], 53.9, tol=.1)
+    print("  [PASS] Data jalan nyata, 2.000 skenario acak, dan batas galat komponen (v7)")
+
+    print("\nSEMUA PEMERIKSAAN LULUS (28 pemeriksaan v2-v5, 7 pemeriksaan v6, dan 9 pemeriksaan v7).")
 
 
 if __name__ == "__main__":

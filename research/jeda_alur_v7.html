@@ -1,0 +1,43 @@
+<html><body style="margin:0;background:#fff"><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1100" height="1330" viewBox="0 0 1100 1330" font-family="Liberation Serif" fill="#000">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g id="g"></g></svg><script>
+const g=document.getElementById('g');let h='';
+const F=26;
+function txt(x,y,lines,o={}){const f=o.f||F,lh=f*1.16;lines=[].concat(lines);const y0=y-(lines.length-1)*lh/2+f*.33;
+ lines.forEach((l,i)=>{h+=`<text x="${x}" y="${y0+i*lh}" font-size="${f}" text-anchor="${o.a||'middle'}" paint-order="stroke" stroke="#fff" stroke-width="${o.a||o.f==25?5:0}" font-weight="${(o.b===true||(o.b===1&&i==0))?700:400}">${l}</text>`})}
+function box(x,y,w,H,l,o={}){h+=`<rect x="${x-w/2}" y="${y-H/2}" width="${w}" height="${H}" rx="${o.r||0}" fill="${o.fill||'#fff'}" stroke="#000" stroke-width="2.2"/>`;txt(x,y,l,o)}
+function dia(x,y,w,H,l){h+=`<path d="M${x-w/2} ${y}L${x} ${y-H/2}L${x+w/2} ${y}L${x} ${y+H/2}z" fill="#fff" stroke="#000" stroke-width="2.2"/>`;txt(x,y,l)}
+function ar(d,l,lx,ly,a){h+=`<path d="${d}" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#a)"/>`;if(l)txt(lx,ly,l,{b:true,a:a||'middle',f:25})}
+function lane(y,H,t){h+=`<rect x="4" y="${y}" width="1092" height="${H}" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="9 6"/><rect x="4" y="${y}" width="46" height="${H}" fill="#000"/><text transform="translate(36 ${y+H/2}) rotate(-90)" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">${t}</text>`}
+const L=330,R=850,RW=430;
+lane(4,196,'POS LAPANGAN');lane(214,866,'RELAI POSKO');lane(1094,232,'PUSAT KOMANDO');
+box(L,46,440,60,['Mulai: petugas mengamati jalan'],{r:30});
+dia(L,144,430,88,['Keadaan darurat?']);
+ar(`M${L} 78V98`);
+ar(`M${L+215} 144H${R-RW/2-2}`,'Ya',588,128);
+box(R,144,RW,72,['Kirim lewat jalur darurat','di luar antrean'],{});
+ar(`M${L} 188V239`,'Tidak',L+12,207,'start');
+box(L,274,500,66,['Simpan laporan terbaru tiap ruas'],{});
+const q=[[376,['Kanal tersedia dan','ada laporan baru?'],['Tunggu menit berikutnya,','catatan utang tetap'],'Tidak'],
+[514,['Ada utang giliran?'],['Kirim laporan tertua,','utang lunas'],'Ya'],
+[652,['Ada jalan yang baru','dilaporkan tertutup?'],['Kirim penutupan tertua. Catat utang','bila laporan tertua ≥ 18 menit','ikut tertunda'],'Ya'],
+[790,['Laporan tertua sudah','berumur ≥ 18 menit?'],['Kirim laporan tertua'],'Ya'],
+[928,['Ada jalan yang','dibuka kembali?'],['Kirim perubahan tertua'],'Ya']];
+ar(`M${L} 307V328`);
+q.forEach((d,i)=>{dia(L,d[0]+4,470,98,d[1]);box(R-10,d[0]+4,RW,i==2?100:74,d[2],{});ar(`M${L+235} ${d[0]+4}H${R-10-RW/2-2}`,d[3],588,d[0]-14);
+ if(i<4)ar(`M${L} ${d[0]+53}V${q[i+1][0]-46}`,i==0?'Ya':'Tidak',L+14,d[0]+70,'start')});
+ar(`M${L} 981V1011`);box(L,1042,500,60,['Kirim laporan tertua'],{});txt(L+14,996,'Tidak',{b:true,a:'start',f:25});
+// kolektor kanan
+h+=`<path d="M${R+RW/2-10} 518H1078V1042" fill="none" stroke="#000" stroke-width="2.2"/>`;
+[656,794,932].forEach(y=>h+=`<path d="M${R+RW/2-10} ${y}H1078" stroke="#000" stroke-width="2.2"/>`);
+h+=`<path d="M1078 1042H720" stroke="#000" stroke-width="2.2"/><path d="M${L+250} 1042H720" stroke="#000" stroke-width="2.2"/>`;
+ar(`M720 1042V1120`);
+box(720,1156,640,68,['Terima laporan, periksa keaslian, lalu perbarui peta'],{f:25});
+box(195,1156,240,68,['Kirim tanda terima','(ACK) ke relai'],{f:25});
+ar(`M400 1156H318`);
+box(560,1270,860,66,['Petugas melihat status, umur laporan, dan memutuskan rute'],{r:33,f:26});
+ar(`M720 1190V1235`);
+// loop ACK -> relai
+ar(`M75 1156H66V274H78`);
+g.innerHTML=h;
+</script></body></html>
