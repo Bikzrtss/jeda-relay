@@ -9,7 +9,8 @@ Situs pendamping esai tim EgoSpiking, Universitas Brawijaya, untuk GOLDEN QUILL 
 
 | Bagian | Yang bisa dilakukan |
 |---|---|
-| Alat 3D | Mengurai JEDA-NODE R1 menjadi 12 komponen bernama, memilih satu komponen, dan melihat isi alat dengan lensa X-ray |
+| Alat 3D | Mengurai JEDA-NODE R1 menjadi 12 komponen bernama saat halaman digulir atau lewat penggeser, memilih satu komponen, mengikuti satu pesan, dan melihat isi alat dengan lensa X-ray |
+| Cerita 3D | Satu lembah kecil yang bergerak bersama gulir: jembatan putus, giliran dipinjam, utang dicatat, truk berbalik arah, utang dilunasi. Pos, menit, dan jalannya adalah contoh |
 | Transisi JEDA | Huruf JEDA dari situs sebelumnya, digerakkan oleh gulir |
 | Cara kerja | Lima momen pinjam dan lunasi, tirai dua peta dari operasi simulasi yang sama, serta bagan enam gerbang |
 | Laboratorium | Menentukan batas posko, lalu menjalankan 13 aturan pada 1.000 operasi di peramban |

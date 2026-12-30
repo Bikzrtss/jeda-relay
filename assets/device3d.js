@@ -3,7 +3,9 @@
 window.JedaDevice = (function () {
   "use strict";
 
-  async function loadThree() {
+  let lib = null;
+  const loadThree = () => (lib = lib || unpackThree());
+  async function unpackThree() {
     const bin = window.TB_THREE_BINARIES;
     const url = (b64, dep) => {
       let src = atob(b64);
@@ -220,7 +222,7 @@ window.JedaDevice = (function () {
       Object.assign(p, LAYOUT[i], { exp: new THREE.Vector3(...LAYOUT[i].off), vis: 1, foc: 0, mats: new Set(), meshes: [] });
       const xcol = [MINT, COBALT, 0xeaf1f7, VERM, AMBER, MINT, AMBER, COBALT, MINT, COBALT, 0x8ca0b5, AMBER][i];
       const line = new THREE.LineBasicMaterial({ color: xcol, transparent: true, opacity: 0.95 });
-      const ghost = new THREE.MeshBasicMaterial({ color: xcol, transparent: true, opacity: 0.07, depthWrite: false });
+      const ghost = new THREE.MeshBasicMaterial({ color: xcol, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending });
       const list = []; p.group.traverse((o) => o.isMesh && list.push(o));
       list.forEach((o) => {
         o.userData.part = i; p.mats.add(o.material); p.meshes.push(o); o.material.userData.t = o.material.transparent;
@@ -394,5 +396,5 @@ window.JedaDevice = (function () {
     return { st, frame, project, center, hit, setNet, thumbs, resize, sides: LAYOUT.map((l) => l.side) };
   }
 
-  return { create };
+  return { create, loadThree };
 })();

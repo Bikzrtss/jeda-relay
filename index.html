@@ -13,7 +13,7 @@
 <script>try{var q=new URLSearchParams(location.search),s=localStorage.jedaTema;if((q.get("theme")||s)==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/fonts-ui.css">
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
 <a class="lewati" href="#demo" data-en="Skip to the lab">Langsung ke laboratorium</a>
@@ -44,6 +44,7 @@
 <main>
 <!-- 1. Exploded 3D device -->
 <section id="alat">
+  <div class="jalur-alat" id="jalurAlat">
   <div class="panggung-3d" id="stage">
     <canvas id="kanvas3d" role="img" aria-label="Model 3D JEDA-NODE R1 yang dapat diurai menjadi 12 komponen"></canvas>
     <div class="lensa" id="lensa" aria-hidden="true"><canvas id="kanvasLensa"></canvas></div>
@@ -86,6 +87,7 @@
       <button type="button" class="tombol kecil-hilang" id="btnUlang" data-en="Reset">Ulangi</button>
     </div>
   </div>
+  </div>
   <div class="jujur-alat" data-en="The 3D model is a design and has not been built yet. Chips are enlarged when the device is taken apart so their labels stay readable.">Model 3D ini rancangan dan belum dirakit. Ukuran cip diperbesar saat alat diurai supaya tulisannya terbaca.</div>
 </section>
 
@@ -117,15 +119,21 @@
 </section>
 
 <!-- 4. How it works -->
-<section id="alur" class="bab lunak">
-  <div class="lebar">
-    <div class="kepala-bab muncul">
-      <div><div class="pita-bab" data-en="How it works">Cara kerja</div>
-      <h2 data-en="Five moments, from blackout to a settled debt">Lima momen, dari jaringan putus sampai utang lunas</h2></div>
-      <p data-en="An example with two posts. The clock starts when the network has been down for 20 minutes.">Contoh dengan dua pos. Ceritanya dimulai saat jaringan sudah putus selama 20 menit.</p>
+<section id="alur" class="cerita" aria-label="Cara kerja">
+  <div class="cerita-panggung" id="panggungCerita">
+    <canvas id="kanvasCerita" role="img" aria-label="Lembah dengan dua pos, dua jembatan, relai JEDA, dan peta posko"></canvas>
+    <div class="cerita-chip" id="chipCerita" aria-hidden="true"></div>
+    <div class="cerita-buka" id="bukaCerita">
+      <div class="pita-bab" data-en="How it works">Cara kerja</div>
+      <h2 data-en="Five moments, from a broken bridge to a settled debt">Lima momen, dari jembatan putus sampai utang lunas</h2>
+      <p data-en="Keep scrolling to follow one rescue truck. The posts, the minutes and the roads are an example.">Gulir terus untuk mengikuti satu truk bantuan. Pos, menit, dan jalannya adalah contoh.</p>
     </div>
-    <div class="cara muncul"><div class="tahap" id="tahap"></div><div class="panel adegan" id="adegan"></div></div>
-
+    <div class="cerita-langkah" id="tahap" aria-live="polite"></div>
+    <div class="cerita-titik" id="titikCerita"></div>
+  </div>
+</section>
+<section id="banding" class="bab lunak">
+  <div class="lebar">
     <div class="belah muncul">
       <div>
         <h2 data-en="Same minute, same roads, two different maps">Menit yang sama, jalan yang sama, dua peta berbeda</h2>
@@ -332,10 +340,11 @@
   <div class="grup-pil"><button type="button" class="tombol" id="turOtomatis" aria-pressed="false" data-en="Autoplay">Otomatis</button><button type="button" class="tombol" id="turMundur" data-en="Back">Mundur</button><button type="button" class="tombol aktif" id="turMaju" data-en="Next">Lanjut</button><button type="button" class="tombol" id="turTutup" data-en="Close">Tutup</button></div>
 </aside>
 
-<script src="assets/sim.js?v=10"></script>
-<script src="assets/data.js?v=10"></script>
+<script src="assets/sim.js?v=11"></script>
+<script src="assets/data.js?v=11"></script>
 <script src="assets/three-bundle.js" defer></script>
-<script src="assets/device3d.js?v=10" defer></script>
-<script src="assets/app.js?v=10" defer></script>
+<script src="assets/device3d.js?v=11" defer></script>
+<script src="assets/story3d.js?v=11" defer></script>
+<script src="assets/app.js?v=11" defer></script>
 </body>
 </html>
