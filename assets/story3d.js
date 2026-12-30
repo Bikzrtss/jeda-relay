@@ -158,7 +158,7 @@ window.JedaStory = (function () {
     function frame(dt, p) {
       st.t += reduced ? 0 : dt; const t = st.t;
       /* camera: rest on every step, travel between them */
-      const i = clamp(Math.floor(p), 0, 5), j = Math.min(5, i + 1), u = ss(0.62, 1.08, p - i), k = st.narrow ? 1.42 + 0.3 * (i === 0 ? 1 - u : i === 4 ? u : i === 5 ? 1 : 0) : Math.max(1, 1.5 / cam.aspect);
+      const i = clamp(Math.floor(p), 0, 5), j = Math.min(5, i + 1), u = ss(0.55, 1, p - i), k = st.narrow ? 1.42 + 0.3 * (i === 0 ? 1 - u : i === 4 ? u : i === 5 ? 1 : 0) : Math.max(1, 1.5 / cam.aspect);
       const o = clamp((p - 0.55) / 0.5, 0, 1), e = o * o * (3 - 2 * o);   /* the opening leaves room for its text */
       if (st.narrow) cam.setViewOffset(st.w, st.h, 0, st.h * (-0.12 + 0.26 * e), st.w, st.h); else cam.setViewOffset(st.w, st.h, -st.w * (0.2 - 0.09 * e), 0, st.w, st.h);
       ca.set(...VIEW[i][0]).lerp(cb.set(...VIEW[j][0]), u); ta.set(...VIEW[i][1]).lerp(tb.set(...VIEW[j][1]), u);
