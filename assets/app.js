@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-const S = window.JedaSim, DATA = window.JEDA_DATA, V = "10";
+const S = window.JedaSim, DATA = window.JEDA_DATA, V = "11";
 const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const qs = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
@@ -116,8 +116,12 @@ function select(i, quiet) {
   $("#spes").scrollTop = 0;
   if (innerWidth <= 900 && !quiet) pills[i].parentElement.scrollTo({ left: pills[i].offsetLeft - innerWidth / 2 + 100, behavior: "smooth" });
 }
-slUrai.oninput = () => setExplode(+slUrai.value);
-$("#btnUrai").onclick = () => setExplode(100);
+/* The stage is pinned while the page scrolls through it; scrolling takes the device apart. */
+const alat = $("#alat"), jalur = () => Math.max(1, $("#jalurAlat").offsetHeight - innerHeight), BUKA = 0.6; let gulirV = 0;
+function goExplode(v) { setExplode(v); gulirV = v; scrollTo({ top: alat.offsetTop + (v >= 100 ? 0.8 : v / 100 * BUKA) * jalur(), behavior: "instant" }); }
+function scrollExplode() { const v = Math.round(clamp((scrollY - alat.offsetTop) / jalur() / BUKA, 0, 1) * 100); if (v !== gulirV) { gulirV = v; setExplode(v); } }
+slUrai.oninput = () => goExplode(+slUrai.value);
+$("#btnUrai").onclick = () => goExplode(100);
 /* follow one 24-byte report through the parts it really passes */
 const PESAN = [
   [0, ["Laporan tiba", "A report arrives"], ["Laporan 24 bita dari sebuah pos ditangkap antena.", "The antenna picks up a 24-byte report from a post."]],
@@ -132,7 +136,7 @@ const PESAN = [
 let ikut = false, psT = 0, psN = -1; const PS = 2.6;
 function follow(on) {
   if (on === ikut) return; if (on && !dev) return; ikut = on; psT = 0; psN = -1;
-  if (on) { if (active >= 0) select(-1); if (+slUrai.value < 100) setExplode(100); }
+  if (on) { if (active >= 0) select(-1); if (+slUrai.value < 100) goExplode(100); }
   stage.classList.toggle("ikut", on); dev.st.lift = on ? 1 : 0; $("#pesan").hidden = !on; $("#btnPesan").setAttribute("aria-pressed", on); if (!on) { if (dev) dev.st.beat = -1; hover(-1); }
 }
 function drawPesan() {
@@ -156,11 +160,11 @@ $("#btnPesan").onclick = () => follow(!ikut);
 $("#spTutup").onclick = () => select(-1);
 $("#spSebelum").onclick = () => select((active + 11) % 12); $("#spSesudah").onclick = () => select((active + 1) % 12);
 $("#btnPutar").onclick = (e) => { if (!dev) return; dev.st.spin = !dev.st.spin; e.currentTarget.setAttribute("aria-pressed", dev.st.spin); };
-$("#btnLensa").onclick = (e) => { lensOn = !lensOn; e.currentTarget.setAttribute("aria-pressed", lensOn); if (lensOn && +slUrai.value > 30) setExplode(0); };
+$("#btnLensa").onclick = (e) => { lensOn = !lensOn; e.currentTarget.setAttribute("aria-pressed", lensOn); if (lensOn && +slUrai.value > 30) goExplode(0); };
 $("#btnLensa").setAttribute("aria-pressed", lensOn);
 let zoomTo = 1;
 $("#btnDekat").onclick = () => (zoomTo = Math.min(2.4, zoomTo * 1.18)); $("#btnJauh").onclick = () => (zoomTo = Math.max(0.6, zoomTo / 1.18));
-$("#btnUlang").onclick = () => { if (dev) { zoomTo = 1; Object.assign(dev.st, { dYaw: 0, dPitch: 0 }); } follow(false); select(-1); setExplode(0); };
+$("#btnUlang").onclick = () => { if (dev) { zoomTo = 1; Object.assign(dev.st, { dYaw: 0, dPitch: 0 }); } follow(false); select(-1); goExplode(0); };
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (active >= 0) select(-1); $("#nav").classList.remove("buka"); }
   if (active >= 0 && !/INPUT|SELECT/.test(e.target.tagName)) { if (e.key === "ArrowRight") select((active + 1) % 12); if (e.key === "ArrowLeft") select((active + 11) % 12); }
@@ -214,7 +218,7 @@ async function boot3d() {
     dev = await window.JedaDevice.create({ stage, canvas: $("#kanvas3d"), lens: $("#kanvasLensa"), reduced });
   } catch (err) {
     console.warn("3D tidak tersedia:", err && err.message);
-    const im = new Image(); im.src = "assets/panggung.jpg"; im.alt = ""; im.className = "cadangan3d"; $("#kanvas3d").replaceWith(im); $("#lensa").remove(); $(".kendali-bawah").hidden = true; $("#btnUrai").hidden = true; return;
+    const im = new Image(); im.src = "assets/panggung.jpg"; im.alt = ""; im.className = "cadangan3d"; $("#kanvas3d").replaceWith(im); $("#jalurAlat").classList.add("tanpa-gl"); $("#lensa").remove(); $(".kendali-bawah").hidden = true; $("#btnUrai").hidden = true; return;
   }
   dev.st.lens.r = 120; dev.resize(); drawGroups(); setExplode(+slUrai.value, true);
   if (!dev.st.spin) $("#btnPutar").setAttribute("aria-pressed", "false");
@@ -261,7 +265,7 @@ function drawGroups() {
     return `<button type="button" class="kartu-rinci" data-i="${i}" style="--w:${p.w}"><span class="foto">${src ? `<img src="${src}" alt="${p.n[k]}" width="420" height="300">` : ""}</span><span class="kode">${two(i)}</span><h4>${p.n[k]}</h4><p>${p.a[k]}</p></button>`;
   }).join("")}</div></div>`).join("");
 }
-$("#kelompok").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; setExplode(100); select(+b.dataset.i); $("#alat").scrollIntoView(); };
+$("#kelompok").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; goExplode(100); select(+b.dataset.i); };
 redraw.push(drawGroups);
 
 /* ---------- JEDA lettering: same drawing as the previous site ---------- */
@@ -285,7 +289,7 @@ function drawFly(u) {
 const track = $("#transisi"), emb = $("#emblemLayer"), lock = $("#emblemLockup"), stripes = $("#stageStripes"), navA = $$("#nav a");
 const GELAP = $$("#transisi, .kontras, .kaki"); let raf = 0;
 function scrolled() {
-  raf = 0; const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+  raf = 0; scrollExplode(); const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
   $(".kemajuan").style.setProperty("--gulir", max > 0 ? scrollY / max : 0);
   const r = track.getBoundingClientRect();
   if (r.top < vh && r.bottom > 0) {
@@ -314,43 +318,31 @@ const TAHAP = [
   [["Utang dicatat", "The debt is recorded"], ["Pos Utara sudah melewati batas 18 menit, jadi relai menulis satu utang di memori FRAM.", "Post North is past the 18-minute limit, so the relay writes one debt into FRAM."]],
   [["Utang dilunasi", "The debt is repaid"], ["Pada celah berikutnya Pos Utara wajib dilayani. Setelah itu barulah relai boleh meminjam lagi.", "Post North must be served in the next slot. Only then may the relay borrow again."]]
 ];
-let step = 1, stepAuto = !reduced;
+/* scroll-told 3D valley: the page position is the only clock of the plot */
+let story = null; const cerita = $("#alur"), ceritaP = () => { const r = cerita.getBoundingClientRect(), u = innerHeight; return clamp(-r.top / u / 1.1, 0, 5.999); };
 function drawScene() {
-  const k = lang === "en" ? 1 : 0, T = (x, y, s, o) => `<text x="${x}" y="${y}" fill="${(o && o.c) || "var(--tinta)"}" font-size="${(o && o.z) || 17}" font-weight="${(o && o.w) || 700}" text-anchor="${(o && o.a) || "middle"}"${o && o.i ? ` id="${o.i}"` : ""}>${s}</text>`;
-  $("#tahap").innerHTML = TAHAP.map((t, i) => `<button type="button" data-s="${i}"><i>${i + 1}</i><b>${t[0][k]}</b><span>${t[1][k]}</span></button>`).join("");
-  $("#adegan").innerHTML = `<svg viewBox="0 0 780 470" role="img" aria-label="${L("Dua pos, relai, dan peta posko", "Two posts, the relay and the command map")}">
-  <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M190 130L340 220" stroke="var(--garis-kuat)" id="jU"/><path d="M190 345L340 262" stroke="var(--garis-kuat)" id="jS"/><path d="M462 240H560" id="jK" stroke="var(--garis-kuat)"/></g>
-  <g id="gU"><rect x="28" y="70" width="180" height="112" rx="18" fill="var(--kartu2)" stroke="var(--garis-kuat)" stroke-width="2.5" id="kU"/>${T(118, 104, L("Pos Utara", "Post North"), { z: 19, w: 800 })}${T(118, 130, L("menunggu 19 menit", "waited 19 min"), { z: 15, c: "var(--redup)" })}<path d="M52 158H184" stroke="var(--mint)" stroke-width="9" stroke-linecap="round"/></g>
-  <g id="gS"><rect x="28" y="290" width="180" height="112" rx="18" fill="var(--kartu2)" stroke="var(--garis-kuat)" stroke-width="2.5" id="kS"/>${T(118, 324, L("Pos Selatan", "Post South"), { z: 19, w: 800 })}${T(118, 350, L("menunggu 3 menit", "waited 3 min"), { z: 15, c: "var(--redup)" })}<path d="M52 378H98M138 378H184" stroke="var(--verm)" stroke-width="9" stroke-linecap="round"/><path d="M108 367l20 22M128 367l-20 22" stroke="var(--verm)" stroke-width="5" stroke-linecap="round"/></g>
-  <rect x="340" y="176" width="122" height="128" rx="20" fill="var(--dok)" stroke="var(--mint)" stroke-width="3"/><path d="M368 176V112" stroke="#eaf1f7" stroke-width="7" stroke-linecap="round"/><rect x="358" y="198" width="86" height="44" rx="6" fill="#f3f1e8"/>${T(401, 226, "", { z: 17, w: 800, c: "#101820", i: "tU" })}${T(401, 278, L("Relai", "Relay"), { z: 18, c: "#eaf1f7" })}
-  <g id="gF"><rect x="330" y="336" width="142" height="62" rx="14" fill="var(--kartu2)" stroke="var(--amber)" stroke-width="3"/>${T(401, 362, "FRAM", { z: 16, w: 800, c: "var(--amber)" })}${T(401, 384, "", { z: 14, i: "tF" })}<path d="M401 304V336" stroke="var(--amber)" stroke-width="4"/></g>
-  ${T(511, 214, "", { z: 15, i: "tK" })}
-  <rect x="560" y="120" width="196" height="240" rx="20" fill="var(--kartu2)" stroke="var(--garis-kuat)" stroke-width="2.5"/>${T(658, 156, L("Peta posko", "Command map"), { z: 18, w: 800 })}
-  <circle cx="596" cy="212" r="12" fill="var(--mint)"/>${T(618, 209, L("Utara", "North"), { a: "start" })}${T(618, 230, "", { a: "start", z: 14, w: 600, c: "var(--redup)", i: "mU" })}
-  <circle cx="596" cy="292" r="12" id="cS"/>${T(618, 289, L("Selatan", "South"), { a: "start" })}${T(618, 310, "", { a: "start", z: 14, w: 700, i: "mS" })}
-  <circle r="11" fill="var(--amber)" id="paket" opacity="0"/></svg>`;
-  setStep(step);
+  const k = lang === "en" ? 1 : 0;
+  $("#tahap").innerHTML = TAHAP.map((t, i) => `<article data-s="${i + 1}"><i>${i + 1} / 5</i><h3>${t[0][k]}</h3><p>${t[1][k]}</p></article>`).join("");
+  $("#titikCerita").innerHTML = TAHAP.map((t, i) => `<button type="button" data-s="${i + 1}" aria-label="${t[0][k]}"></button>`).join("");
+  if (story) { story.theme(); story.refresh(); } ceritaLast = -1;
 }
-let pkRaf = 0;
-function fling(pts, col) {
-  cancelAnimationFrame(pkRaf); const p = $("#paket"); if (reduced || !p) return; p.style.transition = "none"; p.setAttribute("fill", col); const t0 = performance.now();
-  const go = (n) => { const u = (n - t0) / 1100 * (pts.length - 1); if (u >= pts.length - 1) { p.setAttribute("opacity", 0); return; } const i = Math.floor(u), f = u - i; p.setAttribute("cx", lerp(pts[i][0], pts[i + 1][0], f)); p.setAttribute("cy", lerp(pts[i][1], pts[i + 1][1], f)); p.setAttribute("opacity", 1); pkRaf = requestAnimationFrame(go); }; pkRaf = requestAnimationFrame(go);
+let ceritaLast = -1;
+function caption(p) {   /* one card at a time, in step with the scene */
+  const n = Math.floor(p); if (n === ceritaLast) return; ceritaLast = n; $("#bukaCerita").classList.toggle("ya", n === 0);
+  $$("#tahap article").forEach((a, i) => { a.classList.toggle("ya", i + 1 === n); a.classList.toggle("lalu", i + 1 < n); a.setAttribute("aria-hidden", i + 1 !== n); });
+  $$("#titikCerita button").forEach((b, i) => b.setAttribute("aria-current", i + 1 === n));
 }
-function setStep(s) {
-  step = s; $$("#tahap button").forEach((b, i) => { b.classList.toggle("aktif", i === s); b.setAttribute("aria-pressed", i === s); });
-  const set = (q, a) => { for (const n in a) $(q).setAttribute(n, a[n]); }, fixed = s >= 2, debt = s === 3;
-  set("#jK", { stroke: s === 0 ? "var(--verm)" : "var(--mint)", "stroke-dasharray": s === 0 ? "3 17" : "none" });
-  $("#tK").textContent = s === 0 ? L("putus", "down") : L("1 celah", "1 slot"); $("#tU").textContent = L("utang ", "debt ") + (debt ? 1 : 0);
-  set("#jU", { stroke: s === 4 ? "var(--amber)" : "var(--garis-kuat)" }); set("#jS", { stroke: s === 2 ? "var(--verm)" : "var(--garis-kuat)" });
-  set("#kU", { stroke: debt || s === 4 ? "var(--amber)" : "var(--garis-kuat)" }); set("#kS", { stroke: s === 1 || s === 2 ? "var(--verm)" : "var(--garis-kuat)" });
-  set("#gF", { opacity: s >= 3 ? 1 : 0.25 }); $("#tF").textContent = debt ? L("lunasi Utara", "repay North") : s === 4 ? L("lunas", "settled") : L("kosong", "empty");
-  set("#cS", { fill: fixed ? "var(--amber)" : "var(--verm)" }); set("#mS", { fill: fixed ? "var(--amber)" : "var(--verm)" });
-  $("#mS").textContent = fixed ? L("tertutup, benar", "closed, correct") : L("tampak terbuka!", "shown open!"); $("#mU").textContent = s === 4 ? L("terbuka, baru", "open, fresh") : L("terbuka, 19 menit", "open, 19 min");
-  if (s === 2) fling([[190, 345], [401, 240], [600, 292]], "var(--verm)"); if (s === 4) fling([[190, 130], [401, 240], [600, 212]], "var(--amber)");
+function goStory(s, smooth) { scrollTo({ top: cerita.offsetTop + (s + 0.36) * innerHeight * 1.1, behavior: smooth && !reduced ? "smooth" : "instant" }); }
+$("#titikCerita").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) goStory(+b.dataset.s, true); };
+async function bootStory() {
+  try { story = await window.JedaStory.create({ stage: $("#panggungCerita"), canvas: $("#kanvasCerita"), chips: $("#chipCerita"), text: L, light: () => document.documentElement.classList.contains("light"), reduced }); }
+  catch (err) { console.warn("Cerita 3D tidak tersedia:", err && err.message); cerita.classList.add("datar"); return; }
+  let last = performance.now(), sp = ceritaP(), manual = false;
+  const step = (dt) => { const g = ceritaP(); sp = reduced ? g : sp + (g - sp) * (1 - Math.exp(-7 * dt)); story.frame(dt, sp); caption(sp); };
+  const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(0.06, (now - last) / 1000); last = now; const r = cerita.getBoundingClientRect(); if (!manual && !document.hidden && r.top < innerHeight && r.bottom > 0) step(dt); };
+  requestAnimationFrame(loop);
+  window.__cerita = { story, manual: (on) => { manual = on; }, frame: (dt, p) => { story.frame(dt, p); caption(p); }, go: goStory };
 }
-$("#tahap").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) { stepAuto = false; setStep(+b.dataset.s); } };
-let sceneSeen = false; new IntersectionObserver((e) => { sceneSeen = e[0].isIntersecting; }, { threshold: 0.4 }).observe($("#adegan"));
-setInterval(() => { if (stepAuto && sceneSeen && !document.hidden) setStep((step + 1) % 5); }, 4200);
 redraw.push(drawScene);
 
 /* ---------- two maps, one operation ---------- */
@@ -619,11 +611,11 @@ $$("#biaya input").forEach((i) => (i.oninput = drawCost)); redraw.push(drawCost)
 /* ---------- guided tour ---------- */
 let turJam = 0, turAuto = false;
 const TUR = [
-  ["#alat", ["Lihat ke dalam relai", "Look inside the relay"], ["Lensa X-ray bergerak di atas perangkat. Arahkan penunjuk untuk memindahkannya.", "The X-ray lens drifts over the device. Move the pointer to steer it."], () => { select(-1); setExplode(0); }],
-  ["#alat", ["Urai semuanya", "Take it all apart"], ["Dua belas bagian terpisah, masing-masing dengan nama dan tugasnya.", "Twelve separate parts, each with its name and job."], () => { follow(false); select(-1); setExplode(100); }],
-  ["#alat", ["Ikuti satu pesan", "Follow one message"], ["Satu laporan melewati antena, radio, cip kunci, pengendali, memori, lalu layar.", "One report passes the antenna, radio, key chip, controller, memory and display."], () => { select(-1); setExplode(100); follow(true); }],
-  ["#alat", ["Bagian terkecil yang menentukan", "The small part that decides"], ["Memori FRAM mengingat siapa yang harus dilayani berikutnya, bahkan setelah daya mati.", "FRAM remembers who is owed the next turn, even after a power cut."], () => select(6)],
-  ["#alur .cara", ["Pinjam, catat, lunasi", "Borrow, record, repay"], ["Pos Selatan boleh menyalip karena jembatannya putus. Giliran berikutnya wajib untuk Pos Utara.", "Post South may jump ahead because its bridge is gone. The next turn must go to Post North."], () => { stepAuto = false; setStep(3); }],
+  ["#alat", ["Lihat ke dalam relai", "Look inside the relay"], ["Lensa X-ray bergerak di atas perangkat. Arahkan penunjuk untuk memindahkannya.", "The X-ray lens drifts over the device. Move the pointer to steer it."], () => { select(-1); goExplode(0); }],
+  ["#alat", ["Urai semuanya", "Take it all apart"], ["Dua belas bagian terpisah, masing-masing dengan nama dan tugasnya.", "Twelve separate parts, each with its name and job."], () => { follow(false); select(-1); goExplode(100); }],
+  ["#alat", ["Ikuti satu pesan", "Follow one message"], ["Satu laporan melewati antena, radio, cip kunci, pengendali, memori, lalu layar.", "One report passes the antenna, radio, key chip, controller, memory and display."], () => { select(-1); goExplode(100); follow(true); }],
+  ["#alat", ["Bagian terkecil yang menentukan", "The small part that decides"], ["Memori FRAM mengingat siapa yang harus dilayani berikutnya, bahkan setelah daya mati.", "FRAM remembers who is owed the next turn, even after a power cut."], () => { goExplode(100); select(6); }],
+  ["#alur", ["Pinjam, catat, lunasi", "Borrow, record, repay"], ["Pos Selatan boleh menyalip karena jembatannya putus. Giliran berikutnya wajib untuk Pos Utara.", "Post South may jump ahead because its bridge is gone. The next turn must go to Post North."], () => {}],
   ["#tirai", ["Bandingkan dua peta", "Compare two maps"], ["Merah berarti jalan tertutup yang masih tampak aman. Geser pembatasnya.", "Red marks a closed road that still looks safe. Drag the divider."], () => { if (!playing && !reduced) $("#btnMainPeta").click(); }],
   ["#demo .meja", ["Coba batas yang ketat", "Try a strict limit"], ["Dengan toleransi 5%, JEDA-PA gugur dan aturan Tutup yang disarankan.", "At a 5% tolerance JEDA-PA fails and the Closure rule is suggested."], () => { setTab("lab"); Object.assign(lab, PRE.ketat.v, { rs: false }); syncCtrl(); runLab(); }],
   ["#bukti .dua-kartu", ["Ulangi penelitiannya", "Repeat the study"], ["Tekan tombol hijau untuk menghitung ulang 156.000 evaluasi di perangkat Anda.", "Press the green button to recompute 156,000 evaluations on your device."], () => {}]
@@ -632,7 +624,7 @@ let tur = -1;
 function showTur(i) {
   clearTimeout(turJam); if (tur === 5 && playing) $("#btnMainPeta").click();
   tur = i; const on = i >= 0 && i < TUR.length; $("#tur").hidden = !on; document.body.classList.toggle("tur", on); if (!on) { tur = -1; return; }
-  const [q, , , fn] = TUR[i]; fn(); labelTur(); if (turAuto && i < TUR.length - 1) turJam = setTimeout(() => showTur(tur + 1), i === 2 ? 22000 : 8000); const el = $(q), r = el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (q === "#alat" ? 0 : 90)), behavior: reduced ? "auto" : "smooth" });
+  const [q, , , fn] = TUR[i]; fn(); labelTur(); if (turAuto && i < TUR.length - 1) turJam = setTimeout(() => showTur(tur + 1), i === 2 ? 22000 : 8000); if (q === "#alat") return; if (q === "#alur") { goStory(4, true); return; } const el = $(q), r = el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (q === "#alat" ? 0 : 90)), behavior: reduced ? "auto" : "smooth" });
 }
 function labelTur() { if (tur < 0) return; const k = lang === "en" ? 1 : 0; $("#turJudul").textContent = `${tur + 1}. ${TUR[tur][1][k]}`; $("#turIsi").textContent = TUR[tur][2][k]; $("#turSegmen").innerHTML = TUR.map((_, i) => `<i class="${i <= tur ? "ya" : ""}"></i>`).join(""); $("#turMundur").disabled = tur === 0; $("#turMaju").textContent = tur === TUR.length - 1 ? L("Selesai", "Finish") : L("Lanjut", "Next"); }
 $("#btnTur").onclick = () => showTur(0); $("#turOtomatis").onclick = (e) => { turAuto = !turAuto; e.currentTarget.setAttribute("aria-pressed", turAuto); clearTimeout(turJam); if (turAuto) showTur(tur < TUR.length - 1 ? tur + 1 : 0); }; $("#turMaju").onclick = () => showTur(tur + 1); $("#turMundur").onclick = () => showTur(tur - 1); $("#turTutup").onclick = () => showTur(-1);
@@ -653,5 +645,5 @@ applyAll(); setExplode(0); scrolled();
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ya"); io.unobserve(e.target); } }), { threshold: 0.08 });
 $$(".muncul").forEach((x) => io.observe(x));
 const labIo = new IntersectionObserver((e) => { if (e[0].isIntersecting) { labIo.disconnect(); runLab(); } }, { rootMargin: "800px" }); labIo.observe($("#demo"));
-boot3d();
+boot3d().then(bootStory);
 })();
