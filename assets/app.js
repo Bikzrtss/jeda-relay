@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-const S = window.JedaSim, DATA = window.JEDA_DATA, V = "9";
+const S = window.JedaSim, DATA = window.JEDA_DATA, V = "10";
 const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const qs = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
@@ -101,8 +101,10 @@ function setExplode(v, jump) {
   pills.forEach((b) => (b.tabIndex = v >= 55 ? 0 : -1));
   if (dev) { dev.st.target = v / 100; if (jump) dev.st.explode = v / 100; }
   if (v < 55 && active >= 0) select(-1);
+  if (v < 55) follow(false);
 }
 function select(i, quiet) {
+  if (i >= 0) follow(false);
   active = i; if (dev) dev.st.active = i;
   pills.forEach((b, k) => { b.classList.toggle("aktif", k === i); b.setAttribute("aria-pressed", k === i); });
   stage.classList.toggle("fokus", i >= 0); $("#spes").hidden = i < 0;
@@ -116,13 +118,49 @@ function select(i, quiet) {
 }
 slUrai.oninput = () => setExplode(+slUrai.value);
 $("#btnUrai").onclick = () => setExplode(100);
+/* follow one 24-byte report through the parts it really passes */
+const PESAN = [
+  [0, ["Laporan tiba", "A report arrives"], ["Laporan 24 bita dari sebuah pos ditangkap antena.", "The antenna picks up a 24-byte report from a post."]],
+  [4, ["Radio membacanya", "The radio reads it"], ["Pada SF10, satu laporan memakan waktu 370,69 milidetik di udara.", "At SF10, one report takes 370.69 milliseconds of airtime."]],
+  [7, ["Pengirim diperiksa", "The sender is checked"], ["Cip kunci menolak laporan palsu. Jam mencatat umur kabarnya.", "The key chip rejects forgeries. The clock tracks the age of the news."]],
+  [5, ["Giliran diputuskan", "The turn is decided"], ["Pengendali menjalankan enam gerbang, lalu memilih satu pos.", "The controller runs six gates, then picks one post."]],
+  [6, ["Utang dicatat", "The debt is recorded"], ["Bila pos lama dilangkahi, satu bit utang ditulis di FRAM.", "If a waiting post is passed over, one debt bit goes into FRAM."]],
+  [2, ["Petugas melihatnya", "The crew can see it"], ["Layar menunjukkan pos mana yang harus dilunasi.", "The display shows which post must be repaid."]],
+  [4, ["Laporan diteruskan", "The report moves on"], ["Radio mengirim laporan terpilih ke pusat komando.", "The radio sends the chosen report to the command centre."]],
+  [0, ["Menunggu konfirmasi", "Waiting for confirmation"], ["Kabar baru dianggap sampai setelah pusat mengonfirmasi.", "News counts as delivered only after the centre confirms."]]
+];
+let ikut = false, psT = 0, psN = -1; const PS = 2.6;
+function follow(on) {
+  if (on === ikut) return; if (on && !dev) return; ikut = on; psT = 0; psN = -1;
+  if (on) { if (active >= 0) select(-1); if (+slUrai.value < 100) setExplode(100); }
+  stage.classList.toggle("ikut", on); dev.st.lift = on ? 1 : 0; $("#pesan").hidden = !on; $("#btnPesan").setAttribute("aria-pressed", on); if (!on) { if (dev) dev.st.beat = -1; hover(-1); }
+}
+function drawPesan() {
+  if (psN < 0) return; const k = lang === "en" ? 1 : 0, [i, a, b] = PESAN[psN];
+  $("#psKode").textContent = `${psN + 1} / ${PESAN.length} · ${PARTS[i].n[k]}`; $("#psJudul").textContent = a[k]; $("#psIsi").textContent = b[k]; $("#psSegmen").innerHTML = PESAN.map((_, j) => `<i class="${j <= psN ? "ya" : ""}"></i>`).join("");
+}
+redraw.push(drawPesan);
+function flowStep(dt) {
+  if (dev.st.explode > 0.96) psT = (psT + dt) % (PS * PESAN.length);
+  const n = Math.floor(psT / PS); if (n !== psN) { psN = n; drawPesan(); dev.st.beat = PESAN[n][0]; hover(PESAN[n][0]); }
+  const pts = PESAN.map((p) => dev.center(p[0])), seg = (a, b, s) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = 0.16 * s; return [(a[0] + b[0]) / 2 - dy * m, (a[1] + b[1]) / 2 + dx * m]; };
+  const f = (x) => x.toFixed(1), curve = (j) => { const c = seg(pts[j], pts[j + 1], j % 2 ? 1 : -1); return [c, `Q${f(c[0])} ${f(c[1])} ${f(pts[j + 1][0])} ${f(pts[j + 1][1])}`]; };
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`; const head = d; for (let j = 0; j < pts.length - 1; j++) d += curve(j)[1];
+  /* rest on the part, then travel to the next one during the last third of the step */
+  const w = clamp((psT / PS - n - 0.62) / 0.38, 0, 1), u = w * w * (3 - 2 * w); let q = pts[n], tail = head;
+  const from = Math.max(0, n - 1); tail = `M${f(pts[from][0])} ${f(pts[from][1])}`; if (n > 0) tail += curve(n - 1)[1];
+  if (n < pts.length - 1 && u > 0) { const a = pts[n], b = pts[n + 1], c = curve(n)[0], m1 = [lerp(a[0], c[0], u), lerp(a[1], c[1], u)], m2 = [lerp(c[0], b[0], u), lerp(c[1], b[1], u)]; q = [lerp(m1[0], m2[0], u), lerp(m1[1], m2[1], u)]; tail += `Q${f(m1[0])} ${f(m1[1])} ${f(q[0])} ${f(q[1])}`; }
+  const el = $("#arus").children; el[0].setAttribute("d", d); el[1].setAttribute("d", tail); el[2].setAttribute("transform", `translate(${f(q[0])},${f(q[1])}) scale(${f(1 + 0.18 * Math.sin(psT * 6))})`);
+}
+$("#btnPesan").onclick = () => follow(!ikut);
 $("#spTutup").onclick = () => select(-1);
 $("#spSebelum").onclick = () => select((active + 11) % 12); $("#spSesudah").onclick = () => select((active + 1) % 12);
 $("#btnPutar").onclick = (e) => { if (!dev) return; dev.st.spin = !dev.st.spin; e.currentTarget.setAttribute("aria-pressed", dev.st.spin); };
 $("#btnLensa").onclick = (e) => { lensOn = !lensOn; e.currentTarget.setAttribute("aria-pressed", lensOn); if (lensOn && +slUrai.value > 30) setExplode(0); };
 $("#btnLensa").setAttribute("aria-pressed", lensOn);
-$("#btnDekat").onclick = () => dev && (dev.st.zoom = Math.min(2.4, dev.st.zoom * 1.18)); $("#btnJauh").onclick = () => dev && (dev.st.zoom = Math.max(0.6, dev.st.zoom / 1.18));
-$("#btnUlang").onclick = () => { if (dev) Object.assign(dev.st, { zoom: 1, dYaw: 0, dPitch: 0, t: 0 }); select(-1); setExplode(0); };
+let zoomTo = 1;
+$("#btnDekat").onclick = () => (zoomTo = Math.min(2.4, zoomTo * 1.18)); $("#btnJauh").onclick = () => (zoomTo = Math.max(0.6, zoomTo / 1.18));
+$("#btnUlang").onclick = () => { if (dev) { zoomTo = 1; Object.assign(dev.st, { dYaw: 0, dPitch: 0 }); } follow(false); select(-1); setExplode(0); };
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (active >= 0) select(-1); $("#nav").classList.remove("buka"); }
   if (active >= 0 && !/INPUT|SELECT/.test(e.target.tagName)) { if (e.key === "ArrowRight") select((active + 1) % 12); if (e.key === "ArrowLeft") select((active + 11) % 12); }
@@ -194,10 +232,11 @@ async function boot3d() {
   new IntersectionObserver((en) => { seen = en[0].isIntersecting; }).observe(stage);
   dev.setNet(live, false);
   const lx = { x: innerWidth * 0.64, y: innerHeight * 0.5 };
-  const loop = (now) => {
-    requestAnimationFrame(loop); const dt = Math.min(0.06, (now - last) / 1000); last = now; if (!seen || document.hidden) return;
+  let manual = false;                 /* recorders switch this on and advance time themselves */
+  const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(0.06, (now - last) / 1000); last = now; if (!manual && seen && !document.hidden) step(dt, now); };
+  const step = (dt, now) => {
     if (!reduced && (beat += dt) > 1.5 && dev.st.explode < 0.3) { beat = 0; liveM = liveM >= 110 ? 66 : liveM + 1; drawLive(); dev.setNet(live, live.gate === "pinjam"); }
-    const on = lensOn && dev.st.explode < 0.3 && active < 0 && dev.st.w > 900, st = dev.st;
+    const on = lensOn && dev.st.explode < 0.3 && dev.st.target < 0.3 && active < 0 && dev.st.w > 900, st = dev.st;
     if (on) {
       const fresh = now - ptr.at < 2500 && ptr.x > st.w * 0.36, c = dev.project(8);
       const tx = fresh ? ptr.x : c[0] - 40 + Math.sin(st.t * 0.7) * 130, ty = fresh ? ptr.y : c[1] - 10 + Math.sin(st.t * 0.9) * 34;
@@ -207,11 +246,11 @@ async function boot3d() {
       const tag = $("#lencanaLensa"), txt = PARTS[b].n[lang === "en" ? 1 : 0]; if (tag.textContent !== txt) tag.textContent = txt; tag.style.transform = `translate(calc(${lx.x}px - 50%),${lx.y + 108}px)`;
     }
     st.lens.on = on; $("#lensa").classList.toggle("ya", on); $("#lencanaLensa").classList.toggle("ya", on);
-    dev.frame(dt);
-    if (st.explode > 0.4 && st.w > 900) layoutPills(dt);
+    st.zoom += (zoomTo - st.zoom) * (1 - Math.exp(-8 * dt)); dev.frame(dt); if (ikut) flowStep(dt);
+    if ((st.explode > 0.4 || st.target > 0.4) && st.w > 900) layoutPills(dt);
   };
   requestAnimationFrame(loop);
-  window.__jeda = { dev, select, setExplode };
+  window.__jeda = { dev, select, setExplode, follow, manual: (on) => { manual = on; }, step: (dt) => step(dt, performance.now()) };
 }
 
 /* ---------- component cards ---------- */
@@ -578,9 +617,11 @@ function drawCost() {
 $$("#biaya input").forEach((i) => (i.oninput = drawCost)); redraw.push(drawCost);
 
 /* ---------- guided tour ---------- */
+let turJam = 0, turAuto = false;
 const TUR = [
   ["#alat", ["Lihat ke dalam relai", "Look inside the relay"], ["Lensa X-ray bergerak di atas perangkat. Arahkan penunjuk untuk memindahkannya.", "The X-ray lens drifts over the device. Move the pointer to steer it."], () => { select(-1); setExplode(0); }],
-  ["#alat", ["Urai semuanya", "Take it all apart"], ["Dua belas bagian terpisah, masing-masing dengan nama dan tugasnya.", "Twelve separate parts, each with its name and job."], () => { select(-1); setExplode(100); }],
+  ["#alat", ["Urai semuanya", "Take it all apart"], ["Dua belas bagian terpisah, masing-masing dengan nama dan tugasnya.", "Twelve separate parts, each with its name and job."], () => { follow(false); select(-1); setExplode(100); }],
+  ["#alat", ["Ikuti satu pesan", "Follow one message"], ["Satu laporan melewati antena, radio, cip kunci, pengendali, memori, lalu layar.", "One report passes the antenna, radio, key chip, controller, memory and display."], () => { select(-1); setExplode(100); follow(true); }],
   ["#alat", ["Bagian terkecil yang menentukan", "The small part that decides"], ["Memori FRAM mengingat siapa yang harus dilayani berikutnya, bahkan setelah daya mati.", "FRAM remembers who is owed the next turn, even after a power cut."], () => select(6)],
   ["#alur .cara", ["Pinjam, catat, lunasi", "Borrow, record, repay"], ["Pos Selatan boleh menyalip karena jembatannya putus. Giliran berikutnya wajib untuk Pos Utara.", "Post South may jump ahead because its bridge is gone. The next turn must go to Post North."], () => { stepAuto = false; setStep(3); }],
   ["#tirai", ["Bandingkan dua peta", "Compare two maps"], ["Merah berarti jalan tertutup yang masih tampak aman. Geser pembatasnya.", "Red marks a closed road that still looks safe. Drag the divider."], () => { if (!playing && !reduced) $("#btnMainPeta").click(); }],
@@ -589,12 +630,12 @@ const TUR = [
 ];
 let tur = -1;
 function showTur(i) {
-  if (tur === 4 && playing) $("#btnMainPeta").click();
+  clearTimeout(turJam); if (tur === 5 && playing) $("#btnMainPeta").click();
   tur = i; const on = i >= 0 && i < TUR.length; $("#tur").hidden = !on; document.body.classList.toggle("tur", on); if (!on) { tur = -1; return; }
-  const [q, , , fn] = TUR[i]; fn(); labelTur(); const el = $(q), r = el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (q === "#alat" ? 0 : 90)), behavior: reduced ? "auto" : "smooth" });
+  const [q, , , fn] = TUR[i]; fn(); labelTur(); if (turAuto && i < TUR.length - 1) turJam = setTimeout(() => showTur(tur + 1), i === 2 ? 22000 : 8000); const el = $(q), r = el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (q === "#alat" ? 0 : 90)), behavior: reduced ? "auto" : "smooth" });
 }
 function labelTur() { if (tur < 0) return; const k = lang === "en" ? 1 : 0; $("#turJudul").textContent = `${tur + 1}. ${TUR[tur][1][k]}`; $("#turIsi").textContent = TUR[tur][2][k]; $("#turSegmen").innerHTML = TUR.map((_, i) => `<i class="${i <= tur ? "ya" : ""}"></i>`).join(""); $("#turMundur").disabled = tur === 0; $("#turMaju").textContent = tur === TUR.length - 1 ? L("Selesai", "Finish") : L("Lanjut", "Next"); }
-$("#btnTur").onclick = () => showTur(0); $("#turMaju").onclick = () => showTur(tur + 1); $("#turMundur").onclick = () => showTur(tur - 1); $("#turTutup").onclick = () => showTur(-1);
+$("#btnTur").onclick = () => showTur(0); $("#turOtomatis").onclick = (e) => { turAuto = !turAuto; e.currentTarget.setAttribute("aria-pressed", turAuto); clearTimeout(turJam); if (turAuto) showTur(tur < TUR.length - 1 ? tur + 1 : 0); }; $("#turMaju").onclick = () => showTur(tur + 1); $("#turMundur").onclick = () => showTur(tur - 1); $("#turTutup").onclick = () => showTur(-1);
 
 /* ---------- language, theme, menu ---------- */
 function applyTheme() { const l = document.documentElement.classList.contains("light"); $("#btnTema").textContent = l ? L("Gelap", "Dark") : L("Terang", "Light"); $('meta[name="theme-color"]').content = l ? "#f3f1e8" : "#080c11"; }
